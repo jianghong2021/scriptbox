@@ -1,8 +1,11 @@
-/* @refresh reload */
-import { render } from 'solid-js/web'
 import './index.css'
-import App from './App.tsx'
-
+import { render } from 'solid-js/web'
+import Popup from './popup/Popup'
+import Settings from './settings/Settings'
 const root = document.getElementById('root')
 
-render(() => <App />, root!)
+if(APP_ENV=='popup'){
+    render(Popup, root!)
+}else if(APP_ENV=='settings'){
+    render(Settings, root!)
+}

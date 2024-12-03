@@ -1,5 +1,3 @@
-import { BrowserUtils } from "./browser"
-import { ComUtils } from "./Com"
 
 export class ChromeClient {
 
@@ -37,8 +35,4 @@ export class ChromeClient {
         return res
     }
 
-    async _getResources() {
-        const ar = await BrowserUtils.getResources()
-        ComUtils.callChromeMethod('setResources', ar).catch((err) => console.log(err))
-    }
 }

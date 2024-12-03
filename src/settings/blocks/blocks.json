@@ -1,0 +1,18 @@
+[
+    {
+        "key":"element_style",
+        "message0": "element style %1",
+        "args0": [
+            {
+                "type": "field_dropdown",
+                "name": "VALUE",
+                "options":[
+                    ["background", "background"],
+                    ["color", "color"]
+                ]
+            }
+        ],
+        "colour": 160,
+        "tooltip": "set element style"
+    }
+]

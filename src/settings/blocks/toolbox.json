@@ -1,0 +1,36 @@
+{
+    "kind": "categoryToolbox",
+    "contents": [
+        {
+            "kind": "category",
+            "name": "Logic",
+            "contents": [
+                {
+                    "kind": "block",
+                    "type": "controls_if"
+                },
+                {
+                    "kind": "block",
+                    "type": "controls_whileUntil"
+                }
+            ]
+        },
+        {
+            "kind": "category",
+            "name": "dom",
+            "contents": [
+                {
+                    "kind": "block",
+                    "type": "element_style"
+                }
+            ]
+        }
+    ],
+    "grid": {
+        "spacing": 20,
+        "length": 3,
+        "colour": "#ccc",
+        "snap": true
+    },
+    "trashcan": true
+}
