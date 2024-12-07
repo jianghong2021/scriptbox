@@ -65,4 +65,38 @@ export namespace ComUtils {
             saveAs: true
         });
     }
+
+    export function waitTime(time: number = 1000) {
+        return new Promise(resolve => {
+            setTimeout(resolve, time)
+        })
+    }
+
+    export function formatDate(time: number, isUtc = false, onlyDate = false) {
+        if (!time) {
+            return '---- -- --:--:--';
+        }
+        if (String(time).length < 10) {
+            return String(time)
+        }
+        const date = new Date(String(time).length == 10 ? time * 1000 : time);
+        let y = date.getFullYear();
+        let m = date.getMonth() + 1;
+        let d = date.getDate();
+        let h = date.getHours();
+        let i = date.getMinutes();
+        let s = date.getSeconds();
+        if (isUtc) {
+            y = date.getUTCFullYear();
+            m = date.getUTCMonth() + 1;
+            d = date.getUTCDate();
+            h = date.getUTCHours();
+            i = date.getUTCMinutes();
+            s = date.getUTCSeconds();
+        }
+        if (onlyDate) {
+            return `${y}-${m > 9 ? m : ('0' + m)}-${d > 9 ? d : ('0' + d)}`
+        }
+        return `${y}-${m > 9 ? m : ('0' + m)}-${d > 9 ? d : ('0' + d)} ${h > 9 ? h : ('0' + h)}:${i > 9 ? i : ('0' + i)}:${s > 9 ? s : ('0' + s)}`;
+    }
 }

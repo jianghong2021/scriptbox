@@ -1,0 +1,68 @@
+{
+    "app_name": {
+        "message": "Resource Assistant"
+    },
+    "description": {
+        "message": "A more modern resource capture tool that supports document search (including canvas, 3D models, images, videos), web capture."
+    },
+    "no_resource": {
+        "message": "No resources available"
+    },
+    "download": {
+        "message": "Download"
+    },
+    "copy": {
+        "message": "Copy"
+    },
+    "close": {
+        "message": "Close"
+    },
+    "keywords":{
+        "message":"keywords"
+    },
+    "grid":{
+        "message":"Grid"
+    },
+    "list":{
+        "message":"List"
+    },
+    "select":{
+        "message":"Selector"
+    },
+    "inactive_video": {
+        "message": "Please play/activate the video first"
+    },
+    "document": {
+        "message": "Document Search"
+    },
+    "network": {
+        "message": "Network Scraping"
+    },
+    "image": {
+        "message": "Image"
+    },
+    "3dmodle": {
+        "message": "3D Model"
+    },
+    "canvas": {
+        "message": "Canvas"
+    },
+    "stylesheet": {
+        "message": "Stylesheet"
+    },
+    "script": {
+        "message": "Script"
+    },
+    "font": {
+        "message": "Font"
+    },
+    "xmlhttprequest": {
+        "message": "Network Request"
+    },
+    "media": {
+        "message": "Media"
+    },
+    "other": {
+        "message": "Other"
+    }
+}

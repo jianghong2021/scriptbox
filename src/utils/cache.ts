@@ -10,8 +10,8 @@ export class CacheUtils {
         } else {
             cacheValue = String(value)
         }
-        
-        if (typeof window === 'undefined') {
+
+        if (typeof chrome.storage !== 'undefined') {
             return await chrome.storage.local.set({ [key]: cacheValue })
         } else {
             return localStorage.setItem(key, cacheValue)
@@ -20,7 +20,7 @@ export class CacheUtils {
 
     static async uniGet(key: string) {
         let value: any = ''
-        if (typeof window === 'undefined') {
+        if (typeof chrome.storage !== 'undefined') {
             const result = await chrome.storage.local.get()
             value = result[key]
         } else {
@@ -35,7 +35,7 @@ export class CacheUtils {
     }
 
     static async uniRemove(key: string) {
-        if (typeof window === 'undefined') {
+        if (typeof chrome.storage !== 'undefined') {
             return await chrome.storage.local.remove(key)
         } else {
             return localStorage.removeItem(key)
@@ -62,7 +62,7 @@ export class CacheUtils {
         if (expiresTime === 0) {
             obj.expiresTime = Date.now() + 1000 * 60 * 60 * 24 * 30
         }
-        
+
         await CacheUtils.uniSet(key, obj)
     }
 
@@ -73,7 +73,7 @@ export class CacheUtils {
             return null
         }
 
-        if (obj.expiresTime < Date.now()) {
+        if (obj.expiresTime < Date.now() && obj.expiresTime > 0) {
             return null
         }
 

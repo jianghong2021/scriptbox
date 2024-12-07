@@ -1,7 +1,6 @@
+import { ProjectService } from "@/service/projects-api"
 
 export class ChromeWorker {
-
-
     constructor() {
         this.initEvents()
     }
@@ -11,7 +10,7 @@ export class ChromeWorker {
         return worker
     }
     private insertScripts() {
-
+        this._registScripts()
     }
     private initEvents() {
         chrome.runtime.onMessage.addListener((message: ChromeMessage, _sender, sendResponse) => {
@@ -25,7 +24,7 @@ export class ChromeWorker {
             return true
         })
 
-        
+
     }
 
     async _showExtPopup() {
@@ -79,5 +78,58 @@ export class ChromeWorker {
 
         return res
     }
-    
+
+    async _registScripts() {
+        try {
+            if (!chrome.userScripts) {
+                throw new Error('need developer mode')
+            }
+            const scripts = await ProjectService.list()
+            const scriptsTemp = await chrome.userScripts.getScripts()
+            const needUnregisterIds:string[] = []
+            for (let i = 0; i < scripts.length; i++) {
+                const sid = String(scripts[i].id)
+                if (!scripts[i].code || !scripts[i].enabled) {
+                    
+                    needUnregisterIds.push(sid)
+                    continue
+                }
+                
+                if(scriptsTemp.find(i => i.id === sid)) {
+                    chrome.userScripts.update([
+                        {
+                            id: sid,
+                            matches: scripts[i].matches,
+                            js: [
+                                {
+                                    code: scripts[i].code
+                                }
+                            ]
+                        }
+                    ])
+                }else{
+                    chrome.userScripts.register([
+                        {
+                            id: sid,
+                            matches: scripts[i].matches,
+                            js: [
+                                {
+                                    code: scripts[i].code
+                                }
+                            ]
+                        }
+                    ])
+                }
+                
+            }
+            chrome.userScripts.unregister({
+                ids: needUnregisterIds
+            })
+            return ChromeWorker.getChromeResponse(true, undefined)
+        } catch (error:any) {
+            console.error(error)
+            return ChromeWorker.getChromeResponse(false, undefined,error.message||'regist scripts error')
+        }
+    }
+
 }

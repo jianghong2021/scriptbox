@@ -2,6 +2,7 @@
 export default function(){
 
     return <div>
-        home
+        <h3>home</h3>
+
     </div>
 }

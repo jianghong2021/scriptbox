@@ -7,8 +7,7 @@ export default defineConfig(({  }) => {
   ViteComConfig.build = {
     lib: {
       entry: 'src/background.ts',
-      name: 'MdContent',
-      formats: ['umd'],
+      formats: ['es'],
       fileName: () => `background.js`
     },
     outDir: 'dist',

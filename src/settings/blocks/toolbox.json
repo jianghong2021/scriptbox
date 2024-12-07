@@ -22,6 +22,18 @@
                 {
                     "kind": "block",
                     "type": "element_style"
+                },
+                {
+                    "kind": "block",
+                    "type": "element_attribute"
+                },
+                {
+                    "kind": "block",
+                    "type": "get_element"
+                },
+                {
+                    "kind": "block",
+                    "type": "set_element"
                 }
             ]
         }

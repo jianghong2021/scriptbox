@@ -1,11 +1,10 @@
-import { Router } from "@solidjs/router";
+import { MemoryRouter } from "@solidjs/router";
 import { routes } from "../router/settings";
+import Layout from "./com/Layout";
 
 export default function () {
-
-    return <div class=" w-full h-screen">
-        <Router base="/settings">
-            {routes}
-        </Router >
-    </div>
+    
+    return <MemoryRouter root={Layout}>
+        {routes}
+    </MemoryRouter >
 }
