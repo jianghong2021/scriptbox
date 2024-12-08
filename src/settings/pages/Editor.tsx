@@ -1,9 +1,8 @@
 import 'blockly/blocks';
 import * as zh from 'blockly/msg/zh-hans';
 import { CustomBlocks } from '../blocks';
-import toolbox from '../blocks/toolbox.json'
 import * as Blockly from 'blockly/core';
-import { createSignal, onMount } from "solid-js";
+import { createSignal, onCleanup, onMount } from "solid-js";
 import DarkTheme from '@blockly/theme-dark';
 import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
@@ -14,9 +13,14 @@ export default function () {
     let workspace: Blockly.WorkspaceSvg
     const [query] = useSearchParams()
     const [source, setSource] = createSignal<ProjectItem>()
-    const initEditor = () => {
+    const initEditor = async () => {
         Blockly.setLocale(zh as any);
-        workspace = Blockly.inject(box, { toolbox: toolbox, theme: DarkTheme });
+        await CustomBlocks.setCustonLocale('zh');
+        CustomBlocks.init()
+        const coreBlocks = CustomBlocks.getCoreBlocks()
+        workspace = Blockly.inject(box, { toolbox: {
+            contents:coreBlocks
+        }, theme: DarkTheme });
     }
 
     const loadSource = async () => {
@@ -49,11 +53,14 @@ export default function () {
 
     onMount(() => {
         loadSource()
-        CustomBlocks.init()
         initEditor()
     })
-    return <div class='w-full h-full'>
-        <div class="flex justify-end items-center gap-6">
+
+    onCleanup(() => {
+        workspace?.dispose()
+    })
+    return <div class='w-full h-full relative'>
+        <div class="absolute z-[999] top-0 right-0 flex items-center gap-6 p-4">
             <button class="btn" onclick={saveCode}>
                 Save
             </button>

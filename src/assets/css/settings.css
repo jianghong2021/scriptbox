@@ -1,0 +1,17 @@
+
+.tab-item{
+    display: block;
+    border: 1px solid #373737;
+    border-bottom: 0px;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    color: #adadad;
+}
+
+.tab-item-active{
+    color: #fff;
+    font-weight: bold;
+    border:none;
+    background-color: #181818;
+}

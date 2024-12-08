@@ -9,11 +9,11 @@ export default function () {
         setCurrPath(path)
         navigate(path)
     }
-    return <nav class="flex items-center gap-1">
+    return <nav class="flex items-center px-5">
         <For each={menus}>
             {
                 m => <button onclick={() => goPath(m.path)}>
-                    <span class="block px-2 py-1 border border-[#45455e]" classList={{ 'bg-[#181818]': currPath() == m.path,'text-[#adadad]': currPath() != m.path }}>
+                    <span class="tab-item" classList={{ 'tab-item-active': currPath() == m.path}}>
                         {m.title}
                     </span>
                 </button>

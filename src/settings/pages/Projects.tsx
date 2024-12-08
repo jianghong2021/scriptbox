@@ -95,7 +95,7 @@ export default function () {
     onMount(() => {
         loadData()
     })
-    return <div>
+    return <div class="px-5 pb-5">
         <div class="flex justify-end items-center gap-6">
             <button class="btn" onclick={newPopup}>
                 New
