@@ -2,6 +2,9 @@ import JSZip from "jszip";
 
 export namespace ComUtils {
     export function getResourceUrl(url: string) {
+        if(!chrome.runtime) {
+            return '/settings'+url
+        }
         return chrome.runtime.getURL(url);
     }
 

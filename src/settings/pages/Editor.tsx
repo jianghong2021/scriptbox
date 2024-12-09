@@ -7,17 +7,26 @@ import DarkTheme from '@blockly/theme-dark';
 import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
 import { javascriptGenerator } from 'blockly/javascript';
+import { ComUtils } from '@/utils/com';
 // import { ComUtils } from '@/utils/com';
+import { EditorState } from "@codemirror/state"
+import {EditorView, basicSetup} from "codemirror"
+import {javascript} from "@codemirror/lang-javascript"
+import {autocompletion} from "@codemirror/autocomplete"
+// import { defaultHighlightStyle } from "@codemirror/highlight";
+enum EditorType {
+    Blockly,
+    Text
+}
 
 export default function () {
     let box: any
-    let workspace: Blockly.WorkspaceSvg
+    let workspace: Blockly.WorkspaceSvg | EditorView
     const [query] = useSearchParams()
     const [source, setSource] = createSignal<ProjectItem>()
-    const initEditor = async () => {
-        Blockly.setLocale(zh as any);
-        await CustomBlocks.setCustonLocale('zh');
-        CustomBlocks.init()
+    const [editorType, setEditorType] = createSignal<EditorType>(EditorType.Blockly)
+    const initBlocklyEditor = async () => {
+
         const coreBlocks = CustomBlocks.getCoreBlocks()
         workspace = Blockly.inject(box, {
             toolbox: {
@@ -32,14 +41,25 @@ export default function () {
                 scaleSpeed: 1.2,
                 pinch: true
             },
-            theme: DarkTheme
+            theme: DarkTheme,
+            media: ComUtils.getResourceUrl('/blockly/media'),
         });
+        const res = source()
+        if (!res) {
+            return
+        }
+        try {
+            const state = JSON.parse(res.source)
+            Blockly.serialization.workspaces.load(state, workspace)
+        } catch (error) {
+            console.log('load source error', error)
+        }
     }
 
     const loadSource = async () => {
         const res = await ProjectService.one(query.id as any).catch(() => undefined)
         setSource(res)
-        if (res && res.source) {
+        if (res && res.source && workspace instanceof Blockly.WorkspaceSvg) {
             try {
                 const state = JSON.parse(res.source)
                 Blockly.serialization.workspaces.load(state, workspace)
@@ -64,30 +84,78 @@ export default function () {
                 enabled: true
             }
         }
-        const code = javascriptGenerator.workspaceToCode(workspace);
+        if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
+            const code = javascriptGenerator.workspaceToCode(workspace);
+            data.code = code
+            const state = Blockly.serialization.workspaces.save(workspace)
+            data.source = JSON.stringify(state)
+            console.log(code)
+        }
 
-        data.code = code
-        const state = Blockly.serialization.workspaces.save(workspace)
-        data.source = JSON.stringify(state)
-        console.log(code)
-        // try {
-        //     ProjectService.save(data)
-        //     await ComUtils.callChromeMethod('registScripts', {})
-        // } catch (error) {
-        //     console.log(error)
-        // }
+        try {
+            ProjectService.save(data)
+            await ComUtils.callChromeMethod('registScripts', {})
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const initTextEditor = async () => {
+        const res = source()
+        workspace = new EditorView({
+            state: EditorState.create({
+                doc: res?.code || "//script dog",
+                extensions: [
+                    basicSetup,
+                    autocompletion(),
+                    javascript(),
+                ]
+            }),
+            parent: box
+        })
+        
+    }
+
+    const changeEditor = async (t: EditorType) => {
+        if (editorType() === t) {
+            return
+        }
+        setEditorType(t)
+        clearEditor()
+        if (t === EditorType.Blockly) {
+            await initBlocklyEditor()
+        } else {
+            initTextEditor()
+        }
+    }
+
+    const clearEditor = () => {
+        if (workspace instanceof Blockly.WorkspaceSvg) {
+            workspace.dispose()
+        } else if (workspace instanceof EditorView) {
+            workspace.destroy()
+        }
     }
 
     onMount(async () => {
-        await initEditor()
+        Blockly.setLocale(zh as any);
+        await CustomBlocks.setCustonLocale('zh');
+        CustomBlocks.init()
+        await initBlocklyEditor()
         await loadSource()
     })
 
     onCleanup(() => {
-        workspace?.dispose()
+        clearEditor()
     })
     return <div class='w-full h-full relative'>
         <div class="absolute z-[999] top-0 right-0 flex items-center gap-6 p-4">
+            <button class="btn" onclick={() => changeEditor(EditorType.Blockly)}>
+                Blockly
+            </button>
+            <button class="btn" onclick={() => changeEditor(EditorType.Text)}>
+                Text
+            </button>
             <button class="btn" onclick={saveCode}>
                 Save
             </button>
