@@ -9,4 +9,5 @@ interface ProjectItem {
     author: string
     version: string
     enabled: boolean
+    public?: boolean
 }

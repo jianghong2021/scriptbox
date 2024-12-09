@@ -1,279 +1,723 @@
-export default [
-    {
-        "key": "element_style",
-        "message0": "%{element_style} %1",
-        "args0": [
-            {
-                "type": "field_dropdown",
-                "name": "value",
-                "options": [
-                    [
-                        "%{element_background}",
-                        "background"
-                    ],
-                    [
-                        "%{element_color}",
-                        "color"
-                    ],
-                    [
-                        "%{element_font_family}",
-                        "font-family"
-                    ],
-                    [
-                        "%{element_font_size}",
-                        "font-size"
-                    ],
-                    [
-                        "%{element_font_weight}",
-                        "font-weight"
-                    ],
-                    [
-                        "%{element_display}",
-                        "display"
-                    ],
-                    [
-                        "%{element_position}",
-                        "position"
-                    ],
-                    [
-                        "%{element_width}",
-                        "width"
-                    ],
-                    [
-                        "%{element_height}",
-                        "height"
-                    ],
-                    [
-                        "%{element_border}",
-                        "border"
-                    ],
-                    [
-                        "%{element_border}",
-                        "border-radius"
-                    ],
-                    [
-                        "%{element_padding}",
-                        "padding"
-                    ],
-                    [
-                        "%{element_margin}",
-                        "margin"
-                    ],
-                    [
-                        "%{element_z_index}",
-                        "z-index"
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
+import { Tanslate } from "./translate";
+import * as Blockly from 'blockly/core';
+export namespace Dom {
+    const blocks = [
+        {
+            "key": "element_attribute",
+            "message0": "%{element_attribute} %1",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        [
+                            "ID",
+                            "id"
+                        ],
+                        [
+                            "%{element_class}",
+                            "class"
+                        ],
+                        [
+                            "%{element_title}",
+                            "title"
+                        ],
+                        [
+                            "%{element_style}",
+                            "style"
+                        ],
+                        [
+                            "%{element_src}",
+                            "src"
+                        ],
+                        [
+                            "%{element_href}",
+                            "href"
+                        ],
+                        [
+                            "%{element_width}",
+                            "width"
+                        ],
+                        [
+                            "%{element_height}",
+                            "height"
+                        ],
+                        [
+                            "%{element_disabled}",
+                            "disabled"
+                        ],
+                        [
+                            "%{element_value}",
+                            "value"
+                        ],
+                        [
+                            "%{element_checked}",
+                            "checked"
+                        ],
+                        [
+                            "%{element_autoplay}",
+                            "autoplay"
+                        ],
+                        [
+                            "%{element_controls}",
+                            "controls"
+                        ],
+                        [
+                            "%{element_loop}",
+                            "loop"
+                        ],
+                        [
+                            "%{element_muted}",
+                            "muted"
+                        ]
                     ]
-                ]
-            }
-        ],
-        "output": "element_style",
-        "colour": 110,
-        "tooltip": "%{element_style}",
-    },
-    {
-        "key": "element_attribute",
-        "message0": "%{element_attribute} %1",
-        "args0": [
-            {
-                "type": "field_dropdown",
-                "name": "value",
-                "options": [
-                    [
-                        "ID",
-                        "id"
-                    ],
-                    [
-                        "%{element_class}",
-                        "class"
-                    ],
-                    [
-                        "%{element_title}",
-                        "title"
-                    ],
-                    [
-                        "%{element_src}",
-                        "src"
-                    ],
-                    [
-                        "%{element_href}",
-                        "href"
-                    ],
-                    [
-                        "%{element_width}",
-                        "width"
-                    ],
-                    [
-                        "%{element_height}",
-                        "height"
-                    ],
-                    [
-                        "%{element_disabled}",
-                        "disabled"
-                    ],
-                    [
-                        "%{element_value}",
-                        "value"
-                    ],
-                    [
-                        "%{element_checked}",
-                        "checked"
-                    ],
-                    [
-                        "%{element_style}",
-                        "style"
+                }
+            ],
+            "output": "element_attribute",
+            "colour": 180,
+            "tooltip": "%{element_attribute}"
+        },
+        {
+            "key": "element_selector",
+            "message0": "%{element_selector}\n %{methods} %1 \n %2 = %3",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        [
+                            "属性",
+                            "attribute"
+                        ],
+                        [
+                            "css",
+                            "css"
+                        ]
                     ]
-                ]
-            }
-        ],
-        "output": "element_attribute",
-        "colour": 180,
-        "tooltip": "%{element_attribute}"
-    },
-    {
-        "key": "element_selector",
-        "message0": "%{element_selector}\n %{methods} %1 \n %2 = %3",
-        "args0": [
-            {
-                "type": "field_dropdown",
-                "name": "type",
-                "options": [
-                    [
-                        "属性",
-                        "attribute"
-                    ],
-                    [
-                        "css",
-                        "css"
+                },
+                {
+                    "type": "input_value",
+                    "name": "attribute",
+                    "check": ["element_attribute", "String"]
+                },
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": ["String", "Number"]
+                }
+            ],
+            "output": "element_selector",
+            "colour": 10
+        },
+        {
+            "key": "get_element",
+            "message0": "%{get_element} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "condition",
+                    "check": "element_selector"
+                }
+            ],
+            "output": "element",
+            "colour": 260
+        },
+        {
+            "key": "set_element",
+            "message0": "%{set_element} %1 %{attribute} %2 %{to} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": "element"
+                },
+                {
+                    "type": "input_value",
+                    "name": "attribute",
+                    "check": [
+                        "element_attribute"
                     ]
-                ]
-            },
-            {
-                "type": "input_value",
-                "name": "attribute",
-                "check": ["element_attribute","String"]
-            },
-            {
-                "type": "input_value",
-                "name": "value",
-                "check": ["String","Number"]
+                },
+                {
+                    "type": "input_value",
+                    "name": "value"
+                }
+            ],
+            "colour": 360,
+            "attributes": ""
+        },
+        {
+            "key": "element_type",
+            "message0": "%{element_type} %1",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        ["%{element_div}", "div"],
+                        ["%{element_span}", "span"],
+                        ["%{element_audio}", "audio"],
+                        ["%{element_video}", "video"],
+                        ["%{element_p}", "p"],
+                        ["%{element_h1}", "h1"],
+                        ["%{element_h2}", "h2"],
+                        ["%{element_h3}", "h3"],
+                        ["%{element_h4}", "h4"],
+                        ["%{element_h5}", "h5"],
+                        ["%{element_h6}", "h6"],
+                        ["%{element_a}", "a"],
+                        ["%{element_img}", "img"],
+                        ["%{element_input}", "input"],
+                        ["%{element_button}", "button"],
+                        ["%{element_textarea}", "textarea"],
+                        ["%{element_select}", "select"],
+                        ["%{element_option}", "option"],
+                        ["%{element_table}", "table"],
+                        ["%{element_tr}", "tr"],
+                        ["%{element_td}", "td"],
+                        ["%{element_th}", "th"],
+                    ]
+                }
+            ],
+            "output": "element_type",
+            "colour": 100
+        },
+        {
+            "key": "remove_element",
+            "message0": "%{remove_element} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                }
+            ],
+            "colour": 360
+        },
+        {
+            "key": "new_element",
+            "message0": "%{new_element} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element_type"
+                }
+            ],
+            "output": "element",
+            "colour": 220
+        },
+        {
+            "key": "insert_element",
+            "message0": "%{insert_element} \n %{father_element} %1 %{child_element} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "father",
+                    "check": "element"
+                },
+                {
+                    "type": "input_value",
+                    "name": "child",
+                    "check": "element"
+                }
+            ],
+            "output": "element",
+            "colour": 200
+        },
+        {
+            "key": "dom_size",
+            "message0": "%{dom_size} \n %{size_value} %1 %{size_unit} %2",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "value",
+                    "value": "1",
+                    "check": "Number"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "unit",
+                    "options": [
+                        ["%{px}", "px"],
+                        ["%{em}", "em"],
+                        ["%{rem}", "rem"],
+                        ["%{vw}", "vw"],
+                        ["%{vh}", "vh"],
+                        ["%", "%"]
+                    ]
+                }
+            ],
+            "output": "dom_size",
+            "colour": 180
+        },
+        {
+            "key": "element_border",
+            "message0": "%{element_border} \n %{colors} %1 \n %{top} %2 \n %{bottom} %3 \n %{left} %4 \n %{right} %5",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "color",
+                    "check": "Colour"
+                },
+                {
+                    "type": "input_value",
+                    "name": "top",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "bottom",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "left",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "right",
+                    "check": "dom_size"
+                },
+            ],
+            "output": "String",
+            "colour": 160
+        },
+        {
+            "key": "element_radius",
+            "message0": "%{element_radius} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "top",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "bottom",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "left",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "right",
+                    "check": "dom_size"
+                },
+            ],
+            "output": "String",
+            "colour": 260
+        },
+        {
+            "key": "element_color",
+            "message0": "%{element_color} \n %{element_foreground} %1 %{element_background} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "color",
+                    "check": "Colour"
+                },
+                {
+                    "type": "input_value",
+                    "name": "background"
+                }
+            ],
+            "output": "String",
+            "colour": 180
+        },
+        {
+            "key": "element_padding",
+            "message0": "%{element_padding} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "top",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "bottom",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "left",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "right",
+                    "check": "dom_size"
+                },
+            ],
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "element_margin",
+            "message0": "%{element_margin} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "top",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "bottom",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "left",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "right",
+                    "check": "dom_size"
+                },
+            ],
+            "output": "String",
+            "colour": 220
+        },
+        {
+            "key": "element_position",
+            "message0": "%{element_position} \n %{position_type} %1 \n %{top} %2 \n %{bottom} %3 \n %{left} %4 \n %{right} %5",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{element_static}", "static"],
+                        ["%{element_fixed}", "fixed"],
+                        ["%{element_absolute}", "absolute"],
+                        ["%{element_relative}", "relative"],
+                        ["%{element_sticky}", "sticky"]
+                    ]
+                },
+                {
+                    "type": "input_value",
+                    "name": "top",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "bottom",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "left",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "right",
+                    "check": "dom_size"
+                },
+            ],
+            "output": "String",
+            "colour": 190
+        },
+        {
+            "key": "element_display",
+            "message0": "%{element_display} %1",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        ["%{element_block}", "block"],
+                        ["%{element_inline}", "inline"],
+                        ["%{element_inline_block}", "inline-block"],
+                        ["%{element_none}", "none"],
+                        ["%{element_flex}", "flex"],
+                        ["%{element_grid}", "grid"]
+                    ]
+                }
+            ],
+            "output": "String",
+            "colour": 330
+        },
+        {
+            "key": "element_display_flex",
+            "message0": "%{element_display_flex} \n %{justify_items} %1 \n %{align_items} %2 \n %{justify_content} %3 \n %{align_content} %4 \n %{flex_direction} %5",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "justify_items",
+                    "options": [
+                        ["%{element_flex_items_stretch}", "stretch"],
+                        ["%{element_flex_items_center}", "center"],
+                        ["%{element_flex_items_start}", "start"],
+                        ["%{element_flex_items_end}", "end"],
+                    ]
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "align_items",
+                    "options": [
+                        ["%{element_flex_items_stretch}", "stretch"],
+                        ["%{element_flex_items_center}", "center"],
+                        ["%{element_flex_items_start}", "start"],
+                        ["%{element_flex_items_end}", "end"],
+                    ]
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "justify_content",
+                    "options": [
+                        ["%{element_flex_content_spacebetween}", "space-between"],
+                        ["%{element_flex_content_spacearound}", "space-around"],
+                        ["%{element_flex_content_spaceevenly}", "space-evenly"],
+                        ["%{element_flex_items_center}", "center"],
+                        ["%{element_flex_items_start}", "start"],
+                        ["%{element_flex_items_end}", "end"],
+                    ]
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "align_content",
+                    "options": [
+                        ["%{element_flex_content_spacebetween}", "space-between"],
+                        ["%{element_flex_content_spacearound}", "space-around"],
+                        ["%{element_flex_content_spaceevenly}", "space-evenly"],
+                        ["%{element_flex_items_center}", "center"],
+                        ["%{element_flex_items_start}", "start"],
+                        ["%{element_flex_items_end}", "end"],
+                    ]
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "flex_direction",
+                    "options": [
+                        ["%{element_column}", "row"],
+                        ["%{element_row}", "column"],
+                    ]
+                }
+            ],
+            "output": "String",
+            "colour": 130
+        },
+        {
+            "key": "element_display_grid",
+            "message0": "%{element_display_grid} \n %{element_column} %1 ",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "value",
+                    "value": "1",
+                    "check": "Number"
+
+                }
+            ],
+            "output": "Number",
+            "colour": 230
+        },
+        {
+            "key": "element_call",
+            "message0": "%{element_call} \n %{element} %1 \n %{element_call_name} %2 \n %{element_call_args} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "name",
+                    "options": [
+                        ["%{element_focus}", "focus"],
+                        ["%{element_blur}", "blur"],
+                        ["%{element_click}", "click"],
+                        ["%{element_remove}", "remove"],
+                        ["%{element_append}", "append"],
+                        ["%{element_play}", "play"],
+                        ["%{element_pause}", "pause"],
+                        ["%{element_fastSeek}", "fastSeek"],
+                    ]
+                },
+                {
+                    "type": "input_value",
+                    "name": "args",
+                    "check": "Array"
+                }
+            ],
+            "output": "Number",
+            "colour": 120
+        },
+    ]
+
+    export function init() {
+        initGenerator()
+        Tanslate.tr(blocks).forEach((item: any) => {
+            Blockly.Blocks[item.key] = {
+                init: function (this: Blockly.Block) {
+                    this.jsonInit(item);
+                }
             }
-        ],
-        "output": "element_selector",
-        "colour": 10
-    },
-    {
-        "key": "get_element",
-        "message0": "%{get_element} %1",
-        "args0": [
-            {
-                "type": "input_value",
-                "name": "condition",
-                "check": "element_selector"
+        })
+    }
+
+    export function getTools() {
+        const domBlocks = {
+            kind: 'category',
+            name: Blockly.Msg['dom'],
+            contents: [] as any[]
+        }
+        blocks.forEach((item: any) => {
+            domBlocks.contents.push({
+                kind: 'block',
+                type: item.key
+            })
+        })
+
+        return domBlocks
+    }
+
+    function initGenerator() {
+        javascriptGenerator.forBlock['element_style'] = function (block: Blockly.Block) {
+            return block.getFieldValue('value');
+        }
+        javascriptGenerator.forBlock['element_attribute'] = function (block: Blockly.Block) {
+            const val = block.getFieldValue('value');
+            return val
+        }
+        javascriptGenerator.forBlock['element_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const t = block.getFieldValue('type');
+            const attribute = generator.statementToCode(block, 'attribute').trim();
+            const val = generator.valueToCode(block, 'value', 0).trim();
+            if (t === 'css') {
+                return `${val}`
+            } else {
+                return `[${attribute}=${val}]`
             }
-        ],
-        "output": "element",
-        "colour": 260
-    },
-    {
-        "key": "set_element",
-        "message0": "%{set_element} %1 %{attribute} %2 %{to} %3",
-        "args0": [
-            {
-                "type": "input_value",
-                "name": "element",
-                "check": "element"
-            },
-            {
-                "type": "input_value",
-                "name": "attribute",
-                "check": [
-                    "element_attribute",
-                    "element_style"
-                ]
-            },
-            {
-                "type": "input_value",
-                "name": "value"
+        }
+        javascriptGenerator.forBlock['get_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const val = generator.statementToCode(block, 'condition');
+            return `document.querySelector(${val.trim()})`;
+        }
+        javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'element').trim();
+            const attribute = generator.statementToCode(block, 'attribute').trim();
+            let value = ''
+            try {
+                value = generator.statementToCode(block, 'value').trim();
+            } catch (error) {
+                value = generator.valueToCode(block, 'value', 0);
             }
-        ],
-        "colour": 360,
-        "attributes": ""
-    },
-    {
-        "key": "element_type",
-        "message0": "%{element_type} %1",
-        "args0": [
-            {
-                "type": "field_dropdown",
-                "name": "value",
-                "options": [
-                    ["%{element_div}", "div"],
-                    ["%{element_span}", "span"],
-                    ["%{element_p}", "p"],
-                    ["%{element_h1}", "h1"],
-                    ["%{element_h2}", "h2"],
-                    ["%{element_h3}", "h3"],
-                    ["%{element_h4}", "h4"],
-                    ["%{element_h5}", "h5"],
-                    ["%{element_h6}", "h6"],
-                    ["%{element_a}", "a"],
-                    ["%{element_img}", "img"],
-                    ["%{element_input}", "input"],
-                    ["%{element_button}", "button"],
-                    ["%{element_textarea}", "textarea"],
-                    ["%{element_select}", "select"],
-                    ["%{element_option}", "option"],
-                    ["%{element_table}", "table"],
-                    ["%{element_tr}", "tr"],
-                    ["%{element_td}", "td"],
-                    ["%{element_th}", "th"],
-                ]
+            if (attribute === 'style') {
+                value = generator.statementToCode(block, 'value').trim();
+                return `Object.assign(${element}.style,${value});`
             }
-        ],
-        "output": "element_type",
-        "colour": 100
-    },
-    {
-        "key": "remove_element",
-        "message0": "%{remove_element} %1",
-        "args0": [
-            {
-                "type": "input_value",
-                "name": "value",
-                "check": "element"
-            }
-        ],
-        "colour": 360
-    },
-    {
-        "key": "new_element",
-        "message0": "%{new_element} %1",
-        "args0": [
-            {
-                "type": "input_value",
-                "name": "value",
-                "check": "element_type"
-            }
-        ],
-        "output": "element",
-        "colour": 220
-    },
-    {
-        "key": "insert_element",
-        "message0": "%{insert_element} \n %{father_element} %1 %{child_element} %2",
-        "args0": [
-            {
-                "type": "input_value",
-                "name": "value",
-                "check": "element"
-            },
-            {
-                "type": "input_value",
-                "name": "value",
-                "check": "element"
-            }
-        ],
-        "output": "element",
-        "colour": 60
-    },
-]
+            return `${element}.${attribute} = '${value}';`
+        }
+        javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
+            const val = block.getFieldValue('value');
+            return val
+        }
+
+        javascriptGenerator.forBlock['remove_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'value').trim();
+            return `${element}.remove();`
+        }
+
+        javascriptGenerator.forBlock['new_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'value').trim();
+            return `document.createElement(${element});`
+        }
+
+        javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const father = generator.statementToCode(block, 'father').trim().trim();
+            const child = generator.statementToCode(block, 'child').trim().trim();
+            return `${father}.appendChild(${child});`
+        }
+
+        javascriptGenerator.forBlock['dom_size'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            const unit = block.getFieldValue('unit');
+            return `${value}${unit}`
+        }
+
+        javascriptGenerator.forBlock['element_border'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const color = generator.statementToCode(block, 'color').trim();
+            const top = generator.statementToCode(block, 'top').trim();
+            const bottom = generator.statementToCode(block, 'bottom').trim();
+            const left = generator.statementToCode(block, 'left').trim();
+            const right = generator.statementToCode(block, 'right').trim();
+            return `{borderColor: '${color}', borderWidth: '${top} ${right} ${bottom} ${left}'}`
+        }
+
+        javascriptGenerator.forBlock['element_radius'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const top = generator.statementToCode(block, 'top').trim();
+            const bottom = generator.statementToCode(block, 'bottom').trim();
+            const left = generator.statementToCode(block, 'left').trim();
+            const right = generator.statementToCode(block, 'right').trim();
+            return `{borderRadius:'${top} ${right} ${bottom} ${left}'}`
+        }
+
+        javascriptGenerator.forBlock['element_color'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const color = generator.statementToCode(block, 'color').trim();
+            const background = generator.statementToCode(block, 'background').trim();
+            return `{background: '${background}', color: '${color}'}`
+        }
+
+        javascriptGenerator.forBlock['element_padding'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const top = generator.statementToCode(block, 'top').trim();
+            const bottom = generator.statementToCode(block, 'bottom').trim();
+            const left = generator.statementToCode(block, 'left').trim();
+            const right = generator.statementToCode(block, 'right').trim();
+            return `{padding:'${top} ${right} ${bottom} ${left}'}`
+        }
+
+        javascriptGenerator.forBlock['element_margin'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const top = generator.statementToCode(block, 'top').trim();
+            const bottom = generator.statementToCode(block, 'bottom').trim();
+            const left = generator.statementToCode(block, 'left').trim();
+            const right = generator.statementToCode(block, 'right').trim();
+            return `{margin:'${top} ${right} ${bottom} ${left}'}`
+        }
+
+        javascriptGenerator.forBlock['element_position'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const type = block.getFieldValue('type');
+            const top = generator.statementToCode(block, 'top').trim();
+            const bottom = generator.statementToCode(block, 'bottom').trim();
+            const left = generator.statementToCode(block, 'left').trim();
+            const right = generator.statementToCode(block, 'right').trim();
+            return `{position:'${type}', top:'${top}', bottom:'${bottom}', left:'${left}', right:'${right}'}`
+        }
+
+        javascriptGenerator.forBlock['element_display'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{display:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['element_display_flex'] = function (block: Blockly.Block) {
+            const justify_items = block.getFieldValue('justify_items');
+            const align_items = block.getFieldValue('align_items');
+            const justify_content = block.getFieldValue('justify_content');
+            const align_content = block.getFieldValue('align_content');
+            const flex_direction = block.getFieldValue('flex_direction');
+            return `{justifyItems:'${justify_items}', alignItems:'${align_items}', justifyContent:'${justify_content}', alignContent:'${align_content}', flexDirection:'${flex_direction}'}`
+        }
+
+        javascriptGenerator.forBlock['element_display_grid'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{gridTemplateColumns:'repeat(${value}, minmax(0, 1fr))'}`
+        }
+
+        javascriptGenerator.forBlock['element_call'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'element').trim();
+            const name = block.getFieldValue('name');
+            const args = generator.statementToCode(block, 'args').trim();
+            return `${element}.${name}(...${args})`
+        }
+    }
+
+} 

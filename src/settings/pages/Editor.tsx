@@ -7,6 +7,7 @@ import DarkTheme from '@blockly/theme-dark';
 import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
 import { javascriptGenerator } from 'blockly/javascript';
+// import { ComUtils } from '@/utils/com';
 
 export default function () {
     let box: any
@@ -18,17 +19,37 @@ export default function () {
         await CustomBlocks.setCustonLocale('zh');
         CustomBlocks.init()
         const coreBlocks = CustomBlocks.getCoreBlocks()
-        workspace = Blockly.inject(box, { toolbox: {
-            contents:coreBlocks
-        }, theme: DarkTheme });
+        workspace = Blockly.inject(box, {
+            toolbox: {
+                contents: coreBlocks
+            },
+            zoom: {
+                controls: true,
+                wheel: true,
+                startScale: 1.0,
+                maxScale: 3,
+                minScale: 0.3,
+                scaleSpeed: 1.2,
+                pinch: true
+            },
+            theme: DarkTheme
+        });
     }
 
     const loadSource = async () => {
         const res = await ProjectService.one(query.id as any).catch(() => undefined)
         setSource(res)
+        if (res && res.source) {
+            try {
+                const state = JSON.parse(res.source)
+                Blockly.serialization.workspaces.load(state, workspace)
+            } catch (error) {
+                console.log('load source error', error)
+            }
+        }
     }
 
-    const saveCode = () => {
+    const saveCode = async () => {
         let data = source()
         if (!data) {
             data = {
@@ -46,14 +67,20 @@ export default function () {
         const code = javascriptGenerator.workspaceToCode(workspace);
 
         data.code = code
-        data.source = code
-        // ProjectService.save(data)
+        const state = Blockly.serialization.workspaces.save(workspace)
+        data.source = JSON.stringify(state)
         console.log(code)
+        // try {
+        //     ProjectService.save(data)
+        //     await ComUtils.callChromeMethod('registScripts', {})
+        // } catch (error) {
+        //     console.log(error)
+        // }
     }
 
-    onMount(() => {
-        loadSource()
-        initEditor()
+    onMount(async () => {
+        await initEditor()
+        await loadSource()
     })
 
     onCleanup(() => {

@@ -101,7 +101,7 @@ export default function () {
                 New
             </button>
         </div>
-        <SdTable hideFields={['code']} opration={['delete', 'edit', 'code']} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor} />
+        <SdTable hideFields={['code','source']} opration={['delete', 'edit', 'code']} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor} />
         <Popup title={form().id ? "Edit Project" : "New Project"} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
