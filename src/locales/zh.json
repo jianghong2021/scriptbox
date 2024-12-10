@@ -1,4 +1,15 @@
 {
+    "save":"保存",
+    "cancel":"取消",
+    "close":"关闭",
+    "delete":"删除",
+    "add":"添加",
+    "edit":"编辑",
+    "copy":"复制",
+    "paste":"粘贴",
+    "cut":"剪切",
+    "blockly":"可视化编码",
+    "text_code":"文本编码",
     "lists":"列表",
     "logic":"逻辑",
     "loops":"循环",
@@ -148,5 +159,13 @@
     "element_autoplay":"自动播放",
     "element_controls":"控制",
     "element_fastSeek":"快进到",
-    "list_custom":"自定义列表"
+    "list_custom":"自定义列表",
+    "list_merge":"合并列表",
+    "list_separator":"分隔符",
+    "async_func":"异步函数",
+    "func_name":"函数名",
+    "func_args":"参数",
+    "func_body":"函数体",
+    "func_is_async":"异步",
+    "func_return":"函数返回"
 }

@@ -75,7 +75,7 @@ export namespace Dom {
                 }
             ],
             "output": "element_attribute",
-            "colour": 180,
+            "colour": 100,
             "tooltip": "%{element_attribute}"
         },
         {
@@ -108,7 +108,7 @@ export namespace Dom {
                 }
             ],
             "output": "element_selector",
-            "colour": 10
+            "colour": 100
         },
         {
             "key": "get_element",
@@ -121,7 +121,7 @@ export namespace Dom {
                 }
             ],
             "output": "element",
-            "colour": 260
+            "colour": 100
         },
         {
             "key": "set_element",
@@ -144,7 +144,9 @@ export namespace Dom {
                     "name": "value"
                 }
             ],
-            "colour": 360,
+            "colour": 100,
+            "nextStatement": null,
+            "previousStatement":null,
             "attributes": ""
         },
         {
@@ -193,7 +195,9 @@ export namespace Dom {
                     "check": "element"
                 }
             ],
-            "colour": 360
+            "nextStatement": null,
+            "previousStatement":null,
+            "colour": 100
         },
         {
             "key": "new_element",
@@ -206,7 +210,9 @@ export namespace Dom {
                 }
             ],
             "output": "element",
-            "colour": 220
+            "nextStatement": null,
+            "previousStatement":null,
+            "colour": 100
         },
         {
             "key": "insert_element",
@@ -223,8 +229,9 @@ export namespace Dom {
                     "check": "element"
                 }
             ],
-            "output": "element",
-            "colour": 200
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 100
         },
         {
             "key": "dom_size",
@@ -250,7 +257,7 @@ export namespace Dom {
                 }
             ],
             "output": "dom_size",
-            "colour": 180
+            "colour": 100
         },
         {
             "key": "element_border",
@@ -283,7 +290,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
-            "colour": 160
+            "colour": 100
         },
         {
             "key": "element_radius",
@@ -311,7 +318,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
-            "colour": 260
+            "colour": 100
         },
         {
             "key": "element_color",
@@ -328,7 +335,7 @@ export namespace Dom {
                 }
             ],
             "output": "String",
-            "colour": 180
+            "colour": 100
         },
         {
             "key": "element_padding",
@@ -356,7 +363,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
-            "colour": 200
+            "colour": 100
         },
         {
             "key": "element_margin",
@@ -384,7 +391,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
-            "colour": 220
+            "colour": 100
         },
         {
             "key": "element_position",
@@ -423,7 +430,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
-            "colour": 190
+            "colour": 100
         },
         {
             "key": "element_display",
@@ -443,7 +450,7 @@ export namespace Dom {
                 }
             ],
             "output": "String",
-            "colour": 330
+            "colour": 100
         },
         {
             "key": "element_display_flex",
@@ -503,7 +510,7 @@ export namespace Dom {
                 }
             ],
             "output": "String",
-            "colour": 130
+            "colour": 100
         },
         {
             "key": "element_display_grid",
@@ -518,7 +525,7 @@ export namespace Dom {
                 }
             ],
             "output": "Number",
-            "colour": 230
+            "colour": 100
         },
         {
             "key": "element_call",
@@ -549,8 +556,10 @@ export namespace Dom {
                     "check": "Array"
                 }
             ],
-            "output": "Number",
-            "colour": 120
+            "output": null,
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 100
         },
     ]
 
@@ -616,11 +625,11 @@ export namespace Dom {
                 value = generator.statementToCode(block, 'value').trim();
                 return `Object.assign(${element}.style,${value});`
             }
-            return `${element}.${attribute} = '${value}';`
+            return `${element}.${attribute} = ${value};`
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
             const val = block.getFieldValue('value');
-            return val
+            return `"${val}"`
         }
 
         javascriptGenerator.forBlock['remove_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

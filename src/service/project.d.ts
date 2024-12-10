@@ -8,6 +8,7 @@ interface ProjectItem {
     installTime: number
     author: string
     version: string
+    size?: number
     enabled: boolean
     public?: boolean
 }

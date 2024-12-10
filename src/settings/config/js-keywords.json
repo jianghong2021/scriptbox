@@ -1,0 +1,122 @@
+[
+    {
+        "label": "if",
+        "type": "keyword"
+    },
+    {
+        "label": "else",
+        "type": "keyword"
+    },
+    {
+        "label": "for",
+        "type": "keyword"
+    },
+    {
+        "label": "while",
+        "type": "keyword"
+    },
+    {
+        "label": "function",
+        "type": "keyword"
+    },
+    {
+        "label": "var",
+        "type": "keyword"
+    },
+    {
+        "label": "let",
+        "type": "keyword"
+    },
+    {
+        "label": "const",
+        "type": "keyword"
+    },
+    {
+        "label": "switch",
+        "type": "keyword"
+    },
+    {
+        "label": "case",
+        "type": "keyword"
+    },
+    {
+        "label": "default",
+        "type": "keyword"
+    },
+    {
+        "label": "break",
+        "type": "keyword"
+    },
+    {
+        "label": "continue",
+        "type": "keyword"
+    },
+    {
+        "label": "return",
+        "type": "keyword"
+    },
+    {
+        "label": "throw",
+        "type": "keyword"
+    },
+    {
+        "label": "try",
+        "type": "keyword"
+    },
+    {
+        "label": "catch",
+        "type": "keyword"
+    },
+    {
+        "label": "finally",
+        "type": "keyword"
+    },
+    {
+        "label": "debugger",
+        "type": "keyword"
+    },
+    {
+        "label": "export",
+        "type": "keyword"
+    },
+    {
+        "label": "import",
+        "type": "keyword"
+    },
+    {
+        "label": "class",
+        "type": "keyword"
+    },
+    {
+        "label": "extends",
+        "type": "keyword"
+    },
+    {
+        "label": "super",
+        "type": "keyword"
+    },
+    {
+        "label": "with",
+        "type": "keyword"
+    },
+    {
+        "label": "new",
+        "type": "keyword"
+    },
+    {
+        "label": "this",
+        "type": "keyword"
+    },
+    {
+        "label": "yield",
+        "type": "keyword"
+    },
+    {
+        "label": "async",
+        "type": "keyword"
+    },
+    {
+        "label": "await",
+        "type": "keyword"
+    }
+]

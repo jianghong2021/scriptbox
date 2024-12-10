@@ -5,12 +5,14 @@ import { registerFieldColour } from '@blockly/field-colour';
 import { Colors } from './colors';
 import { Dom } from './dom';
 import { Lists } from './lists';
+import { Funcs } from './funcs';
 export namespace CustomBlocks {
     export function init() {
         Lists.init()
         Dom.init()
         Colors.init()
         Network.init()
+        Funcs.init()
         registerFieldColour()
     }
 
@@ -20,7 +22,7 @@ export namespace CustomBlocks {
             if (key === 'blocks') {
                 continue
             }
-            if (key === 'variablesDynamic') {
+            if (key === 'variablesDynamic' || key === 'procedures') {
                 continue
             }
             const item = {
@@ -33,19 +35,24 @@ export namespace CustomBlocks {
                 continue
             }
             for (const k in itemBlocks.blocks) {
-                
+
                 item.contents.push({
                     kind: 'block',
                     type: k
                 })
             }
+            if (key === 'lists') {
+                const listsBlocks = Lists.getTools()
+                item.contents.unshift(...listsBlocks.contents)
+            }
             ar.push(item)
         }
-        const listsBlocks = Lists.getTools()
-        const domBlocks = Dom.getTools()
-        const colorsBlocks = Colors.getTools()
-        const netBlocks = Network.getTools()
-        ar.push(listsBlocks,colorsBlocks,domBlocks,netBlocks)
+        ar.push(...[
+            Colors.getTools(),
+            Dom.getTools(),
+            Network.getTools(),
+            Funcs.getTools()
+        ])
         return ar
     }
 

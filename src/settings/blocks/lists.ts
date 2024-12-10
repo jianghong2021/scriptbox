@@ -23,6 +23,24 @@ export namespace Lists {
             "output": "Array",
             "colour": 210
         },
+        {
+            "key": "list_merge",
+            "message0": "%{list_merge} %1 %{list_separator} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "list",
+                    "check": "Array"
+                },
+                {
+                    "type": "input_value",
+                    "name": "separator",
+                    "check": "String"
+                }
+            ],
+            "output": "String",
+            "colour": 210
+        },
     ]
     export function init() {
         initGenerator()
@@ -30,15 +48,17 @@ export namespace Lists {
             Blockly.Blocks[item.key] = {
                 init: function (this: Blockly.Block) {
                     this.jsonInit(item);
-                    this.setOnChange((changeEvent) => {
+                    if(item.key === 'list_custom') {
+                        this.setOnChange((changeEvent) => {
 
-                        if (changeEvent.type !== 'selected') {
-                            return
-                        }
-                        if (needAdd(this)) {
-                            this.appendValueInput('value_' + this.getChildren(false).length);
-                        }
-                    })
+                            if (changeEvent.type !== 'selected') {
+                                return
+                            }
+                            if (needAdd(this)) {
+                                this.appendValueInput('value_' + this.getChildren(false).length);
+                            }
+                        })
+                    }
                 }
             }
         })
@@ -76,8 +96,9 @@ export namespace Lists {
         const size = block.inputList.length
         return ar.length + 1 === size
     }
+    
     function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: any = undefined
+        let val: string|undefined = undefined
         try {
             val = generator.statementToCode(block, name).trim();
         } catch (error) {
@@ -97,6 +118,12 @@ export namespace Lists {
                 temp[i] = getValue(block, generator, 'value_' + i);
             }
             return `[${temp.join(',')}]`;
+        }
+
+        javascriptGenerator.forBlock['list_merge'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const list = getValue(block, generator, 'list')?.trim();
+            const separator = getValue(block, generator, 'separator')?.trim();
+            return `${list}.join(${separator})`;
         }
     }
 }

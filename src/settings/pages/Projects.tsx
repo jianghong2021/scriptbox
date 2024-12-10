@@ -2,10 +2,15 @@ import Popup from "@/components/com/Popup"
 import SdTable from "@/components/com/SdTable"
 import { ProjectService } from "@/service/projects-api"
 import { setCurrPath } from "@/store/tabs"
-import { ComUtils } from "@/utils/com"
+import { ComUtils } from "@/utils/Com"
+import { MessageBox } from "@/utils/messagebox"
 import { useNavigate } from "@solidjs/router"
 import { createSignal, onMount } from "solid-js"
 
+const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
+const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
+const objIcon = ComUtils.getResourceUrl('/icons/obj.svg')
+const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [page, _setPage] = createSignal<Page>({ page: 0, totalPages: 0 })
@@ -87,8 +92,10 @@ export default function () {
             closePopup()
 
             await ComUtils.callChromeMethod('registScripts', {})
+            MessageBox.success('保存成功')
         } catch (error) {
             console.log(error)
+            MessageBox.error('保存失败')
         }
     }
 
@@ -96,12 +103,12 @@ export default function () {
         loadData()
     })
     return <div class="px-5 pb-5">
-        <div class="flex justify-end items-center gap-6">
-            <button class="btn" onclick={newPopup}>
-                New
+        <div class="flex justify-end items-center gap-6 py-4">
+            <button onclick={newPopup}>
+                <img class='w-6 h-6' src={newIcon} alt="newIcon" />
             </button>
         </div>
-        <SdTable hideFields={['code','source']} opration={['delete', 'edit', 'code']} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor} />
+        <SdTable hideFields={['code', 'source']} oprationIcons={[delIcon, editIcon, objIcon]} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor} />
         <Popup title={form().id ? "Edit Project" : "New Project"} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
@@ -115,6 +122,12 @@ export default function () {
                         matches
                     </p>
                     <textarea class="w-full" rows={4} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
+                        version
+                    </p>
+                    <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
                 </div>
                 <div class="flex gap-4">
                     <span class="text-[#999]">

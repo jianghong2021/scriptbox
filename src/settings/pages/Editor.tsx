@@ -7,18 +7,21 @@ import DarkTheme from '@blockly/theme-dark';
 import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
 import { javascriptGenerator } from 'blockly/javascript';
-import { ComUtils } from '@/utils/com';
-// import { ComUtils } from '@/utils/com';
+import { ComUtils } from '@/utils/Com';
 import { EditorState } from "@codemirror/state"
-import {EditorView, basicSetup} from "codemirror"
-import {javascript} from "@codemirror/lang-javascript"
-import {autocompletion} from "@codemirror/autocomplete"
-// import { defaultHighlightStyle } from "@codemirror/highlight";
+import { EditorView, basicSetup } from "codemirror"
+import { javascript } from "@codemirror/lang-javascript"
+import { oneDark } from "@codemirror/theme-one-dark";
+import { TextEditorConfig } from '../config/text-editor';
+import { MessageBox } from '@/utils/messagebox';
 enum EditorType {
     Blockly,
     Text
 }
 
+const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
+const textIcon = ComUtils.getResourceUrl('/icons/obj.svg')
+const saveIcon = ComUtils.getResourceUrl('/icons/save.svg')
 export default function () {
     let box: any
     let workspace: Blockly.WorkspaceSvg | EditorView
@@ -56,64 +59,21 @@ export default function () {
         }
     }
 
-    const loadSource = async () => {
-        const res = await ProjectService.one(query.id as any).catch(() => undefined)
-        setSource(res)
-        if (res && res.source && workspace instanceof Blockly.WorkspaceSvg) {
-            try {
-                const state = JSON.parse(res.source)
-                Blockly.serialization.workspaces.load(state, workspace)
-            } catch (error) {
-                console.log('load source error', error)
-            }
-        }
-    }
-
-    const saveCode = async () => {
-        let data = source()
-        if (!data) {
-            data = {
-                id: 0,
-                name: "untitled",
-                matches: ['*://*/*'],
-                code: "console.log('hello script')",
-                source: "",
-                installTime: Date.now(),
-                author: "local user",
-                version: "1.0.0",
-                enabled: true
-            }
-        }
-        if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
-            const code = javascriptGenerator.workspaceToCode(workspace);
-            data.code = code
-            const state = Blockly.serialization.workspaces.save(workspace)
-            data.source = JSON.stringify(state)
-            console.log(code)
-        }
-
-        try {
-            ProjectService.save(data)
-            await ComUtils.callChromeMethod('registScripts', {})
-        } catch (error) {
-            console.log(error)
-        }
-    }
-
     const initTextEditor = async () => {
         const res = source()
         workspace = new EditorView({
             state: EditorState.create({
-                doc: res?.code || "//script dog",
+                doc: res?.code || TextEditorConfig.getEmptyTemplate(),
                 extensions: [
                     basicSetup,
-                    autocompletion(),
+                    TextEditorConfig.getCustomCompletion(),
                     javascript(),
+                    oneDark,
                 ]
             }),
             parent: box
         })
-        
+
     }
 
     const changeEditor = async (t: EditorType) => {
@@ -137,6 +97,52 @@ export default function () {
         }
     }
 
+    const loadSource = async () => {
+        const res = await ProjectService.one(query.id as any).catch(() => undefined)
+        setSource(res)
+        if (res && res.source && workspace instanceof Blockly.WorkspaceSvg) {
+            try {
+                const state = JSON.parse(res.source)
+                Blockly.serialization.workspaces.load(state, workspace)
+            } catch (error) {
+                console.log('load source error', error)
+            }
+        }
+    }
+
+    const saveCode = async () => {
+        let data = source()
+        if (!data) {
+            data = {
+                id: 0,
+                name: "untitled",
+                matches: ['*://*/*'],
+                code: TextEditorConfig.getEmptyTemplate(),
+                source: "",
+                installTime: Date.now(),
+                author: "local user",
+                version: "1.0.0",
+                enabled: true
+            }
+        }
+        if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
+            const code = javascriptGenerator.workspaceToCode(workspace);
+            data.code = TextEditorConfig.getEmptyTemplate(code)
+            const state = Blockly.serialization.workspaces.save(workspace)
+            data.source = JSON.stringify(state)
+            console.log(data.code)
+        }
+        
+        try {
+            ProjectService.save(data)
+            await ComUtils.callChromeMethod('registScripts', {})
+            MessageBox.success('保存成功')
+        } catch (error) {
+            console.log(error)
+            MessageBox.success('保存失败')
+        }
+    }
+
     onMount(async () => {
         Blockly.setLocale(zh as any);
         await CustomBlocks.setCustonLocale('zh');
@@ -149,15 +155,15 @@ export default function () {
         clearEditor()
     })
     return <div class='w-full h-full relative'>
-        <div class="absolute z-[999] top-0 right-0 flex items-center gap-6 p-4">
-            <button class="btn" onclick={() => changeEditor(EditorType.Blockly)}>
-                Blockly
+        <div class="absolute z-[999] top-0 right-0 flex items-center gap-2 p-4">
+            <button title={Blockly.Msg['blockly']} onclick={() => changeEditor(EditorType.Blockly)}>
+                <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{'opacity-40': editorType() === EditorType.Blockly}}/>
             </button>
-            <button class="btn" onclick={() => changeEditor(EditorType.Text)}>
-                Text
+            <button title={Blockly.Msg['text_code']} onclick={() => changeEditor(EditorType.Text)} classList={{'opacity-40': editorType() === EditorType.Text}}>
+                <img class='w-6 h-6' src={textIcon} alt="textIcon" />
             </button>
-            <button class="btn" onclick={saveCode}>
-                Save
+            <button title={Blockly.Msg['save']} onclick={saveCode}>
+                <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />
             </button>
         </div>
         <div ref={box} class='w-full h-full'></div>

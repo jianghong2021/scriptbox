@@ -1,4 +1,4 @@
-import { ComUtils } from "@/utils/com"
+import { ComUtils } from "@/utils/Com"
 import { For, Accessor, Show, Switch, Match, createSignal } from "solid-js"
 import Popup from "./Popup"
 interface Page {
@@ -15,21 +15,28 @@ interface Props {
     fields?: string[]
     opration?: string[]
     hideFields?: string[]
+    oprationIcons?: string[]
     onFieldClick?: (item: any, k: any) => void
 }
-
+const leftIcon = ComUtils.getResourceUrl('/icons/left.svg')
+const rightIcon = ComUtils.getResourceUrl('/icons/right.svg')
 export default function CustomTable(props: Props) {
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal()
-    const getCols = (val?: any) => {
-        let cols = []
-        if (props.items().length > 0 && val == undefined) {
+    const getCols = (opration = false) => {
+        let cols: any[] = []
+        if (props.items().length > 0) {
             cols = Reflect.ownKeys(props.items()[0])
-        } else if (val == undefined) {
+        } else {
             cols = []
         }
-        cols = val?Reflect.ownKeys(val):[]
-        return cols.filter(k => !props.hideFields?.includes(String(k)))
+        if (props.hideFields) {
+            cols = cols.filter(k => !props.hideFields?.includes(String(k)))
+        }
+        if (cols.length > 0 && opration) {
+            cols.push('opration')
+        }
+        return cols
     }
     const getVal = (val: any, k: string | symbol) => {
         if (typeof val !== 'object' || val == null || val === undefined) {
@@ -103,10 +110,10 @@ export default function CustomTable(props: Props) {
     }
 
     return <div class="w-full overflow-auto">
-        <table class=" w-full">
+        <table class=" w-full text-sm">
             <thead class=" sticky top-0">
                 <tr class=" font-bold text-gray-400">
-                    <For each={getCols()}>
+                    <For each={getCols(true)}>
                         {
                             k => <td>
                                 <div class="p-2">
@@ -122,27 +129,27 @@ export default function CustomTable(props: Props) {
             <tbody>
                 <For each={props.items()}>
                     {
-                        item => <tr class=" hover:bg-slate-700">
-                            <For each={getCols(item)}>
+                        item => <tr class=" hover:bg-[#1f2125]">
+                            <For each={getCols()}>
                                 {
                                     k => <TableItem item={item} k={k} />
                                 }
                             </For>
                             <td class=" sticky right-0 ">
-                                <div class="flex gap-2 justify-end">
+                                <div class="flex gap-3">
                                     <Show when={props.deleteItem}>
-                                        <button class="btn-danger" onclick={() => showDelete(item)}>
-                                            {props.opration?.[0] || 'delete'}
+                                        <button onclick={() => showDelete(item)}>
+                                            <img class="w-5 h-5" src={props.oprationIcons?.[0]} alt="delete" />
                                         </button>
                                     </Show>
                                     <Show when={props.editItem}>
-                                        <button class="btn" onclick={() => props.editItem?.(item)}>
-                                            {props.opration?.[1] || 'edit'}
+                                        <button onclick={() => props.editItem?.(item)}>
+                                            <img class="w-5 h-5" src={props.oprationIcons?.[1]} alt="delete" />
                                         </button>
                                     </Show>
                                     <Show when={props.detail}>
-                                        <button class="btn" onclick={() => props.detail?.(item)}>
-                                            {props.opration?.[2] || 'detail'}
+                                        <button onclick={() => props.detail?.(item)}>
+                                            <img class="w-5 h-5" src={props.oprationIcons?.[2]} alt="delete" />
                                         </button>
                                     </Show>
                                 </div>
@@ -158,18 +165,18 @@ export default function CustomTable(props: Props) {
             </span>
 
             <Show when={props.page().page > 0}>
-                <button class="btn" onclick={() => changePage(0)}>
-                    prev
+                <button onclick={() => changePage(0)}>
+                    <img class="w-5 h-5" src={leftIcon} alt="leftIcon" />
                 </button>
             </Show>
             <Show when={props.page().page < props.page().totalPages - 1}>
-                <button class="btn" onclick={() => changePage(1)}>
-                    next
+                <button onclick={() => changePage(1)}>
+                    <img class="w-5 h-5" src={rightIcon} alt="rightIcon" />
                 </button>
             </Show>
 
         </div>
-        <Popup show={deletePopup} title="delete" close={() => setDeletePopup(false)} ok={deleteItem}>
+        <Popup show={deletePopup} title="warning" close={() => setDeletePopup(false)} ok={deleteItem}>
             <h3>Are you sure you want to delete this item?</h3>
         </Popup>
     </div>

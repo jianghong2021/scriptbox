@@ -1,3 +1,4 @@
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
 export namespace Network {
@@ -27,12 +28,13 @@ export namespace Network {
                     "check": "String"
                 },
             ],
-            "output": "",
+            "output": "Promise",
             "colour": 360
         },
     ]
 
     export function init(){
+        initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
             Blockly.Blocks[item.key] = {
                 init: function (this: any) {
@@ -56,5 +58,28 @@ export namespace Network {
         })
 
         return netBlocks
+    }
+
+    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
+        let val: string|undefined = undefined
+        try {
+            val = generator.statementToCode(block, name).trim();
+        } catch (error) {
+            try {
+                val = generator.valueToCode(block, name, 0);
+            } catch (error) {
+                val = undefined
+            }
+        }
+        return val
+    }
+
+    function initGenerator(){
+        javascriptGenerator.forBlock['net_request'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const method = getValue(block, generator, 'method')?.trim();
+            const url = getValue(block, generator, 'url')?.trim();
+            const body = getValue(block, generator, 'body')?.trim();
+            return `fetch(${url}, { method: '${method}', body: ${body} })`;
+        }
     }
 }
