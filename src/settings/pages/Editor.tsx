@@ -130,7 +130,8 @@ export default function () {
             data.code = TextEditorConfig.getEmptyTemplate(code)
             const state = Blockly.serialization.workspaces.save(workspace)
             data.source = JSON.stringify(state)
-            console.log(data.code)
+        }else if (editorType() === EditorType.Text && workspace instanceof EditorView) {
+            data.code = workspace.state.doc.toString()
         }
         
         try {
