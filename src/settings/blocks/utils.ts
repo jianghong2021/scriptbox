@@ -1,0 +1,263 @@
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
+import { Tanslate } from "./translate";
+import * as Blockly from 'blockly/core';
+export namespace Utils {
+    const blocks = [
+        {
+            "key": "await_time",
+            "message0": "%{await_time} %1 %{milliseconds}",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "time",
+                    "value": 1000,
+                    "min": 0,
+                    "max": 60 * 1000,
+                    "precision": 1
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "set_cache",
+            "message0": "%{set_cache} \n %{key} %1 %{value} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": ["String", "Number"],
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "get_cache",
+            "message0": "%{get_cache} %{key} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                }
+            ],
+            "output": null,
+            "colour": 200
+        },
+        {
+            "key": "clear_cache",
+            "message0": "%{clear_cache} %{key} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "serialize_data",
+            "message0": "%{serialize_data} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": ["Array", "Object"]
+                }
+            ],
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "unserialize_data",
+            "message0": "%{unserialize_data} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "output": ["Array", "Object"],
+            "colour": 200
+        },
+        {
+            "key": "open_tab",
+            "message0": "%{open_tab} \n %{net_url} %1 \n %{element_name} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "url",
+                    "check": "String"
+                },
+                {
+                    "type": "field_input",
+                    "name": "name",
+                    "text": "_blank"
+                }
+            ],
+            "output": "open_tab",
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "close_tab",
+            "message0": "%{close_tab} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "tab",
+                    "check": "open_tab"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "read_clipboard",
+            "message0": "%{read_clipboard}",
+            "output": "Promise",
+            "colour": 200
+        },
+        {
+            "key": "write_clipboard",
+            "message0": "%{write_clipboard} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Promise",
+            "colour": 200
+        },
+    ]
+    open()
+    export function init(){
+        initGenerator()
+        Tanslate.tr(blocks).forEach((item: any) => {
+            Blockly.Blocks[item.key] = {
+                init: function (this: any) {
+                    this.jsonInit(item);
+                }
+            }
+        })
+    }
+
+    export function getTools() {
+        const netBlocks = {
+            kind: 'category',
+            name: Blockly.Msg['utils'],
+            contents: [] as any[]
+        }
+        blocks.forEach((item: any) => {
+            netBlocks.contents.push({
+                kind: 'block',
+                type: item.key
+            })
+        })
+
+        return netBlocks
+    }
+
+    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
+        let val: string|undefined = undefined
+        try {
+            val = generator.statementToCode(block, name).trim();
+        } catch (error) {
+            try {
+                val = generator.valueToCode(block, name, 0);
+            } catch (error) {
+                val = undefined
+            }
+        }
+        return val
+    }
+
+    function initGenerator(){
+        javascriptGenerator.forBlock['await_time'] = function (block: Blockly.Block, _generator: JavascriptGenerator) {
+            const time = block.getFieldValue('time');
+            return `await new Promise(resolve => setTimeout(resolve, ${time}));`;
+        }
+
+        javascriptGenerator.forBlock['set_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            const value = getValue(block, generator, 'value');
+            if (!key || value===undefined) {
+                throw new Error(block.id);
+            }
+            return `localStorage.setItem(${key}, ${value});`;
+        }
+        javascriptGenerator.forBlock['get_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `localStorage.getItem(${key})`;
+        }
+        javascriptGenerator.forBlock['clear_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `localStorage.removeItem(${key})`;
+        }
+        javascriptGenerator.forBlock['serialize_data'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `JSON.stringify(${value})`;
+        }
+
+        javascriptGenerator.forBlock['unserialize_data'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `JSON.parse(${value})`;
+        }
+
+        javascriptGenerator.forBlock['open_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'url');
+            const name = getValue(block, generator, 'name');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `window.open(${value}, ${name})`;
+        }
+        javascriptGenerator.forBlock['close_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const tab = getValue(block, generator, 'tab');
+            if (!tab) {
+                throw new Error(block.id);
+            }
+            return `${tab}.close()`;
+        }
+        javascriptGenerator.forBlock['read_clipboard'] = function () {
+            return `navigator.clipboard.readText()`;
+        }
+        
+        javascriptGenerator.forBlock['write_clipboard'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `navigator.clipboard.writeText(${value})`;
+        }
+    }
+}

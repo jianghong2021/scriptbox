@@ -5,6 +5,7 @@ interface Page {
     page: number
     totalPages: number
 }
+type TableSlots = { [key: string]: any }
 interface Props {
     items: Accessor<any[]>
     page: Accessor<Page>
@@ -17,6 +18,7 @@ interface Props {
     hideFields?: string[]
     oprationIcons?: string[]
     onFieldClick?: (item: any, k: any) => void
+    slots?: TableSlots
 }
 const leftIcon = ComUtils.getResourceUrl('/icons/left.svg')
 const rightIcon = ComUtils.getResourceUrl('/icons/right.svg')
@@ -50,6 +52,14 @@ export default function CustomTable(props: Props) {
         } else {
             return v
         }
+    }
+
+    const getTdTemplate = (item: any, k: any) => {
+        const MyTmp = props.slots?.[k]
+        if(MyTmp){
+            return <MyTmp item={item} />
+        }
+        return <TableItem item={item} k={k} />
     }
 
     const onDieldClick = (item: any, k: any) => {
@@ -86,7 +96,7 @@ export default function CustomTable(props: Props) {
             </div>}>
                 <Match when={/(time|date)/i.test(String(k))}>
                     <div class="max-w-[8rem]" title={ComUtils.formatDate(getVal(item, k))}>
-                        {ComUtils.formatDate(getVal(item, k))}
+                        {ComUtils.formatDate(getVal(item, k),false,true)}
                     </div>
                 </Match>
                 <Match when={typeof getVal(item, k) === 'object' && getVal(item, k)?.length}>

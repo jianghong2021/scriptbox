@@ -24,6 +24,10 @@ export namespace Dom {
                             "title"
                         ],
                         [
+                            "%{element_name}",
+                            "title"
+                        ],
+                        [
                             "%{element_style}",
                             "style"
                         ],
@@ -79,23 +83,9 @@ export namespace Dom {
             "tooltip": "%{element_attribute}"
         },
         {
-            "key": "element_selector",
-            "message0": "%{element_selector}\n %{methods} %1 \n %2 = %3",
+            "key": "attribute_selector",
+            "message0": "%{attribute_selector}\n %1 = %2",
             "args0": [
-                {
-                    "type": "field_dropdown",
-                    "name": "type",
-                    "options": [
-                        [
-                            "属性",
-                            "attribute"
-                        ],
-                        [
-                            "css",
-                            "css"
-                        ]
-                    ]
-                },
                 {
                     "type": "input_value",
                     "name": "attribute",
@@ -107,7 +97,7 @@ export namespace Dom {
                     "check": ["String", "Number"]
                 }
             ],
-            "output": "element_selector",
+            "output": "attribute_selector",
             "colour": 100
         },
         {
@@ -117,10 +107,23 @@ export namespace Dom {
                 {
                     "type": "input_value",
                     "name": "condition",
-                    "check": "element_selector"
+                    "check": ["attribute_selector", "String"]
                 }
             ],
             "output": "element",
+            "colour": 100
+        },
+        {
+            "key": "get_element_all",
+            "message0": "%{get_element_all} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "condition",
+                    "check": ["attribute_selector", "String"]
+                }
+            ],
+            "output": "Array",
             "colour": 100
         },
         {
@@ -146,7 +149,7 @@ export namespace Dom {
             ],
             "colour": 100,
             "nextStatement": null,
-            "previousStatement":null,
+            "previousStatement": null,
             "attributes": ""
         },
         {
@@ -196,7 +199,7 @@ export namespace Dom {
                 }
             ],
             "nextStatement": null,
-            "previousStatement":null,
+            "previousStatement": null,
             "colour": 100
         },
         {
@@ -211,7 +214,7 @@ export namespace Dom {
             ],
             "output": "element",
             "nextStatement": null,
-            "previousStatement":null,
+            "previousStatement": null,
             "colour": 100
         },
         {
@@ -561,6 +564,45 @@ export namespace Dom {
             "previousStatement": null,
             "colour": 100
         },
+        {
+            "key": "element_event",
+            "message0": "%{when} %{element} %1 %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "event",
+                    "options": [
+                        ["%{event_focus}", "focus"],
+                        ["%{event_blur}", "blur"],
+                        ["%{event_click}", "click"],
+                        ["%{event_keydown}", "keydown"],
+                        ["%{event_keyup}", "keyup"],
+                        ["%{event_keypress}", "keypress"],
+                        ["%{event_scroll}", "scroll"],
+                        ["%{event_resize}", "resize"],
+                        ["%{event_wheel}", "wheel"],
+                        ["%{mouse_down}", "mousedown"],
+                        ["%{mouse_up}", "mouseup"],
+                        ["%{mouse_move}", "mousemove"],
+                    ]
+                }
+            ],
+            "message1": "%{do} %1",
+            "args1": [
+                {
+                    'type': 'input_statement',
+                    'name': 'body0',
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 100
+        },
     ]
 
     export function init() {
@@ -598,19 +640,18 @@ export namespace Dom {
             const val = block.getFieldValue('value');
             return val
         }
-        javascriptGenerator.forBlock['element_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const t = block.getFieldValue('type');
+        javascriptGenerator.forBlock['attribute_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const attribute = generator.statementToCode(block, 'attribute').trim();
             const val = generator.valueToCode(block, 'value', 0).trim();
-            if (t === 'css') {
-                return `${val}`
-            } else {
-                return `[${attribute}=${val}]`
-            }
+            return `[${attribute}=${val}]`
         }
         javascriptGenerator.forBlock['get_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const val = generator.statementToCode(block, 'condition');
             return `document.querySelector(${val.trim()})`;
+        }
+        javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const val = generator.statementToCode(block, 'condition');
+            return `document.querySelectorAll(${val.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'element').trim();
@@ -625,6 +666,9 @@ export namespace Dom {
                 value = generator.statementToCode(block, 'value').trim();
                 return `Object.assign(${element}.style,${value});`
             }
+            if (!element || !attribute) {
+                throw new Error(block.id);
+            }
             return `${element}.${attribute} = ${value};`
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
@@ -634,17 +678,26 @@ export namespace Dom {
 
         javascriptGenerator.forBlock['remove_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'value').trim();
+            if (!element) {
+                throw new Error(block.id);
+            }
             return `${element}.remove();`
         }
 
         javascriptGenerator.forBlock['new_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'value').trim();
+            if (!element) {
+                throw new Error(block.id);
+            }
             return `document.createElement(${element});`
         }
 
         javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const father = generator.statementToCode(block, 'father').trim().trim();
             const child = generator.statementToCode(block, 'child').trim().trim();
+            if (!father || !child) {
+                throw new Error(block.id);
+            }
             return `${father}.appendChild(${child});`
         }
 
@@ -725,7 +778,25 @@ export namespace Dom {
             const element = generator.statementToCode(block, 'element').trim();
             const name = block.getFieldValue('name');
             const args = generator.statementToCode(block, 'args').trim();
+            if (!element || !args) {
+                throw new Error(block.id);
+            }
             return `${element}.${name}(...${args})`
+        }
+
+        javascriptGenerator.forBlock['element_event'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'element').trim();
+            const event = block.getFieldValue('event');
+            if (!element) {
+                throw new Error(block.id);
+            }
+            let body = block.getInputTargetBlock('body0');
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            return `${element}.addEventListener('${event}', async (args_0) => {\n${lines}\n})`
         }
     }
 

@@ -11,4 +11,5 @@ interface ProjectItem {
     size?: number
     enabled: boolean
     public?: boolean
+    icon?: string
 }

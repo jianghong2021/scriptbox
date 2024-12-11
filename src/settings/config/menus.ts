@@ -5,10 +5,6 @@ export const menus = [
         path: '/'
     },
     {
-        title:'Projects',
-        path: '/projects'
-    },
-    {
         title:'Scripts',
         path: '/scripts'
     },

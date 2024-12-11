@@ -47,6 +47,7 @@ export default function () {
             theme: DarkTheme,
             media: ComUtils.getResourceUrl('/blockly/media'),
         });
+
         const res = source()
         if (!res) {
             return
@@ -126,15 +127,25 @@ export default function () {
             }
         }
         if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
-            const code = javascriptGenerator.workspaceToCode(workspace);
-            data.code = TextEditorConfig.getEmptyTemplate(code)
+            try {
+                const code = javascriptGenerator.workspaceToCode(workspace);
+                data.code = TextEditorConfig.getEmptyTemplate(code)
+            } catch (error: any) {
+                workspace.highlightBlock(error.message)
+                MessageBox.error('args error')
+                return
+            }
             const state = Blockly.serialization.workspaces.save(workspace)
             data.source = JSON.stringify(state)
-        }else if (editorType() === EditorType.Text && workspace instanceof EditorView) {
+
+        } else if (editorType() === EditorType.Text && workspace instanceof EditorView) {
             data.code = workspace.state.doc.toString()
         }
-        
+
         try {
+            const encoder = new TextEncoder()
+            data.size = encoder.encode(data.code + data.source).length
+            setSource(data)
             ProjectService.save(data)
             await ComUtils.callChromeMethod('registScripts', {})
             MessageBox.success('保存成功')
@@ -158,9 +169,9 @@ export default function () {
     return <div class='w-full h-full relative'>
         <div class="absolute z-[999] top-0 right-0 flex items-center gap-2 p-4">
             <button title={Blockly.Msg['blockly']} onclick={() => changeEditor(EditorType.Blockly)}>
-                <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{'opacity-40': editorType() === EditorType.Blockly}}/>
+                <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{ 'opacity-40': editorType() === EditorType.Blockly }} />
             </button>
-            <button title={Blockly.Msg['text_code']} onclick={() => changeEditor(EditorType.Text)} classList={{'opacity-40': editorType() === EditorType.Text}}>
+            <button title={Blockly.Msg['text_code']} onclick={() => changeEditor(EditorType.Text)} classList={{ 'opacity-40': editorType() === EditorType.Text }}>
                 <img class='w-6 h-6' src={textIcon} alt="textIcon" />
             </button>
             <button title={Blockly.Msg['save']} onclick={saveCode}>

@@ -1,5 +1,6 @@
 import Popup from "@/components/com/Popup"
 import SdTable from "@/components/com/SdTable"
+import SdTableTd from "@/components/com/SdTableTd"
 import { ProjectService } from "@/service/projects-api"
 import { setCurrPath } from "@/store/tabs"
 import { ComUtils } from "@/utils/Com"
@@ -108,7 +109,7 @@ export default function () {
                 <img class='w-6 h-6' src={newIcon} alt="newIcon" />
             </button>
         </div>
-        <SdTable hideFields={['code', 'source']} oprationIcons={[delIcon, editIcon, objIcon]} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor} />
+        <SdTable hideFields={['code', 'source']} slots={{}} oprationIcons={[delIcon, editIcon, objIcon]} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor}/>
         <Popup title={form().id ? "Edit Project" : "New Project"} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>

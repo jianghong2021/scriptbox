@@ -79,6 +79,9 @@ export namespace Network {
             const method = getValue(block, generator, 'method')?.trim();
             const url = getValue(block, generator, 'url')?.trim();
             const body = getValue(block, generator, 'body')?.trim();
+            if (!method || !url) {
+                throw new Error(block.id);
+            }
             return `fetch(${url}, { method: '${method}', body: ${body} })`;
         }
     }

@@ -4,13 +4,30 @@ import * as Blockly from 'blockly/core';
 export namespace Funcs {
     const blocks = [
         {
+            "key": "func_args",
+            "message0": "%{func_args} %1",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "index",
+                    "value": 0,
+                    "min": 0,
+                    "max": 100,
+                    "precision": 1
+                },
+            ],
+            "output": null,
+            "colour": 260
+        },
+        {
             "key": "async_func",
-            "message0": "%{async_func} %1 %{func_is_async} %2 %{func_args} %3",
+            "message0": "%{async_func} %1 %{func_is_async} %2 %{func_args_length} %3",
             "args0": [
                 {
                     "type": "field_input",
                     "name": "name",
-                    "text": "my-func"
+                    "text": "my_func",
+                    "spellcheck": (val: string) => val.replace(/[^a-zA-Z0-9_]/g, '')
                 },
                 {
                     "type": "field_checkbox",
@@ -18,9 +35,12 @@ export namespace Funcs {
                     "checked": true
                 },
                 {
-                    "type": "input_value",
+                    "type": "field_number",
                     "name": "args",
-                    "check": "String"
+                    "value": 0,
+                    "min": 0,
+                    "max": 100,
+                    "precision": 1
                 },
             ],
             "message1": "%{func_body} %1",
@@ -46,6 +66,37 @@ export namespace Funcs {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "colour": 260
+        },
+        {
+            "key": "func_await",
+            "message0": "%{func_await} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "func",
+                    "check": ["func_call","Promise"]
+                },
+            ],
+            "output": null,
+            "colour": 260
+        },
+        {
+            "key": "func_call",
+            "message0": "%{func_call} %1 %{func_args} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "func",
+                    "check": "Function"
+                },
+                {
+                    "type": "input_value",
+                    "name": "args",
+                    "check": "Array"
+                },
+            ],
+            "output": "func_call",
             "colour": 260
         },
     ]
@@ -92,6 +143,10 @@ export namespace Funcs {
     }
 
     function initGenerator() {
+        javascriptGenerator.forBlock['func_args'] = function (block: Blockly.Block) {
+            const index = block.getFieldValue('index');
+            return `args_${index}`;
+        }
         javascriptGenerator.forBlock['func_return'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const args = getValue(block, generator, 'args');
             if (args) {
@@ -102,13 +157,38 @@ export namespace Funcs {
         javascriptGenerator.forBlock['async_func'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const name = block.getFieldValue('name');
             const isAsync = block.getFieldValue('isAsync');
+            const args = block.getFieldValue('args');
             let body = block.getInputTargetBlock('body0');
             let lines = ''
             if (body) {
                 const line = generator.blockToCode(body)
                 lines = (typeof line === 'string' ? line : line.join('\n'))
             }
-            return `${isAsync ? 'async ' : ''} function ${name}(){\n${lines}\n}`;
+            const argsAr: string[] = []
+            for (let i = 0; i < args; i++) {
+                argsAr.push(`args_${i}`)
+            }
+            if (!name) {
+                throw new Error(block.id);
+            }
+            return `${isAsync ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n}`;
+        }
+
+        javascriptGenerator.forBlock['func_await'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const func = getValue(block, generator, 'func');
+            if (!func) {
+                throw new Error(block.id);
+            }
+            return `await ${func}`;
+        }
+
+        javascriptGenerator.forBlock['func_call'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const func = getValue(block, generator, 'func');
+            const args = getValue(block, generator, 'args');
+            if (!func) {
+                throw new Error(block.id);
+            }
+            return `${func}(...${args})`;
         }
     }
 }

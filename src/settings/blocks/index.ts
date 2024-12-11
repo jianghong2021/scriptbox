@@ -6,6 +6,8 @@ import { Colors } from './colors';
 import { Dom } from './dom';
 import { Lists } from './lists';
 import { Funcs } from './funcs';
+import { Utils } from './utils';
+import { WebCanvas } from './canvas';
 export namespace CustomBlocks {
     export function init() {
         Lists.init()
@@ -13,6 +15,8 @@ export namespace CustomBlocks {
         Colors.init()
         Network.init()
         Funcs.init()
+        Utils.init()
+        WebCanvas.init()
         registerFieldColour()
     }
 
@@ -49,7 +53,9 @@ export namespace CustomBlocks {
         }
         ar.push(...[
             Colors.getTools(),
+            Utils.getTools(),
             Dom.getTools(),
+            WebCanvas.getTools(),
             Network.getTools(),
             Funcs.getTools()
         ])

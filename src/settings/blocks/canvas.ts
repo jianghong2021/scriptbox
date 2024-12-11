@@ -1,0 +1,556 @@
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
+import { Tanslate } from "./translate";
+import * as Blockly from 'blockly/core';
+export namespace WebCanvas {
+    const blocks = [
+        {
+            "key": "get_context",
+            "message0": "%{from} %1 %{get_context}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "canvas",
+                    "check": "element"
+                },
+            ],
+            "output": "canvas_context",
+            "colour": 190
+        },
+        {
+            "key": "draw_image",
+            "message0": "%{draw_image} \n %{canvas_context} %1 \n %{image} %2 \n x %3 \n y %4 \n %{element_width} %5 \n %{element_height} %6",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "img",
+                    "check": "element"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "height",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "draw_image_crop",
+            "message0": "%{draw_image_crop} \n %{canvas_context} %1 \n %{image} %2 \n sx %3 \n sy %4 \n %{source_width} %5 \n %{source_height} %6 \n x %7 \n y %8 \n %{element_width} %9 \n %{element_height} %10",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "img",
+                    "check": "element"
+                },
+                {
+                    "type": "input_value",
+                    "name": "sx",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "sy",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "swidth",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "sheight",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "height",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_stroke",
+            "message0": "%1 %{ctx_stroke}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "set_stroke_style",
+            "message0": "%1 %{set_stroke_style} \n %{ctx_line_width} %2 %{colors} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "color",
+                    "check": "Colour"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_fill",
+            "message0": "%1 %{ctx_fill}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "set_fill_style",
+            "message0": "%1 %{set_fill_style} \n %{colors} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "color",
+                    "check": "Colour"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_rect",
+            "message0": "%1 %{ctx_rect} \n x %2 \n y %3 \n %{width} %4 \n %{height} %5",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "height",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_arc",
+            "message0": "%1 %{ctx_arc} \n x %2 \n y %3 \n %{radius} %4 \n %{ctx_startAngle} %5 \n %{ctx_endAngle} %6",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "radius",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "startAngle",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "endAngle",
+                    "check": "Number"
+                }
+
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_begin_path",
+            "message0": "%1 %{ctx_begin_path}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_close_path",
+            "message0": "%1 %{ctx_close_path}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_move_to",
+            "message0": "%1 %{ctx_move_to} \n x %2 \n y %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_line_to",
+            "message0": "%1 %{ctx_line_to} \n x %2 \n y %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "to_img_url",
+            "message0": "%1 %{to_img_url} \n %{type} %2 \n %{img_quality} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "canvs",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["png", "image/png"],
+                        ["jpg", "image/jpeg"],
+                        ["webp", "image/webp"],
+                    ]
+                },
+                {
+                    "type": "field_number",
+                    "name": "encoderOptions",
+                    "value": 0.9,
+                    "min": 0,
+                    "max": 1,
+                },
+            ],
+            "output": "String",
+            "colour": 190
+        },
+        {
+            "key": "request_animation_frame",
+            "message0": "%{request_animation_frame} \n %1",
+            "args0": [
+                {
+                    'type': 'input_statement',
+                    'name': 'body0',
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 360
+        },
+    ]
+
+    export function init() {
+        initGenerator()
+        Tanslate.tr(blocks).forEach((item: any) => {
+            Blockly.Blocks[item.key] = {
+                init: function (this: any) {
+                    this.jsonInit(item);
+                }
+            }
+        })
+    }
+
+    export function getTools() {
+        const netBlocks = {
+            kind: 'category',
+            name: Blockly.Msg['canvas'],
+            contents: [] as any[]
+        }
+        blocks.forEach((item: any) => {
+            netBlocks.contents.push({
+                kind: 'block',
+                type: item.key
+            })
+        })
+
+        return netBlocks
+    }
+
+    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
+        let val: string | undefined = undefined
+        try {
+            val = generator.statementToCode(block, name).trim();
+        } catch (error) {
+            try {
+                val = generator.valueToCode(block, name, 0);
+            } catch (error) {
+                val = undefined
+            }
+        }
+        return val
+    }
+
+    function initGenerator() {
+        javascriptGenerator.forBlock['get_context'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const canvas = getValue(block, generator, 'canvas');
+            return `${canvas}.getContext('2d')`;
+        }
+        javascriptGenerator.forBlock['draw_image'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const img = getValue(block, generator, 'img');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            const width = getValue(block, generator, 'width');
+            const height = getValue(block, generator, 'height');
+            if (!img || x === undefined || y === undefined || width === undefined || height === undefined) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.drawImage(${img}, ${x}, ${y}, ${width}, ${height});`;
+        }
+
+        javascriptGenerator.forBlock['draw_image_crop'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const img = getValue(block, generator, 'img');
+            const sx = getValue(block, generator, 'sx');
+            const sy = getValue(block, generator, 'sy');
+            const swidth = getValue(block, generator, 'swidth');
+            const sheight = getValue(block, generator, 'sheight');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            const width = getValue(block, generator, 'width');
+            const height = getValue(block, generator, 'height');
+            if (!img || x === undefined || y === undefined || width === undefined || height === undefined || sx === undefined || sy === undefined || swidth === undefined || sheight === undefined) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.drawImage(${img}, ${sx}, ${sy}, ${swidth}, ${sheight}, ${x}, ${y}, ${width}, ${height});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.stroke();`;
+        }
+
+        javascriptGenerator.forBlock['set_stroke_style'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const width = getValue(block, generator, 'width');
+            const color = getValue(block, generator, 'color');
+            if (!ctx || width === undefined || color === undefined) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.strokeStyle = '${color}';\n ${ctx}.lineWidth = ${width};`;
+        }
+
+        javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.stroke();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_fill'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.fill();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            const width = getValue(block, generator, 'width');
+            const height = getValue(block, generator, 'height');
+            if (!ctx || x === undefined || y === undefined || width === undefined || height === undefined) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.rect(${x}, ${y}, ${width}, ${height});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_begin_path'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.beginPath();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_close_path'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.closePath();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_move_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.moveTo();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.lineTo();`;
+        }
+
+        javascriptGenerator.forBlock['to_img_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const canvs = getValue(block, generator, 'canvs');
+            const type = block.getFieldValue('type');
+            const tp = block.getFieldValue('encoderOptions');
+            if (!canvs || type === undefined || tp === undefined) {
+                throw new Error(block.id);
+            }
+            return `${canvs}.toDataURL('${type}', ${tp});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            let body = block.getInputTargetBlock('body0');
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            return `requestAnimationFrame(() => {\n${lines}\n});`;
+        }
+    }
+}

@@ -1,15 +1,11 @@
 import { RouteDefinition } from "@solidjs/router";
 import { lazy } from "solid-js";
-import Home from "../settings/pages/Home";
+import Projects from "../settings/pages/Projects";
 
 export const routes: RouteDefinition[] = [
     {
         path: "/",
-        component: () => <Home />,
-    },
-    {
-        path: "/projects",
-        component: lazy(() => import("../settings/pages/Projects")),
+        component: () => <Projects />,
     },
     {
         path: "/scripts",
