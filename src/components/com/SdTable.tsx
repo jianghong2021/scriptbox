@@ -54,14 +54,6 @@ export default function CustomTable(props: Props) {
         }
     }
 
-    const getTdTemplate = (item: any, k: any) => {
-        const MyTmp = props.slots?.[k]
-        if(MyTmp){
-            return <MyTmp item={item} />
-        }
-        return <TableItem item={item} k={k} />
-    }
-
     const onDieldClick = (item: any, k: any) => {
         if (!props.fields?.includes(k)) {
             return

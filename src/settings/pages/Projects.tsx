@@ -1,6 +1,5 @@
 import Popup from "@/components/com/Popup"
 import SdTable from "@/components/com/SdTable"
-import SdTableTd from "@/components/com/SdTableTd"
 import { ProjectService } from "@/service/projects-api"
 import { setCurrPath } from "@/store/tabs"
 import { ComUtils } from "@/utils/Com"

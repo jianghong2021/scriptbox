@@ -632,6 +632,24 @@ export namespace Dom {
         return domBlocks
     }
 
+    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
+        let val: string|undefined = undefined
+        try {
+            val = generator.statementToCode(block, name).trim();
+        } catch (error) {
+            try {
+                val = generator.valueToCode(block, name, 0).trim();
+            } catch (error) {
+                try {
+                    val = block.getFieldValue(name);
+                } catch (error) {
+                    val = undefined
+                }
+            }
+        }
+        return val
+    }
+
     function initGenerator() {
         javascriptGenerator.forBlock['element_style'] = function (block: Blockly.Block) {
             return block.getFieldValue('value');
@@ -643,14 +661,16 @@ export namespace Dom {
         javascriptGenerator.forBlock['attribute_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const attribute = generator.statementToCode(block, 'attribute').trim();
             const val = generator.valueToCode(block, 'value', 0).trim();
-            return `[${attribute}=${val}]`
+            return `"[${attribute}=${val}]"`
         }
         javascriptGenerator.forBlock['get_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const val = generator.statementToCode(block, 'condition');
+            const val = getValue(block,generator, 'condition');
+            if(!val) throw new Error(block.id);
             return `document.querySelector(${val.trim()})`;
         }
         javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const val = generator.statementToCode(block, 'condition');
+            const val = getValue(block,generator, 'condition');
+            if(!val) throw new Error(block.id);
             return `document.querySelectorAll(${val.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
