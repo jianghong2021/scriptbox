@@ -1,25 +1,28 @@
 import Popup from "@/components/com/Popup"
-import SdTable from "@/components/com/SdTable"
 import { ProjectService } from "@/service/projects-api"
 import { setCurrPath } from "@/store/tabs"
 import { ComUtils } from "@/utils/Com"
 import { MessageBox } from "@/utils/messagebox"
 import { useNavigate } from "@solidjs/router"
-import { createSignal, onMount } from "solid-js"
+import { createSignal, For, Match, onMount, Switch } from "solid-js"
+import { TextEditorConfig } from "../config/text-editor"
 
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
 const objIcon = ComUtils.getResourceUrl('/icons/obj.svg')
 const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
+
+const Fields = ['id', 'name', 'matches', 'installTime', 'author', 'size', 'version', 'enabled', 'opreation']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
-    const [page, _setPage] = createSignal<Page>({ page: 0, totalPages: 0 })
     const [popup, setPopup] = createSignal(false)
+    const [deletePopup, setDeletePopup] = createSignal(false)
+    const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [form, setForm] = createSignal<ProjectItem>({
         id: 0,
         name: "untitled",
         matches: ['*://*/*'],
-        code: "console.log('hello script')",
+        code: TextEditorConfig.getEmptyTemplate(),
         installTime: Date.now(),
         author: "local user",
         version: "1.0.0",
@@ -45,7 +48,7 @@ export default function () {
             id: 0,
             name: "untitled",
             matches: ['*://*/*'],
-            code: "console.log('hello script')",
+            code: TextEditorConfig.getEmptyTemplate(),
             source: "",
             installTime: Date.now(),
             author: "local user",
@@ -64,16 +67,29 @@ export default function () {
         setPopup(true)
     }
 
-    const deleteData = async (item: ProjectItem) => {
+    const deleteData = async () => {
+        const item = currentItem()
+        if (!item) {
+            return
+        }
         const ar = projects().filter(i => i.id !== item.id)
         setProjects(ar)
         await ProjectService.remove(item.id)
-        closePopup()
+        setDeletePopup(false)
     }
 
     const goEditor = (item: ProjectItem) => {
         setCurrPath('/editor')
         navigate(`/editor?id=${item.id}`)
+    }
+
+    const showDelete = (item: ProjectItem) => {
+        setCurrentItem(item)
+        setDeletePopup(true)
+    }
+
+    const getValue = (item: ProjectItem, k: string) => {
+        return Reflect.get(item, k)
     }
 
     const saveData = async () => {
@@ -83,6 +99,7 @@ export default function () {
         if (index > -1) {
             ar[index] = data
         } else {
+            data.id = projects().length + 1
             ar.push(data)
         }
 
@@ -108,7 +125,50 @@ export default function () {
                 <img class='w-6 h-6' src={newIcon} alt="newIcon" />
             </button>
         </div>
-        <SdTable hideFields={['code', 'source']} slots={{}} oprationIcons={[delIcon, editIcon, objIcon]} items={projects} page={page} editItem={editPopup} deleteItem={deleteData} detail={goEditor}/>
+        <table class="table w-full text-center">
+            <thead>
+                <tr>
+                    <For each={Fields}>{field => <th>{field}</th>}</For>
+                </tr>
+            </thead>
+            <tbody>
+                <For each={projects()}>
+                    {
+                        item => <tr>
+                            <For each={Fields.slice(0, Fields.length - 1)}>
+                                {key => <td>
+                                    <Switch fallback={getValue(item, key)}>
+                                        <Match when={key=='installTime'}>
+                                            {ComUtils.formatDate(getValue(item, key),false,true)}
+                                        </Match>
+                                        <Match when={key=='size'}>
+                                            {ComUtils.formatBytes(getValue(item, key))}
+                                        </Match>
+                                        <Match when={key=='enabled'}>
+                                            {getValue(item, key) ? '⩗' : '⨉'}
+                                        </Match>
+                                    </Switch>
+
+                                </td>}
+                            </For>
+                            <td>
+                                <div class="flex gap-3 justify-center">
+                                    <button onclick={() => showDelete(item)}>
+                                        <img class="w-5 h-5" src={delIcon} alt="delete" />
+                                    </button>
+                                    <button onclick={() => editPopup(item)}>
+                                        <img class="w-5 h-5" src={editIcon} alt="editIcon" />
+                                    </button>
+                                    <button onclick={() => goEditor(item)}>
+                                        <img class="w-5 h-5" src={objIcon} alt="editIcon" />
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </For>
+            </tbody>
+        </table>
         <Popup title={form().id ? "Edit Project" : "New Project"} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
@@ -136,6 +196,9 @@ export default function () {
                     <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
                 </div>
             </div>
+        </Popup>
+        <Popup show={deletePopup} title="warning" close={() => setDeletePopup(false)} ok={deleteData}>
+            <h3>Are you sure you want to delete this item?</h3>
         </Popup>
     </div>
 }

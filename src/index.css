@@ -46,3 +46,12 @@ select,input,textarea{
     outline: none;
     background-color: #000;
 }
+
+.table thead{
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.table tbody tr:hover{
+    background: #26292e;
+}

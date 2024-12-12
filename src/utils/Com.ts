@@ -105,4 +105,17 @@ export namespace ComUtils {
         }
         return `${y}-${m > 9 ? m : ('0' + m)}-${d > 9 ? d : ('0' + d)} ${h > 9 ? h : ('0' + h)}:${i > 9 ? i : ('0' + i)}:${s > 9 ? s : ('0' + s)}`;
     }
+
+    export function formatBytes(bytes: number) {
+        if(!bytes) {
+            return '0B'
+        }
+        if (bytes < 1024) {
+            return bytes + "B";
+        } else if (bytes < 1048576) {
+            return (bytes / 1024).toFixed(2) + "KB";
+        } else {
+            return (bytes / 1048576).toFixed(2) + "MB";
+        }
+    }
 }
