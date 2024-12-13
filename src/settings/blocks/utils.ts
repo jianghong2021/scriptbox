@@ -146,9 +146,145 @@ export namespace Utils {
             "output": "Promise",
             "colour": 200
         },
+        {
+            "key": "console",
+            "message0": "%{console} %{print} %1 %2",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{console_log}", "log"],
+                        ["%{console_error}", "error"],
+                        ["%{console_info}", "info"],
+                        ["%{console_warn}", "warn"]
+                    ]
+                },
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "to_base64",
+            "message0": "%{to_base64} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "from_base64",
+            "message0": "%{from_base64} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "url_encode",
+            "message0": "%{url_encode} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "url_decode",
+            "message0": "%{url_decode} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "String"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "String",
+            "colour": 200
+        },
+        {
+            "key": "create_object",
+            "message0": "%{create_object}",
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Object",
+            "colour": 200
+        },
+        {
+            "key": "get_object_property",
+            "message0": "%{get_object_property} %1 %{property} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "obj",
+                    "check": "Object"
+                },
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": ["Number","Object","String","Function"],
+            "colour": 200
+        },
+        {
+            "key": "set_object_property",
+            "message0": "%{set_object_property} %1 %{property} %2 %{value} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "obj",
+                    "check": "Object"
+                },
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "value"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "String",
+            "colour": 200
+        },
     ]
     open()
-    export function init(){
+    export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
             Blockly.Blocks[item.key] = {
@@ -176,12 +312,12 @@ export namespace Utils {
     }
 
     function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string|undefined = undefined
+        let val: string | undefined = undefined
         try {
             val = generator.statementToCode(block, name).trim();
         } catch (error) {
             try {
-                val = generator.valueToCode(block, name, 0);
+                val = generator.valueToCode(block, name, 0).trim();
             } catch (error) {
                 val = undefined
             }
@@ -189,19 +325,19 @@ export namespace Utils {
         return val
     }
 
-    function initGenerator(){
+    function initGenerator() {
         javascriptGenerator.forBlock['await_time'] = function (block: Blockly.Block, _generator: JavascriptGenerator) {
             const time = block.getFieldValue('time');
-            return `await new Promise(resolve => setTimeout(resolve, ${time}));`;
+            return `await new Promise(resolve => setTimeout(resolve, ${time}));\n`;
         }
 
         javascriptGenerator.forBlock['set_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const key = getValue(block, generator, 'key');
             const value = getValue(block, generator, 'value');
-            if (!key || value===undefined) {
+            if (!key || value === undefined) {
                 throw new Error(block.id);
             }
-            return `localStorage.setItem(${key}, ${value});`;
+            return `localStorage.setItem(${key}, ${value});\n`;
         }
         javascriptGenerator.forBlock['get_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const key = getValue(block, generator, 'key');
@@ -242,7 +378,7 @@ export namespace Utils {
             return `window.open(${value}, ${name})`;
         }
         javascriptGenerator.forBlock['close_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const tab = getValue(block, generator, 'tab');
+            const tab = getValue(block, generator, 'tab')?.trim();
             if (!tab) {
                 throw new Error(block.id);
             }
@@ -251,13 +387,77 @@ export namespace Utils {
         javascriptGenerator.forBlock['read_clipboard'] = function () {
             return `navigator.clipboard.readText()`;
         }
-        
+
         javascriptGenerator.forBlock['write_clipboard'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const value = getValue(block, generator, 'value');
+            const value = getValue(block, generator, 'value')?.trim();
             if (!value) {
                 throw new Error(block.id);
             }
             return `navigator.clipboard.writeText(${value})`;
+        }
+
+        javascriptGenerator.forBlock['console'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ct = block.getFieldValue('type');
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `console.${ct}(${value});\n`;
+        }
+
+        javascriptGenerator.forBlock['to_base64'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `atob(${value})`;
+        }
+
+        javascriptGenerator.forBlock['from_base64'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `btoa(${value})`;
+        }
+
+        javascriptGenerator.forBlock['url_encode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `encodeURI(${value})`;
+        }
+
+        javascriptGenerator.forBlock['url_dncode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `decodeURI(${value})`;
+        }
+
+        javascriptGenerator.forBlock['create_object'] = function () {
+            return `{}`;
+        }
+
+        javascriptGenerator.forBlock['get_object_property'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const obj = getValue(block, generator, 'obj')?.trim();
+            const key = getValue(block, generator, 'key')?.trim();
+            if (!obj || !key) {
+                throw new Error(block.id);
+            }
+            return `Reflect.get(${obj},${key})`;
+        }
+
+        javascriptGenerator.forBlock['set_object_property'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const obj = getValue(block, generator, 'obj')?.trim();
+            const key = getValue(block, generator, 'key')?.trim();
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!obj || !key) {
+                throw new Error(block.id);
+            }
+            return `${obj}.${key}=${value}`;
         }
     }
 }

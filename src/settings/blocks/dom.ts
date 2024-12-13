@@ -603,8 +603,128 @@ export namespace Dom {
             "previousStatement": null,
             "colour": 100
         },
-    ]
+        {
+            "key": "get_computed_style",
+            "message0": "%{get_computed_style} %1 ",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                }
+            ],
+            "output": "Object",
+            "colour": 100
+        },
+        {
+            "key": "style_opacity",
+            "message0": "%{style_opacity} %1 ",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "value",
+                    "value": 1,
+                    "check": "element"
 
+                }
+            ],
+            "output": "style_opacity",
+            "colour": 100
+        },
+        {
+            "key": "style_visibility",
+            "message0": "%{style_visibility} %1 ",
+            "args0": [
+                {
+                    "type": "field_checkbox",
+                    "name": "value",
+                    "checked": true
+                }
+            ],
+            "output": "style_visibility",
+            "colour": 100
+        },
+        {
+            "key": "style_z_index",
+            "message0": "%{style_z_index} %1 ",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "value",
+                    "value": 0,
+                    "check": "Number"
+
+                }
+            ],
+            "output": "style_z_index",
+            "colour": 100
+        },
+        {
+            "key": "style_overflow",
+            "message0": "%{style_overflow} %1 ",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        ["%{auto}", "auto"],
+                        ["%{visible}", "visible"],
+                        ["%{hidden}", "hidden"],
+                        ["%{scroll}", "scroll"],
+                    ]
+                }
+            ],
+            "output": "style_z_index",
+            "colour": 100
+        },
+        {
+            "key": "style_filter",
+            "message0": "%{style_filter} %1 ",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        ["%{blur}2px", "blur(2px)"],
+                        ["%{blur}6px", "blur(6px)"],
+                        ["%{blur}16px", "blur(16px)"],
+                        ["%{grayscale}20%", "grayscale(20%)"],
+                        ["%{grayscale}50%", "grayscale(50%)"],
+                        ["%{grayscale}100%", "grayscale(100%)"],
+                        ["%{hue_rotate}30⁰", "hue-rotate(30deg)"],
+                        ["%{hue_rotate}90⁰", "hue-rotate(90deg)"],
+                        ["%{hue_rotate}180⁰", "hue-rotate(180deg)"]
+                    ]
+                }
+            ],
+            "output": "style_filter",
+            "colour": 100
+        },
+        {
+            "key": "backdrop_filter",
+            "message0": "%{backdrop_filter} %1 ",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "value",
+                    "options": [
+                        ["%{blur}2px", "blur(2px)"],
+                        ["%{blur}6px", "blur(6px)"],
+                        ["%{blur}16px", "blur(16px)"],
+                        ["%{grayscale}20%", "grayscale(20%)"],
+                        ["%{grayscale}50%", "grayscale(50%)"],
+                        ["%{grayscale}100%", "grayscale(100%)"],
+                        ["%{hue_rotate}30⁰", "hue-rotate(30deg)"],
+                        ["%{hue_rotate}90⁰", "hue-rotate(90deg)"],
+                        ["%{hue_rotate}180⁰", "hue-rotate(180deg)"]
+                    ]
+                }
+            ],
+            "output": "style_filter",
+            "colour": 100
+        },
+    ]
+    
     export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
@@ -684,12 +804,12 @@ export namespace Dom {
             }
             if (attribute === 'style') {
                 value = generator.statementToCode(block, 'value').trim();
-                return `Object.assign(${element}.style,${value});`
+                return `Object.assign(${element}.style,${value});\n`
             }
             if (!element || !attribute) {
                 throw new Error(block.id);
             }
-            return `${element}.${attribute} = ${value};`
+            return `${element}.${attribute} = ${value};\n`
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
             const val = block.getFieldValue('value');
@@ -701,7 +821,7 @@ export namespace Dom {
             if (!element) {
                 throw new Error(block.id);
             }
-            return `${element}.remove();`
+            return `${element}.remove();\n`
         }
 
         javascriptGenerator.forBlock['new_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -709,7 +829,7 @@ export namespace Dom {
             if (!element) {
                 throw new Error(block.id);
             }
-            return `document.createElement(${element});`
+            return `document.createElement(${element})`
         }
 
         javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -718,7 +838,7 @@ export namespace Dom {
             if (!father || !child) {
                 throw new Error(block.id);
             }
-            return `${father}.appendChild(${child});`
+            return `${father}.appendChild(${child});\n`
         }
 
         javascriptGenerator.forBlock['dom_size'] = function (block: Blockly.Block) {
@@ -817,6 +937,40 @@ export namespace Dom {
                 lines = (typeof line === 'string' ? line : line.join('\n'))
             }
             return `${element}.addEventListener('${event}', async (args_0) => {\n${lines}\n})`
+        }
+        javascriptGenerator.forBlock['get_computed_style'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `getComputedStyle(${value})`
+        }
+
+        javascriptGenerator.forBlock['style_opacity'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{opacity:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['style_visibility'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{visibility:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['style_z_index'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{zIndex:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['style_overflow'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{overflow:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['style_filter'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{filter:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['backdrop_filter'] = function (block: Blockly.Block) {
+            const value = block.getFieldValue('value');
+            return `{backdropFilter:'${value}'}`
         }
     }
 

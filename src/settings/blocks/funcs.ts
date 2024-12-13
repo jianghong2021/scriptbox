@@ -75,7 +75,7 @@ export namespace Funcs {
                 {
                     "type": "input_value",
                     "name": "func",
-                    "check": ["func_call","Promise"]
+                    "check": ["func_call", "Promise"]
                 },
             ],
             "output": null,
@@ -83,12 +83,12 @@ export namespace Funcs {
         },
         {
             "key": "func_call",
-            "message0": "%{func_call} %1 %{func_args} %2",
+            "message0": "%{func_call} \n %{func_name} %1 \n %{func_args} %2",
             "args0": [
                 {
                     "type": "input_value",
                     "name": "func",
-                    "check": "Function"
+                    "check": "String"
                 },
                 {
                     "type": "input_value",
@@ -97,6 +97,8 @@ export namespace Funcs {
                 },
             ],
             "output": "func_call",
+            "nextStatement": null,
+            "previousStatement": null,
             "colour": 260
         },
     ]
@@ -148,11 +150,11 @@ export namespace Funcs {
             return `args_${index}`;
         }
         javascriptGenerator.forBlock['func_return'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const args = getValue(block, generator, 'args');
+            const args = getValue(block, generator, 'args')?.trim();
             if (args) {
-                return `return ${args};`;
+                return `return ${args};\n`;
             }
-            return `return;`;
+            return `return;\n`;
         }
         javascriptGenerator.forBlock['async_func'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const name = block.getFieldValue('name');
@@ -171,11 +173,11 @@ export namespace Funcs {
             if (!name) {
                 throw new Error(block.id);
             }
-            return `${isAsync ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n}`;
+            return `${isAsync ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
         }
 
         javascriptGenerator.forBlock['func_await'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const func = getValue(block, generator, 'func');
+            const func = getValue(block, generator, 'func')?.trim();
             if (!func) {
                 throw new Error(block.id);
             }
@@ -183,12 +185,12 @@ export namespace Funcs {
         }
 
         javascriptGenerator.forBlock['func_call'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const func = getValue(block, generator, 'func');
+            const func = getValue(block, generator, 'func')?.trim();
             const args = getValue(block, generator, 'args');
             if (!func) {
                 throw new Error(block.id);
             }
-            return `${func}(...${args})`;
+            return `${func.replace(/['"]/g,'')}(...${args || '[]'})`;
         }
     }
 }
