@@ -18,7 +18,7 @@ export namespace WebCanvas {
         },
         {
             "key": "draw_image",
-            "message0": "%{draw_image} \n %{canvas_context} %1 \n %{image} %2 \n x %3 \n y %4 \n %{element_width} %5 \n %{element_height} %6",
+            "message0": "%1 %{draw}%{image} %2  x %3  y %4  %{element_width} %5  %{element_height} %6",
             "args0": [
                 {
                     "type": "input_value",
@@ -53,11 +53,12 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
             "key": "draw_image_crop",
-            "message0": "%{draw_image_crop} \n %{canvas_context} %1 \n %{image} %2 \n sx %3 \n sy %4 \n %{source_width} %5 \n %{source_height} %6 \n x %7 \n y %8 \n %{element_width} %9 \n %{element_height} %10",
+            "message0": "%1 %{draw}%{image} %2 sx %3 sy %4 %{source_width} %5 %{source_height} %6 x %7 y %8 %{element_width} %9 %{element_height} %10",
             "args0": [
                 {
                     "type": "input_value",
@@ -112,6 +113,7 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
@@ -130,7 +132,7 @@ export namespace WebCanvas {
         },
         {
             "key": "set_stroke_style",
-            "message0": "%1 %{set_stroke_style} \n %{ctx_line_width} %2 %{colors} %3",
+            "message0": "%1 %{set_stroke_style} %{ctx_line_width} %2 %{colors} %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -150,6 +152,7 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
@@ -168,7 +171,7 @@ export namespace WebCanvas {
         },
         {
             "key": "set_fill_style",
-            "message0": "%1 %{set_fill_style} \n %{colors} %2",
+            "message0": "%1 %{set_fill_style} %{colors} %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -183,11 +186,12 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
             "key": "ctx_rect",
-            "message0": "%1 %{ctx_rect} \n x %2 \n y %3 \n %{width} %4 \n %{height} %5",
+            "message0": "%1 %{ctx_rect} x %2 y %3 %{width} %4 %{height} %5",
             "args0": [
                 {
                     "type": "input_value",
@@ -217,11 +221,12 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
             "key": "ctx_arc",
-            "message0": "%1 %{ctx_arc} \n x %2 \n y %3 \n %{radius} %4 \n %{ctx_startAngle} %5 \n %{ctx_endAngle} %6",
+            "message0": "%1 %{ctx_arc} x %2 y %3 %{radius} %4 %{ctx_startAngle} %5 %{ctx_endAngle} %6",
             "args0": [
                 {
                     "type": "input_value",
@@ -257,6 +262,7 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
@@ -289,7 +295,7 @@ export namespace WebCanvas {
         },
         {
             "key": "ctx_move_to",
-            "message0": "%1 %{ctx_move_to} \n x %2 \n y %3",
+            "message0": "%1 %{ctx_move_to} x %2 y %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -309,11 +315,12 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
             "key": "ctx_line_to",
-            "message0": "%1 %{ctx_line_to} \n x %2 \n y %3",
+            "message0": "%1 %{ctx_line_to} x %2 y %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -333,11 +340,12 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 190
         },
         {
             "key": "to_img_url",
-            "message0": "%1 %{to_img_url} \n %{type} %2 \n %{img_quality} %3",
+            "message0": "%1 %{to_img_url} %{type} %2 %{img_quality} %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -362,6 +370,7 @@ export namespace WebCanvas {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 190
         },
         {
@@ -435,7 +444,7 @@ export namespace WebCanvas {
             if (!img || x === undefined || y === undefined || width === undefined || height === undefined) {
                 throw new Error(block.id);
             }
-            return `${ctx}.drawImage(${img}, ${x}, ${y}, ${width}, ${height});`;
+            return `${ctx}.drawImage(${img}, ${x}, ${y}, ${width}, ${height});\n`;
         }
 
         javascriptGenerator.forBlock['draw_image_crop'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -452,7 +461,7 @@ export namespace WebCanvas {
             if (!img || x === undefined || y === undefined || width === undefined || height === undefined || sx === undefined || sy === undefined || swidth === undefined || sheight === undefined) {
                 throw new Error(block.id);
             }
-            return `${ctx}.drawImage(${img}, ${sx}, ${sy}, ${swidth}, ${sheight}, ${x}, ${y}, ${width}, ${height});`;
+            return `${ctx}.drawImage(${img}, ${sx}, ${sy}, ${swidth}, ${sheight}, ${x}, ${y}, ${width}, ${height});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -460,7 +469,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.stroke();`;
+            return `${ctx}.stroke();\n`;
         }
 
         javascriptGenerator.forBlock['set_stroke_style'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -470,7 +479,7 @@ export namespace WebCanvas {
             if (!ctx || width === undefined || color === undefined) {
                 throw new Error(block.id);
             }
-            return `${ctx}.strokeStyle = '${color}';\n ${ctx}.lineWidth = ${width};`;
+            return `${ctx}.strokeStyle = '${color}'; ${ctx}.lineWidth = ${width};`;
         }
 
         javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -548,9 +557,9 @@ export namespace WebCanvas {
             let lines = ''
             if (body) {
                 const line = generator.blockToCode(body)
-                lines = (typeof line === 'string' ? line : line.join('\n'))
+                lines = (typeof line === 'string' ? line : line.join(''))
             }
-            return `requestAnimationFrame(() => {\n${lines}\n});`;
+            return `requestAnimationFrame(() => {${lines}});`;
         }
     }
 }

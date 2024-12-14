@@ -1,6 +1,7 @@
 import { ProjectService } from "@/service/projects-api"
 
 export class ChromeWorker {
+    static settingTabID = 0
     constructor() {
         this.initEvents()
     }
@@ -13,10 +14,10 @@ export class ChromeWorker {
         this._registScripts()
     }
     private initEvents() {
-        chrome.runtime.onMessage.addListener((message: ChromeMessage, _sender, sendResponse) => {
+        chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
-                func.call(this, message).then(sendResponse)
+                func.call(this, message, sender.tab?.id).then(sendResponse)
             } else {
                 sendResponse('unknown message type')
             }
@@ -24,7 +25,48 @@ export class ChromeWorker {
             return true
         })
 
+        chrome.action.onClicked.addListener(this.openSettings.bind(this))
 
+        chrome.tabs.onRemoved.addListener(tabId => {
+            if (tabId === ChromeWorker.settingTabID) {
+                ChromeWorker.settingTabID = 0
+            }
+        })
+    }
+
+    async openSettings() {
+        chrome.tabs.query({}, async function (tabs) {
+            const targetUrl = chrome.runtime.getURL('/settings/index.html')
+            let stTab: chrome.tabs.Tab | undefined
+            for (const tab of tabs) {
+                if (!tab.id) {
+                    continue
+                }
+                if (tab.id === ChromeWorker.settingTabID) {
+                    stTab = tab
+                    break
+                }
+
+            }
+            if (!stTab) {
+                chrome.tabs.create({
+                    url: targetUrl
+                });
+            } else {
+                stTab.active = true
+                chrome.tabs.update(stTab.id || ChromeWorker.settingTabID, {
+                    active: true,
+                })
+            }
+
+        });
+    }
+
+    async _setSettingTab(_msg: ChromeMessage, tabId?: number) {
+        if (ChromeWorker.settingTabID === 0) {
+            ChromeWorker.settingTabID = tabId || 0
+        }
+        return ChromeWorker.getChromeResponse(true, undefined)
     }
 
     async _showExtPopup() {
@@ -86,16 +128,16 @@ export class ChromeWorker {
             }
             const scripts = await ProjectService.list()
             const scriptsTemp = await chrome.userScripts.getScripts()
-            const needUnregisterIds:string[] = []
+            const needUnregisterIds: string[] = []
             for (let i = 0; i < scripts.length; i++) {
                 const sid = String(scripts[i].id)
                 if (!scripts[i].code || !scripts[i].enabled) {
-                    
+
                     needUnregisterIds.push(sid)
                     continue
                 }
-                
-                if(scriptsTemp.find(i => i.id === sid)) {
+
+                if (scriptsTemp.find(i => i.id === sid)) {
                     chrome.userScripts.update([
                         {
                             id: sid,
@@ -107,7 +149,7 @@ export class ChromeWorker {
                             ]
                         }
                     ])
-                }else{
+                } else {
                     chrome.userScripts.register([
                         {
                             id: sid,
@@ -120,15 +162,15 @@ export class ChromeWorker {
                         }
                     ])
                 }
-                
+
             }
             chrome.userScripts.unregister({
                 ids: needUnregisterIds
             })
             return ChromeWorker.getChromeResponse(true, undefined)
-        } catch (error:any) {
+        } catch (error: any) {
             console.error(error)
-            return ChromeWorker.getChromeResponse(false, undefined,error.message||'regist scripts error')
+            return ChromeWorker.getChromeResponse(false, undefined, error.message || 'regist scripts error')
         }
     }
 

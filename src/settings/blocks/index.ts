@@ -8,8 +8,12 @@ import { Lists } from './lists';
 import { Funcs } from './funcs';
 import { Utils } from './utils';
 import { WebCanvas } from './canvas';
+import { Variables } from './variables';
+
+const FilterModuls = ['blocks', 'variablesDynamic','variables', 'procedures']
 export namespace CustomBlocks {
     export function init() {
+        Variables.init()
         Lists.init()
         Dom.init()
         Colors.init()
@@ -23,10 +27,7 @@ export namespace CustomBlocks {
     export function getCoreBlocks() {
         const ar: Blockly.utils.toolbox.ToolboxItemInfo[] = []
         for (const key in coreBlocks) {
-            if (key === 'blocks') {
-                continue
-            }
-            if (key === 'variablesDynamic' || key === 'procedures') {
+            if (FilterModuls.includes(key)) {
                 continue
             }
             const item = {
@@ -54,6 +55,7 @@ export namespace CustomBlocks {
         ar.push(...[
             Colors.getTools(),
             Utils.getTools(),
+            Variables.getTools(),
             Dom.getTools(),
             WebCanvas.getTools(),
             Network.getTools(),

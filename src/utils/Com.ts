@@ -41,7 +41,10 @@ export namespace ComUtils {
         })
     }
 
-    export function getTranslateText(txt: string) {
+    export function tr(txt: string) {
+        if(!chrome.i18n){
+            return txt
+        }
         return chrome.i18n.getMessage(txt);
     }
 

@@ -173,7 +173,7 @@ export namespace Funcs {
             if (!name) {
                 throw new Error(block.id);
             }
-            return `${isAsync ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
+            return `${isAsync==='TRUE' ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
         }
 
         javascriptGenerator.forBlock['func_await'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

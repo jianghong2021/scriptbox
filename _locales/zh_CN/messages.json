@@ -5,8 +5,8 @@
     "description":{
         "message":"可视化用户脚本运行入口"
     },
-    "no_resource":{
-        "message":"暂无资源"
+    "no_data":{
+        "message":"暂无数据"
     },
     "download":{
         "message":"下载"
@@ -17,52 +17,79 @@
     "close":{
         "message":"关闭"
     },
-    "keywords":{
-        "message":"关键词"
-    },
-    "grid":{
-        "message":"网格"
-    },
-    "list":{
-        "message":"列表"
-    },
-    "select":{
-        "message":"选择"
-    },
-    "inactive_video":{
-        "message":"请先播放/激活视频"
-    },
-    "document":{
-        "message":"文档查找"
-    },
-    "network":{
-        "message":"网络抓取"
-    },
-    "image":{
-        "message":"图片"
-    },
-    "3dmodle":{
-        "message":"3D模型"
-    },
-    "canvas":{
-        "message":"画布"
-    },
-    "stylesheet":{
-        "message":"样式表"
-    },
-    "script":{
+    "scripts":{
         "message":"脚本"
     },
-    "font":{
-        "message":"字体"
+    "home":{
+        "message":"主页"
     },
-    "xmlhttprequest":{
-        "message":"网络请求"
+    "editor":{
+        "message":"编辑器"
     },
-    "media":{
-        "message":"媒体"
+    "name":{
+        "message":"名称"
     },
-    "other":{
-        "message":"其他"
+    "matches":{
+        "message":"匹配"
+    },
+    "installTime":{
+        "message":"安装时间"
+    },
+    "updateTime":{
+        "message":"更新时间"
+    },
+    "author":{
+        "message":"作者"
+    },
+    "size":{
+        "message":"大小"
+    },
+    "version":{
+        "message":"版本"
+    },
+    "enabled":{
+        "message":"启用"
+    },
+    "opreation":{
+        "message":"操作"
+    },
+    "save":{
+        "message":"保存"
+    },
+    "save_as":{
+        "message":"另存为"
+    },
+    "import":{
+        "message":"导入"
+    },
+    "text_code":{
+        "message":"文本编码"
+    },
+    "edit":{
+        "message":"编辑"
+    },
+    "delete":{
+        "message":"删除"
+    },
+    "code":{
+        "message":"编码"
+    },
+    "cancel":{
+        "message":"取消"
+    },
+    "blockly":{
+        "message":"blockly"
+    },
+    "new_project":{
+        "message":"新建项目"
+    },
+    "edit_project":{
+        "message":"编辑项目"
+    },
+    "warning":{
+        "message":"警告"
+    },
+    "delete_warn_msg":{
+        "message":"Are you sure you want to delete this item?"
     }
 }

@@ -1,5 +1,5 @@
 import { CacheUtils } from "@/utils/cache"
-
+import { v4 as uuidv4 } from 'uuid';
 const LOCAL_CACHE_KEY = 'sd-projects'
 export class ProjectService {
     static async list(): Promise<ProjectItem[]> {
@@ -11,7 +11,11 @@ export class ProjectService {
         }
     }
 
-    static async one(id: number): Promise<ProjectItem | undefined> {
+    static getId() {
+        return uuidv4()
+    }
+
+    static async one(id: string): Promise<ProjectItem | undefined> {
         const temp = await ProjectService.list()
         return temp.find(item => item.id == id)
     }
@@ -31,7 +35,7 @@ export class ProjectService {
         await CacheUtils.set(LOCAL_CACHE_KEY, [...data], -1)
     }
 
-    static async remove(id: number) {
+    static async remove(id: string) {
         const temp = await this.list()
         const index = temp.findIndex(item => item.id === id)
         if (index > -1) {

@@ -35,4 +35,26 @@ export class ChromeClient {
         return res
     }
 
+    static download(data:any,filename:string,type:string='text/txt'){
+        
+        let b:Blob
+        if(typeof data ==='string'){
+            b = new Blob([data],{type})
+        }else{
+            b = new Blob([JSON.stringify(data)],{type})
+        }
+        if(!chrome.downloads){
+            console.log(data)
+            console.log('not suport')
+            return
+        }
+        chrome.downloads.download({
+            url:URL.createObjectURL(b),
+            filename,
+            saveAs: true
+        });
+    }
+    _opened(){
+        return 'true'
+    }
 }

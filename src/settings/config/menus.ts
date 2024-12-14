@@ -1,15 +1,16 @@
+import { ComUtils } from "@/utils/Com";
 
 export const menus = [
     {
-        title:'Home',
+        title:ComUtils.tr('home'),
         path: '/'
     },
+    // {
+    //     title:ComUtils.tr('scripts'),
+    //     path: '/scripts'
+    // },
     {
-        title:'Scripts',
-        path: '/scripts'
-    },
-    {
-        title:'Editor',
+        title:ComUtils.tr('editor'),
         path: '/editor'
     }
 ]

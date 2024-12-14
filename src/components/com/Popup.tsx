@@ -9,8 +9,6 @@ interface Props {
     close?: () => void
 }
 
-const closeIcon = ComUtils.getResourceUrl('/icons/close.svg')
-const saveIcon = ComUtils.getResourceUrl('/icons/save.svg')
 export default function Popup(props: Props) {
 
     return <div class="flex items-center justify-center fixed left-0 top-0 w-full h-full z-50 bg-[rgba(0,0,0,0.4)]" style={{ 'display': props.show() ? 'flex' : 'none' }}>
@@ -20,11 +18,11 @@ export default function Popup(props: Props) {
             </h3>
             {props.children}
             <div class="flex items-center justify-end gap-8 mt-6 py-4 sticky bottom-0 bg-[#181818]">
-                <button onclick={props.close}>
-                    <img class="w-6 h-6" src={closeIcon} alt="closeIcon" />
+                <button class="btn" onclick={props.close}>
+                    {ComUtils.tr('cancel')}
                 </button>
-                <button onclick={props.ok}>
-                    <img class="w-6 h-6" src={saveIcon} alt="saveIcon" />
+                <button class="btn" onclick={props.ok}>
+                    {ComUtils.tr('save')}
                 </button>
             </div>
         </div>

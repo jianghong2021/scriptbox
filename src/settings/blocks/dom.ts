@@ -84,7 +84,7 @@ export namespace Dom {
         },
         {
             "key": "attribute_selector",
-            "message0": "%{attribute_selector}\n %1 = %2",
+            "message0": "%{attribute_selector} %1 = %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -98,6 +98,7 @@ export namespace Dom {
                 }
             ],
             "output": "attribute_selector",
+            "inputsInline": true,
             "colour": 100
         },
         {
@@ -150,6 +151,7 @@ export namespace Dom {
             "colour": 100,
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "attributes": ""
         },
         {
@@ -219,21 +221,22 @@ export namespace Dom {
         },
         {
             "key": "insert_element",
-            "message0": "%{insert_element} \n %{father_element} %1 %{child_element} %2",
+            "message0": "%{insert_element} %1 %{into} %2",
             "args0": [
+                {
+                    "type": "input_value",
+                    "name": "child",
+                    "check": "element"
+                },
                 {
                     "type": "input_value",
                     "name": "father",
                     "check": "element"
                 },
-                {
-                    "type": "input_value",
-                    "name": "child",
-                    "check": "element"
-                }
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 100
         },
         {
@@ -325,7 +328,7 @@ export namespace Dom {
         },
         {
             "key": "element_color",
-            "message0": "%{element_color} \n %{element_foreground} %1 %{element_background} %2",
+            "message0": "%{element} %{element_foreground} %1 %{element_background} %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -338,6 +341,7 @@ export namespace Dom {
                 }
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
@@ -532,7 +536,7 @@ export namespace Dom {
         },
         {
             "key": "element_call",
-            "message0": "%{element_call} \n %{element} %1 \n %{element_call_name} %2 \n %{element_call_args} %3",
+            "message0": "%{element_call} %{element} %1 %{element_call_name} %2 %{element_call_args} %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -562,6 +566,7 @@ export namespace Dom {
             "output": null,
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 100
         },
         {
@@ -790,8 +795,8 @@ export namespace Dom {
         }
         javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const val = getValue(block,generator, 'condition');
-            if(!val) throw new Error(block.id);
-            return `document.querySelectorAll(${val.trim()})`;
+            // if(!val) throw new Error(block.id);
+            return `document.querySelectorAll(${val?.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'element').trim();

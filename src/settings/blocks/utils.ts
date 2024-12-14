@@ -93,7 +93,7 @@ export namespace Utils {
         },
         {
             "key": "open_tab",
-            "message0": "%{open_tab} \n %{net_url} %1 \n %{element_name} %2",
+            "message0": "%{open_tab} %{net_url} %1 %{element_name} %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -109,6 +109,7 @@ export namespace Utils {
             "output": "open_tab",
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
             "colour": 200
         },
         {
@@ -256,6 +257,7 @@ export namespace Utils {
             "nextStatement": null,
             "previousStatement": null,
             "output": ["Number","Object","String","Function"],
+            "inputsInline": true,
             "colour": 200
         },
         {
@@ -280,6 +282,7 @@ export namespace Utils {
             "nextStatement": null,
             "previousStatement": null,
             "output": "String",
+            "inputsInline": true,
             "colour": 200
         },
     ]
@@ -371,18 +374,18 @@ export namespace Utils {
 
         javascriptGenerator.forBlock['open_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const value = getValue(block, generator, 'url');
-            const name = getValue(block, generator, 'name');
+            const name = block.getFieldValue('name');
             if (!value) {
                 throw new Error(block.id);
             }
-            return `window.open(${value}, ${name})`;
+            return `window.open(${value}, '${name}') `;
         }
         javascriptGenerator.forBlock['close_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const tab = getValue(block, generator, 'tab')?.trim();
             if (!tab) {
                 throw new Error(block.id);
             }
-            return `${tab}.close()`;
+            return `${tab}.close();\n`;
         }
         javascriptGenerator.forBlock['read_clipboard'] = function () {
             return `navigator.clipboard.readText()`;
@@ -393,7 +396,7 @@ export namespace Utils {
             if (!value) {
                 throw new Error(block.id);
             }
-            return `navigator.clipboard.writeText(${value})`;
+            return `navigator.clipboard.writeText(${value});\n`;
         }
 
         javascriptGenerator.forBlock['console'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -457,7 +460,7 @@ export namespace Utils {
             if (!obj || !key) {
                 throw new Error(block.id);
             }
-            return `${obj}.${key}=${value}`;
+            return `${obj}.${key}=${value};\n`;
         }
     }
 }

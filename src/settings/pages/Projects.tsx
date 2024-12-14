@@ -4,7 +4,7 @@ import { setCurrPath } from "@/store/tabs"
 import { ComUtils } from "@/utils/Com"
 import { MessageBox } from "@/utils/messagebox"
 import { useNavigate } from "@solidjs/router"
-import { createSignal, For, Match, onMount, Switch } from "solid-js"
+import { createSignal, For, Match, onMount, Show, Switch } from "solid-js"
 import { TextEditorConfig } from "../config/text-editor"
 
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
@@ -12,14 +12,14 @@ const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
 const objIcon = ComUtils.getResourceUrl('/icons/obj.svg')
 const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 
-const Fields = ['id', 'name', 'matches', 'installTime', 'author', 'size', 'version', 'enabled', 'opreation']
+const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [form, setForm] = createSignal<ProjectItem>({
-        id: 0,
+        id: '',
         name: "untitled",
         matches: ['*://*/*'],
         code: TextEditorConfig.getEmptyTemplate(),
@@ -45,7 +45,7 @@ export default function () {
 
     const closePopup = () => {
         setForm({
-            id: 0,
+            id: '',
             name: "untitled",
             matches: ['*://*/*'],
             code: TextEditorConfig.getEmptyTemplate(),
@@ -97,9 +97,10 @@ export default function () {
         const ar = [...projects()]
         const index = projects().findIndex(i => i.id === data.id)
         if (index > -1) {
+            data.updateTime = Date.now()
             ar[index] = data
         } else {
-            data.id = projects().length + 1
+            data.id = ProjectService.getId()
             ar.push(data)
         }
 
@@ -128,23 +129,26 @@ export default function () {
         <table class="table w-full text-center">
             <thead>
                 <tr>
-                    <For each={Fields}>{field => <th>{field}</th>}</For>
+                    <For each={Fields}>{field => <th>{ComUtils.tr(field)}</th>}</For>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="text-[#d3d3d3]">
                 <For each={projects()}>
                     {
                         item => <tr>
                             <For each={Fields.slice(0, Fields.length - 1)}>
-                                {key => <td>
+                                {key => <td class="py-2">
                                     <Switch fallback={getValue(item, key)}>
-                                        <Match when={key=='installTime'}>
-                                            {ComUtils.formatDate(getValue(item, key),false,true)}
+                                        <Match when={key == 'installTime'}>
+                                            {ComUtils.formatDate(getValue(item, key), false, true)}
                                         </Match>
-                                        <Match when={key=='size'}>
+                                        <Match when={key == 'updateTime'}>
+                                            {ComUtils.formatDate(getValue(item, key), false, true)}
+                                        </Match>
+                                        <Match when={key == 'size'}>
                                             {ComUtils.formatBytes(getValue(item, key))}
                                         </Match>
-                                        <Match when={key=='enabled'}>
+                                        <Match when={key == 'enabled'}>
                                             {getValue(item, key) ? '⩗' : '⨉'}
                                         </Match>
                                     </Switch>
@@ -169,36 +173,41 @@ export default function () {
                 </For>
             </tbody>
         </table>
-        <Popup title={form().id ? "Edit Project" : "New Project"} show={popup} close={closePopup} ok={saveData}>
+        <Show when={projects().length === 0}>
+            <p class=" text-center text-gray-600 mt-8 text-2xl">
+                {ComUtils.tr('no_data')}
+            </p>
+        </Show>
+        <Popup title={form().id.trim()==='' ? ComUtils.tr('new_project') : ComUtils.tr('edit_project')} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
                     <p class="text-[#999]">
-                        name
+                        {ComUtils.tr('name')}
                     </p>
                     <input class="w-full" type="text" value={form().name} onchange={(e) => setFormValue('name', e.target.value)} />
                 </div>
                 <div>
                     <p class="text-[#999]">
-                        matches
+                        {ComUtils.tr('matches')}
                     </p>
                     <textarea class="w-full" rows={4} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
                 </div>
                 <div>
                     <p class="text-[#999]">
-                        version
+                        {ComUtils.tr('version')}
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
                 </div>
                 <div class="flex gap-4">
                     <span class="text-[#999]">
-                        disabled
+                        {ComUtils.tr('disabled')}
                     </span>
                     <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
                 </div>
             </div>
         </Popup>
-        <Popup show={deletePopup} title="warning" close={() => setDeletePopup(false)} ok={deleteData}>
-            <h3>Are you sure you want to delete this item?</h3>
+        <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>
+            <h3>{ComUtils.tr('delete_warn_msg')}</h3>
         </Popup>
     </div>
 }
