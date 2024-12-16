@@ -11,6 +11,8 @@ const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
 const objIcon = ComUtils.getResourceUrl('/icons/obj.svg')
 const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
+const disabledIcon = ComUtils.getResourceUrl('/icons/disabled.svg')
+const enabledIcon = ComUtils.getResourceUrl('/icons/enabled.svg')
 
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 export default function () {
@@ -92,6 +94,10 @@ export default function () {
         return Reflect.get(item, k)
     }
 
+    const getEnabledIcon = (item: ProjectItem) => {
+        return item.enabled ? enabledIcon : disabledIcon
+    }
+
     const saveData = async () => {
         const data = { ...form() }
         const ar = [...projects()]
@@ -149,7 +155,7 @@ export default function () {
                                             {ComUtils.formatBytes(getValue(item, key))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
-                                            {getValue(item, key) ? '⩗' : '⨉'}
+                                            <img class="w-4 h-4 inline-block" src={getEnabledIcon(item)} alt="enabled" />
                                         </Match>
                                     </Switch>
 
@@ -200,7 +206,7 @@ export default function () {
                 </div>
                 <div class="flex gap-4">
                     <span class="text-[#999]">
-                        {ComUtils.tr('disabled')}
+                        {ComUtils.tr('enabled')}
                     </span>
                     <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
                 </div>

@@ -2,6 +2,7 @@ import { ProjectService } from "@/service/projects-api"
 
 export class ChromeWorker {
     static settingTabID = 0
+    
     constructor() {
         this.initEvents()
     }
@@ -14,6 +15,10 @@ export class ChromeWorker {
         this._registScripts()
     }
     private initEvents() {
+        chrome.userScripts.configureWorld({
+            messaging: true
+        });
+        
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
@@ -33,6 +38,8 @@ export class ChromeWorker {
             }
         })
     }
+
+    
 
     async openSettings() {
         chrome.tabs.query({}, async function (tabs) {
@@ -131,14 +138,12 @@ export class ChromeWorker {
             const needUnregisterIds: string[] = []
             for (let i = 0; i < scripts.length; i++) {
                 const sid = String(scripts[i].id)
-                if (!scripts[i].code || !scripts[i].enabled) {
-
-                    needUnregisterIds.push(sid)
-                    continue
-                }
-
                 if (scriptsTemp.find(i => i.id === sid)) {
-                    chrome.userScripts.update([
+                    if ((!scripts[i].code || !scripts[i].enabled)) {
+                        needUnregisterIds.push(sid)
+                        continue
+                    }
+                    await chrome.userScripts.update([
                         {
                             id: sid,
                             matches: scripts[i].matches,
@@ -150,7 +155,7 @@ export class ChromeWorker {
                         }
                     ])
                 } else {
-                    chrome.userScripts.register([
+                    await chrome.userScripts.register([
                         {
                             id: sid,
                             matches: scripts[i].matches,
@@ -164,12 +169,11 @@ export class ChromeWorker {
                 }
 
             }
-            chrome.userScripts.unregister({
+            await chrome.userScripts.unregister({
                 ids: needUnregisterIds
             })
             return ChromeWorker.getChromeResponse(true, undefined)
         } catch (error: any) {
-            console.error(error)
             return ChromeWorker.getChromeResponse(false, undefined, error.message || 'regist scripts error')
         }
     }

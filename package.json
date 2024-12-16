@@ -7,9 +7,9 @@
     "popup": "tsc -b && vite build -c=config/vite-popup.ts",
     "st-dev": "tsc -b && vite -c=config/vite-st.ts",
     "settings": "tsc -b && vite build -c=config/vite-st.ts",
-    "content": "tsc -b && vite build -c=config/vite-content.ts",
+    "gm": "tsc -b && vite build -c=config/vite-gm.ts",
     "bg": "tsc -b && vite build -c=config/vite-bg.ts",
-    "ext": "npm run popup && npm run settings && npm run bg && npm run content && powershell ./scripts/pack.ps1"
+    "ext": "npm run popup && npm run settings && npm run bg && npm run gm && powershell ./scripts/pack.ps1"
   },
   "dependencies": {
     "@blockly/field-colour": "^5.0.12",

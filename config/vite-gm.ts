@@ -1,0 +1,19 @@
+import { defineConfig } from 'vite'
+import { ViteComConfig } from './vite-com'
+
+export default defineConfig(() => {
+  ViteComConfig.build = {
+    lib: {
+      entry: 'src/us/gm.ts',
+      name: 'GM',
+      formats: ['umd'],
+      fileName: () => `gm.js`
+    },
+    outDir:'dist',
+    emptyOutDir: false
+  }
+  ViteComConfig.define = {
+    APP_ENV: '"GM"'
+  }
+  return ViteComConfig
+})
