@@ -1,18 +1,15 @@
-import { ProjectService } from "@/service/projects-api"
+import { UserScriptWorker } from "@/us/worker"
 
 export class ChromeWorker {
     static settingTabID = 0
-    
+    userWorker: UserScriptWorker
     constructor() {
         this.initEvents()
+        this.userWorker = UserScriptWorker.init()
     }
     static init() {
         const worker = new ChromeWorker()
-        worker.insertScripts()
         return worker
-    }
-    private insertScripts() {
-        this._registScripts()
     }
     private initEvents() {
         chrome.userScripts.configureWorld({
@@ -128,54 +125,8 @@ export class ChromeWorker {
         return res
     }
 
-    async _registScripts() {
-        try {
-            if (!chrome.userScripts) {
-                throw new Error('need developer mode')
-            }
-            const scripts = await ProjectService.list()
-            const scriptsTemp = await chrome.userScripts.getScripts()
-            const needUnregisterIds: string[] = []
-            for (let i = 0; i < scripts.length; i++) {
-                const sid = String(scripts[i].id)
-                if (scriptsTemp.find(i => i.id === sid)) {
-                    if ((!scripts[i].code || !scripts[i].enabled)) {
-                        needUnregisterIds.push(sid)
-                        continue
-                    }
-                    await chrome.userScripts.update([
-                        {
-                            id: sid,
-                            matches: scripts[i].matches,
-                            js: [
-                                {
-                                    code: scripts[i].code
-                                }
-                            ]
-                        }
-                    ])
-                } else {
-                    await chrome.userScripts.register([
-                        {
-                            id: sid,
-                            matches: scripts[i].matches,
-                            js: [
-                                {
-                                    code: scripts[i].code
-                                }
-                            ]
-                        }
-                    ])
-                }
-
-            }
-            await chrome.userScripts.unregister({
-                ids: needUnregisterIds
-            })
-            return ChromeWorker.getChromeResponse(true, undefined)
-        } catch (error: any) {
-            return ChromeWorker.getChromeResponse(false, undefined, error.message || 'regist scripts error')
-        }
+    async _updateScripts(){
+        await this.userWorker.registOrUpdateScripts()
+        return ChromeWorker.getChromeResponse(true, undefined)
     }
-
 }

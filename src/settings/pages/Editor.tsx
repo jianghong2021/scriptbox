@@ -179,7 +179,7 @@ export default function () {
             data.size = encoder.encode(data.code + data.source).length
             setSource(data)
             ProjectService.save(data)
-            await ComUtils.callChromeMethod('registScripts', {})
+            await ComUtils.callChromeMethod('updateScripts', {})
             MessageBox.success('保存成功')
         } catch (error) {
             console.log(error)

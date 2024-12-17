@@ -1,7 +1,6 @@
-
 function callChromeMethod<T>(method: string, arg: any): Promise<T> {
     return new Promise((resolve, reject) => {
-        if(!chrome.runtime) {
+        if (!chrome.runtime) {
             reject('chrome: runtime not found')
         }
         chrome.runtime.sendMessage({ type: method, data: arg }, (result: ChromeResponse) => {
@@ -17,7 +16,61 @@ function callChromeMethod<T>(method: string, arg: any): Promise<T> {
         })
     })
 }
+// cache
+export function getValue(key: string, defaultValue?: string) {
+    return callChromeMethod<string>('getValue', { key, defaultValue })
+}
 
-export function GM_info(){
-    return callChromeMethod('GM_info', {})
+export function setValue(key: string, value: string) {
+    return callChromeMethod<string>('setValue', { key, value })
+}
+
+export function deleteValue(key: string) {
+    return callChromeMethod<string>('deleteValue', { key })
+}
+
+export function listValues() {
+    return callChromeMethod<string>('listValues', {})
+}
+
+//resourc
+export function getResourceUrl(path: string) {
+    return callChromeMethod<string>('getResourceUrl', { path })
+}
+
+//tabs
+export function openInTab(url: string) {
+    return callChromeMethod<string>('openInTab', { url })
+}
+
+//notification
+export function notification(text: string, title?: string, image?: string, _onclick?: () => void) {
+    return callChromeMethod<string>('notification', { text, title, image })
+}
+
+//command
+export function registerMenuCommand(caption: string, commandFunc: () => void, accessKey: string) {
+    return callChromeMethod<string>('registerMenuCommand', { caption, commandFunc, accessKey })
+}
+
+//clipboard
+export function setClipboard(text: string) {
+    return callChromeMethod<string>('setClipboard', { text })
+}
+
+//xhr
+export async function xmlHttpRequest(details: any) {
+    const { onerror, onload } = details
+    try {
+        const res = await callChromeMethod<string>('xmlHttpRequest', details)
+        if (typeof onload === 'function') {
+            onload(res)
+        }
+        return res
+    } catch (error) {
+        if (typeof onerror === 'function') {
+            onerror(error)
+        }
+        return Promise.reject(error)
+    }
 }

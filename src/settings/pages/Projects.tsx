@@ -115,7 +115,7 @@ export default function () {
             await ProjectService.saveAll(ar)
             closePopup()
 
-            await ComUtils.callChromeMethod('registScripts', {})
+            await ComUtils.callChromeMethod('updateScripts', {})
             MessageBox.success('保存成功')
         } catch (error) {
             console.log(error)

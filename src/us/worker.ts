@@ -1,9 +1,14 @@
+import { ProjectService } from "@/service/projects-api"
+import { CacheUtils } from "@/utils/cache"
+import { ComUtils } from "@/utils/Com"
+import { StrUtils } from "@/utils/str"
 
 export class UserScriptWorker {
     static GM_ID = 'GM_'
+    static CACHE_PREFIX = 'gm-'
     constructor() {
         this.initEvents()
-        this.registerGM()
+        this.registOrUpdateScripts()
     }
     static init() {
         return new UserScriptWorker()
@@ -31,24 +36,189 @@ export class UserScriptWorker {
         return res
     }
 
-    private registerGM() {
-        chrome.userScripts.register([
-            {
-                id: UserScriptWorker.GM_ID,
-                matches: ['*://*/*'],
-                js: [
-                    {
-                        file: './gm.js'
-                    }
-                ]
-            }
-        ])
+    private async getCode(script: ProjectItem) {
+        const info = {
+            version: chrome.runtime.getManifest().version,
+            uuid: script.id,
+            description: script.description,
+            name: script.name,
+            matches: script.matches,
+        }
+        const gm = ComUtils.getResourceUrl('/gm.js')
+        const gmCode = await fetch(gm).then(res => res.text())
+        const code = `${gmCode}\n GM.info = ${JSON.stringify(info)}\n ${script.code}`
+        return code
+
     }
 
-    async _GM_info() {
-        return this.getChromeResponse(true,{
-            uuid: chrome.runtime.id,
-            version: chrome.runtime.getManifest().version
+    async registOrUpdateScripts() {
+        try {
+            if (!chrome.userScripts) {
+                throw new Error('need developer mode')
+            }
+            const scripts = await ProjectService.list()
+            const scriptsTemp = await chrome.userScripts.getScripts()
+            const needUnregisterIds: string[] = []
+            for (let i = 0; i < scripts.length; i++) {
+                const sid = String(scripts[i].id)
+                const inserted = scriptsTemp.find(i => i.id === sid)
+                if ((!scripts[i].code || !scripts[i].enabled) && inserted) {
+                    needUnregisterIds.push(sid)
+                    continue
+                }
+                if (inserted) {
+                    await chrome.userScripts.update([
+                        {
+                            id: sid,
+                            matches: scripts[i].matches,
+                            runAt: scripts[i].runAt,
+                            js: [
+                                {
+                                    code: await this.getCode(scripts[i])
+                                }
+                            ]
+                        }
+                    ])
+                } else if (scripts[i].code && scripts[i].enabled) {
+
+                    await chrome.userScripts.register([
+                        {
+                            id: sid,
+                            matches: scripts[i].matches,
+                            runAt: scripts[i].runAt,
+                            js: [
+                                {
+                                    code: await this.getCode(scripts[i])
+                                }
+                            ]
+                        }
+                    ])
+                }
+
+            }
+            console.log(scriptsTemp, needUnregisterIds)
+            await chrome.userScripts.unregister({
+                ids: needUnregisterIds
+            })
+            return this.getChromeResponse(true, undefined)
+        } catch (error: any) {
+            console.log(error)
+            return this.getChromeResponse(false, undefined, error.message || 'regist scripts error')
+        }
+    }
+
+    async _getValue(message: ChromeMessage) {
+        const { key, defaultValue } = message.data
+        const val = await CacheUtils.get(UserScriptWorker.CACHE_PREFIX + key)
+        if (val === undefined || val === null) {
+            return this.getChromeResponse(true, defaultValue)
+        }
+        return this.getChromeResponse(true, val)
+    }
+
+    async _setValue(message: ChromeMessage) {
+        const { key, value } = message.data
+        await CacheUtils.set(UserScriptWorker.CACHE_PREFIX + key, value)
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _deleteValue(message: ChromeMessage) {
+        const { key } = message.data
+        await CacheUtils.remove(UserScriptWorker.CACHE_PREFIX + key)
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _listValues() {
+        return this.getChromeResponse(true, [])
+    }
+
+    async _getResourceUrl(message: ChromeMessage) {
+        const { path } = message.data
+        return this.getChromeResponse(true, ComUtils.getResourceUrl(path))
+    }
+
+    async _openInTab(message: ChromeMessage) {
+        const { url } = message.data
+        await chrome.tabs.create({ url })
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _notification(message: ChromeMessage) {
+        const { title, text, image } = message.data
+        const defaultIcon = ComUtils.getResourceUrl('/logo.png')
+        chrome.notifications.create({
+            message: text || '',
+            iconUrl: image || defaultIcon,
+            title: title || 'script dog notification',
+            type: image ? 'image' : 'basic'
         })
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _registerMenuCommand(_message: ChromeMessage) {
+        return this.getChromeResponse(false, undefined, 'not support')
+    }
+
+    async _setClipboard(message: ChromeMessage) {
+        const { text } = message.data
+        await navigator.clipboard.writeText(text)
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _xmlHttpRequest(message: ChromeMessage) {
+        const {
+            method,
+            data,
+            headers,
+            responseType,
+            url,
+        } = message.data
+        let targetUrl = url
+        const init = {
+            method,
+            headers: {},
+        }
+
+        if (method === 'GET' && data) {
+            targetUrl += '?' + StrUtils.queryToString(data)
+        } else if (data instanceof File) {
+            const form = new FormData()
+            form.append('image', data)
+            Reflect.set(init, 'body', form)
+        } else {
+            const rowBody = typeof data === 'object' ? JSON.stringify(data) : data
+            Reflect.set(init, 'body', rowBody)
+        }
+        if (headers && typeof headers === 'object') {
+            for (const k in headers) {
+                Reflect.set(init.headers, k, headers[k])
+            }
+        }
+        const response = {
+            readyState: 0,
+            responseText: '',
+            status: 0,
+            content: undefined as any,
+            statusText: ''
+        }
+        try {
+            const res = await fetch(targetUrl, init)
+            res.blob
+            response.readyState = 4
+            response.status = res.status
+            response.statusText = res.statusText
+            if (responseType === 'blob') {
+                response.content = await res.blob()
+            }else if (responseType === 'json') {
+                response.content = await res.json()
+            }else if (responseType === 'arraybuffer') {
+                response.content = await res.arrayBuffer()
+            }else{
+                response.responseText = await res.text()
+            }
+            return this.getChromeResponse(true, response)
+        } catch (error: any) {
+            return this.getChromeResponse(true, error.message || 'net error')
+        }
     }
 }

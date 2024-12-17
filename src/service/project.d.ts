@@ -1,3 +1,5 @@
+type ScriptRunAt = 'document_start' | 'document_end'|'document_idle'
+
 interface ProjectItem {
     id: string
     name: string
@@ -14,4 +16,5 @@ interface ProjectItem {
     enabled: boolean
     public?: boolean
     icon?: string
+    runAt?: ScriptRunAt
 }
