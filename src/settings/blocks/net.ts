@@ -5,7 +5,7 @@ export namespace Network {
     const blocks = [
         {
             "key": "net_request",
-            "message0": "%{net_request} \n %{net_method} %1 \n %{net_url} %2 \n %{net_data} %3",
+            "message0": "%{use} %1 %{from} %2 %{net_request} %{net_request_and} %{net_request_with} %3 %{net_request_and} %{return} %4",
             "args0": [
                 {
                     "type": "field_dropdown",
@@ -27,13 +27,27 @@ export namespace Network {
                     "name": "body",
                     "check": "String"
                 },
+                {
+                    "type": "field_dropdown",
+                    "name": "responseType",
+                    "options": [
+                        ["%{string}", "string"],
+                        ["Blob", "blob"],
+                        ["%{json}", "json"],
+                        ["%{byte}", "arraybuffer"],
+                    ]
+                },
             ],
             "output": "Promise",
+            "inputsInline": true,
+            "nextStatement": null,
+            "previousStatement": null,
+            "tooltip": "%{net_request_tips}",
             "colour": 360
         },
     ]
 
-    export function init(){
+    export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
             Blockly.Blocks[item.key] = {
@@ -61,7 +75,7 @@ export namespace Network {
     }
 
     function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string|undefined = undefined
+        let val: string | undefined = undefined
         try {
             val = generator.statementToCode(block, name).trim();
         } catch (error) {
@@ -74,15 +88,16 @@ export namespace Network {
         return val
     }
 
-    function initGenerator(){
+    function initGenerator() {
         javascriptGenerator.forBlock['net_request'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const method = getValue(block, generator, 'method')?.trim();
+            const method = block.getFieldValue('method')
+            const responseType = block.getFieldValue('responseType')
             const url = getValue(block, generator, 'url')?.trim();
             const body = getValue(block, generator, 'body')?.trim();
-            if (!method || !url) {
+            if (!url) {
                 throw new Error(block.id);
             }
-            return `fetch(${url}, { method: '${method}', body: ${body} })`;
+            return `GM.xmlHttpRequest({url:"${url}",  method: '${method}', body: ${body || undefined},responseType:'${responseType}' })`;
         }
     }
 }

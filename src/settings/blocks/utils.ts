@@ -163,8 +163,7 @@ export namespace Utils {
                 },
                 {
                     "type": "input_value",
-                    "name": "value",
-                    "check": "String"
+                    "name": "value"
                 }
             ],
             "nextStatement": null,

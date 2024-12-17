@@ -17,6 +17,7 @@ export namespace Funcs {
                 },
             ],
             "output": null,
+            "tooltip":"%{func_args_tips}",
             "colour": 260
         },
         {
@@ -83,7 +84,7 @@ export namespace Funcs {
         },
         {
             "key": "func_call",
-            "message0": "%{func_call} \n %{func_name} %1 \n %{func_args} %2",
+            "message0": "%{func_call} %1 %{func_args} %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -96,9 +97,11 @@ export namespace Funcs {
                     "check": "Array"
                 },
             ],
-            "output": "func_call",
+            "output": null,
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
+            "tooltip":"%{call_func_tips}",
             "colour": 260
         },
     ]
@@ -173,7 +176,7 @@ export namespace Funcs {
             if (!name) {
                 throw new Error(block.id);
             }
-            return `${isAsync==='TRUE' ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
+            return `const ${name} =${isAsync==='TRUE' ? 'async ' : ''} (${argsAr.join(',')})=>{\n${lines}\n};\n`;
         }
 
         javascriptGenerator.forBlock['func_await'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

@@ -90,6 +90,6 @@
         "message":"警告"
     },
     "delete_warn_msg":{
-        "message":"Are you sure you want to delete this item?"
+        "message":"是否确实要删除此项目？"
     }
 }
