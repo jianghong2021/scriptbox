@@ -1,4 +1,4 @@
-type ScriptRunAt = 'document_start' | 'document_end'|'document_idle'
+type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
 
 interface ProjectItem {
     id: string
@@ -17,4 +17,5 @@ interface ProjectItem {
     public?: boolean
     icon?: string
     runAt?: ScriptRunAt
+    templates: string[]
 }

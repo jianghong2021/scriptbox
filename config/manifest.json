@@ -11,7 +11,7 @@
     "tabs",
     "notifications"
   ],
-  "default_locale":"en",
+  "default_locale": "en",
   "options_page": "settings/index.html",
   "host_permissions": [
     "*://*/*"
@@ -38,5 +38,22 @@
   },
   "background": {
     "service_worker": "background.js"
-  }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "*.png",
+        "*.jpg",
+        "*.svg",
+        "*.json",
+        "*.css"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ]
 }

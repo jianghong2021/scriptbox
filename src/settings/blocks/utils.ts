@@ -285,7 +285,6 @@ export namespace Utils {
             "colour": 200
         },
     ]
-    open()
     export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {

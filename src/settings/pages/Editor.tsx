@@ -110,7 +110,7 @@ export default function () {
                 Blockly.serialization.workspaces.load(state, workspace)
             } catch (error) {
                 console.log('load source error', error)
-                MessageBox.error('load err')
+                MessageBox.error(ComUtils.tr('load_fail'))
             }
         }
     }
@@ -123,7 +123,7 @@ export default function () {
                 Blockly.serialization.workspaces.load(state, workspace)
             }
         } catch (error) {
-            MessageBox.error('load err')
+            MessageBox.error(ComUtils.tr('load_fail'))
             console.log(error)
         }
     }
@@ -132,11 +132,11 @@ export default function () {
         if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
             const state = Blockly.serialization.workspaces.save(workspace)
             const data = JSON.stringify(state)
-            ChromeClient.download(data, `${source()?.id}.json`,'application/json')
+            ChromeClient.download(data, `${source()?.id}.json`, 'application/json')
 
         } else if (editorType() === EditorType.Text && workspace instanceof EditorView) {
             const data = workspace.state.doc.toString()
-            ChromeClient.download(data, `${source()?.id}.js`,'application/javascript')
+            ChromeClient.download(data, `${source()?.id}.js`, 'application/javascript')
         }
     }
 
@@ -153,7 +153,9 @@ export default function () {
                 installTime: Date.now(),
                 author: "local user",
                 version: "1.0.0",
-                enabled: true
+                enabled: true,
+                runAt: 'document_idle',
+                templates: []
             }
         }
         data.updateTime = Date.now()
@@ -163,7 +165,7 @@ export default function () {
                 data.code = TextEditorConfig.getEmptyTemplate(code)
             } catch (error: any) {
                 workspace.highlightBlock(error.message)
-                MessageBox.error('args error')
+                MessageBox.error(ComUtils.tr('args_error'))
                 console.error(error)
                 return
             }
@@ -180,10 +182,10 @@ export default function () {
             setSource(data)
             ProjectService.save(data)
             await ComUtils.callChromeMethod('updateScripts', {})
-            MessageBox.success('保存成功')
+            MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)
-            MessageBox.success('保存失败')
+            MessageBox.success(ComUtils.tr('save_fail'))
         }
     }
 

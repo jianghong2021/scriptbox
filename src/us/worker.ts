@@ -1,17 +1,20 @@
 import { ProjectService } from "@/service/projects-api"
 import { CacheUtils } from "@/utils/cache"
+import { ChromeWorker } from "@/utils/chrome-worker"
 import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
 
 export class UserScriptWorker {
     static GM_ID = 'GM_'
     static CACHE_PREFIX = 'gm-'
-    constructor() {
+    bgWorker: ChromeWorker
+    constructor(w:ChromeWorker) {
+        this.bgWorker = w
         this.initEvents()
         this.registOrUpdateScripts()
     }
-    static init() {
-        return new UserScriptWorker()
+    static init(w:ChromeWorker) {
+        return new UserScriptWorker(w)
     }
 
     private initEvents() {
@@ -46,7 +49,7 @@ export class UserScriptWorker {
         }
         const gm = ComUtils.getResourceUrl('/gm.js')
         const gmCode = await fetch(gm).then(res => res.text())
-        const code = `${gmCode}\n GM.info = ${JSON.stringify(info)}\n ${script.code}`
+        const code = `${gmCode}\n GM.info = ${JSON.stringify(info)};GM.init();\n ${script.code};main();`
         return code
 
     }
@@ -96,7 +99,6 @@ export class UserScriptWorker {
                 }
 
             }
-            console.log(scriptsTemp, needUnregisterIds)
             await chrome.userScripts.unregister({
                 ids: needUnregisterIds
             })
@@ -220,5 +222,10 @@ export class UserScriptWorker {
         } catch (error: any) {
             return this.getChromeResponse(true, error.message || 'net error')
         }
+    }
+
+    async _openSettings(){
+        await this.bgWorker.openSettings()
+        return this.getChromeResponse(true, undefined)
     }
 }

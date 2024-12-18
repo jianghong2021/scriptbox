@@ -10,7 +10,6 @@ export namespace TextEditorConfig {
         async function main() {
             ${code || "console.log('hello script dog')"}
         }
-        main()
         `
     }
     function customCompletions(context: CompletionContext) {

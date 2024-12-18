@@ -5,7 +5,7 @@ export class ChromeWorker {
     userWorker: UserScriptWorker
     constructor() {
         this.initEvents()
-        this.userWorker = UserScriptWorker.init()
+        this.userWorker = UserScriptWorker.init(this)
     }
     static init() {
         const worker = new ChromeWorker()

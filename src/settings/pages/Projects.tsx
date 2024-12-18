@@ -6,18 +6,22 @@ import { MessageBox } from "@/utils/messagebox"
 import { useNavigate } from "@solidjs/router"
 import { createSignal, For, Match, onMount, Show, Switch } from "solid-js"
 import { TextEditorConfig } from "../config/text-editor"
+import HtlmTemplat from "../com/HtlmTemplat"
 
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
-const objIcon = ComUtils.getResourceUrl('/icons/obj.svg')
+const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
 const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 const disabledIcon = ComUtils.getResourceUrl('/icons/disabled.svg')
 const enabledIcon = ComUtils.getResourceUrl('/icons/enabled.svg')
-
+const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
+
+const RunAts = ['document_start', 'document_end', 'document_idle']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
+    const [htmlPopup, setHtmlPopup] = createSignal(false)
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [form, setForm] = createSignal<ProjectItem>({
@@ -29,7 +33,9 @@ export default function () {
         author: "local user",
         version: "1.0.0",
         enabled: true,
-        source: ""
+        source: "",
+        runAt: 'document_idle',
+        templates: []
     })
 
     const navigate = useNavigate()
@@ -55,7 +61,9 @@ export default function () {
             installTime: Date.now(),
             author: "local user",
             version: "1.0.0",
-            enabled: true
+            enabled: true,
+            runAt: 'document_idle',
+            templates: []
         })
         setPopup(false)
     }
@@ -109,18 +117,26 @@ export default function () {
             data.id = ProjectService.getId()
             ar.push(data)
         }
-
+        if(!/^\d+\.\d+\.\d+$/.test(data.version)){
+            MessageBox.error(ComUtils.tr('version_format_error'))
+            return
+        }
         try {
             setProjects(ar)
             await ProjectService.saveAll(ar)
             closePopup()
 
             await ComUtils.callChromeMethod('updateScripts', {})
-            MessageBox.success('保存成功')
+            MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)
-            MessageBox.error('保存失败')
+            MessageBox.error(ComUtils.tr('save_fail'))
         }
+    }
+
+    const showHtml = (item: ProjectItem) => {
+        setForm({ ...item })
+        setHtmlPopup(true)
     }
 
     onMount(() => {
@@ -169,8 +185,11 @@ export default function () {
                                     <button onclick={() => editPopup(item)}>
                                         <img class="w-5 h-5" src={editIcon} alt="editIcon" />
                                     </button>
+                                    <button onclick={() => showHtml(item)}>
+                                        <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
+                                    </button>
                                     <button onclick={() => goEditor(item)}>
-                                        <img class="w-5 h-5" src={objIcon} alt="editIcon" />
+                                        <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
                                 </div>
                             </td>
@@ -184,7 +203,7 @@ export default function () {
                 {ComUtils.tr('no_data')}
             </p>
         </Show>
-        <Popup title={form().id.trim()==='' ? ComUtils.tr('new_project') : ComUtils.tr('edit_project')} show={popup} close={closePopup} ok={saveData}>
+        <Popup title={form().id.trim() === '' ? ComUtils.tr('new_project') : ComUtils.tr('edit_project')} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
                     <p class="text-[#999]">
@@ -210,10 +229,27 @@ export default function () {
                     </span>
                     <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
                 </div>
+                <div>
+                    <p class="text-[#999]">
+                        {ComUtils.tr('runAt')}
+                    </p>
+                    <select class="w-full" value={form().runAt} onchange={(e) => setFormValue('runAt', e.target.value as any)}>
+                        <For each={RunAts}>
+                            {
+                                val => <option value={val}>
+                                    {ComUtils.tr(val)}
+                                </option>
+                            }
+                        </For>
+                    </select>
+                </div>
             </div>
         </Popup>
         <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>
             <h3>{ComUtils.tr('delete_warn_msg')}</h3>
         </Popup>
+        <Show when={htmlPopup()}>
+            <HtlmTemplat content={()=>form().templates} close={() => setHtmlPopup(false)}/>
+        </Show>
     </div>
 }

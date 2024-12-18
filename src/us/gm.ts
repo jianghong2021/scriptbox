@@ -74,3 +74,56 @@ export async function xmlHttpRequest(details: any) {
         return Promise.reject(error)
     }
 }
+
+export async function init() {
+    const icon = await getResourceUrl('logo.png')
+    let box = document.getElementById('script-dog-root')
+    if (!box) {
+        box = document.createElement('div')
+        box.id = 'script-dog-root'
+        box.attachShadow({ mode: 'open' })
+        document.body.appendChild(box)
+        const button = document.createElement('button')
+        button.className = 'script-dog-button'
+        button.innerHTML = `<img src="${icon}">`
+        const style = document.createElement('style')
+        style.innerHTML = `
+        .script-dog-button{
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: #181818;
+            z-index:9999;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: flash 2s linear infinite;
+        }
+        .script-dog-button img{
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        @keyframes flash {
+            0% {
+                background: #E53935;
+            }
+            50% {
+                background: #181818;
+            }
+            100% {
+                background: #E53935;
+            }
+        }
+        `
+        box.shadowRoot?.appendChild(style)
+        box.shadowRoot?.appendChild(button)
+        button.onclick = () => {
+            callChromeMethod('openSettings',undefined)
+        }
+
+    }
+}
