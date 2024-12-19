@@ -91,5 +91,29 @@
     },
     "delete_warn_msg":{
         "message":"是否确实要删除此项目？"
+    },
+    "key":{
+        "message":"键"
+    },
+    "template":{
+        "message":"模板"
+    },
+    "document_start":{
+        "message":"文档开始"
+    },
+    "document_end":{
+        "message":"文档结束"
+    },
+    "document_idle":{
+        "message":"文档空闲"
+    },
+    "runAt":{
+        "message":"运行时机"
+    },
+    "save_success":{
+        "message":"保存成功"
+    },
+    "save_fail":{
+        "message":"保存失败"
     }
 }

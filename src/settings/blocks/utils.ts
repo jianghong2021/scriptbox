@@ -458,7 +458,7 @@ export namespace Utils {
             if (!obj || !key) {
                 throw new Error(block.id);
             }
-            return `${obj}.${key}=${value};\n`;
+            return `${obj}["${key.replace(/["']/g, '')}"]=${value};\n`;
         }
     }
 }

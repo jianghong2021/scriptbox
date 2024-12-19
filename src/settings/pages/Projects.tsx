@@ -6,7 +6,7 @@ import { MessageBox } from "@/utils/messagebox"
 import { useNavigate } from "@solidjs/router"
 import { createSignal, For, Match, onMount, Show, Switch } from "solid-js"
 import { TextEditorConfig } from "../config/text-editor"
-import HtlmTemplat from "../com/HtlmTemplat"
+import Templat from "../com/Templat"
 
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
@@ -21,7 +21,7 @@ const RunAts = ['document_start', 'document_end', 'document_idle']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
-    const [htmlPopup, setHtmlPopup] = createSignal(false)
+    const [templatPopup, setTemplatPopup] = createSignal(false)
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [form, setForm] = createSignal<ProjectItem>({
@@ -35,7 +35,7 @@ export default function () {
         enabled: true,
         source: "",
         runAt: 'document_idle',
-        templates: []
+        templates: {}
     })
 
     const navigate = useNavigate()
@@ -63,7 +63,7 @@ export default function () {
             version: "1.0.0",
             enabled: true,
             runAt: 'document_idle',
-            templates: []
+            templates: {}
         })
         setPopup(false)
     }
@@ -117,7 +117,7 @@ export default function () {
             data.id = ProjectService.getId()
             ar.push(data)
         }
-        if(!/^\d+\.\d+\.\d+$/.test(data.version)){
+        if (!/^\d+\.\d+\.\d+$/.test(data.version)) {
             MessageBox.error(ComUtils.tr('version_format_error'))
             return
         }
@@ -134,9 +134,21 @@ export default function () {
         }
     }
 
+    const saveTemplate = async (item: ProjectItem) => {
+        const data = { ...item}
+        setForm(data)
+        const ar = [...projects()]
+        const index = projects().findIndex(i => i.id === data.id)
+        if (index > -1) {
+            ar[index] = data
+        }
+        setProjects(ar)
+        await ProjectService.save(data)
+    }
+
     const showHtml = (item: ProjectItem) => {
         setForm({ ...item })
-        setHtmlPopup(true)
+        setTemplatPopup(true)
     }
 
     onMount(() => {
@@ -199,7 +211,7 @@ export default function () {
             </tbody>
         </table>
         <Show when={projects().length === 0}>
-            <p class=" text-center text-gray-600 mt-8 text-2xl">
+            <p class=" text-center text-gray-600 mt-8 text-xl">
                 {ComUtils.tr('no_data')}
             </p>
         </Show>
@@ -248,8 +260,7 @@ export default function () {
         <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>
             <h3>{ComUtils.tr('delete_warn_msg')}</h3>
         </Popup>
-        <Show when={htmlPopup()}>
-            <HtlmTemplat content={()=>form().templates} close={() => setHtmlPopup(false)}/>
-        </Show>
+        <Templat show={templatPopup} data={form} save={saveTemplate} close={() => setTemplatPopup(false)} />
+
     </div>
 }

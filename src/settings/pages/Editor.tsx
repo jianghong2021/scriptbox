@@ -140,6 +140,15 @@ export default function () {
         }
     }
 
+    const getTemplate = (templates:{[key: string]: string}) => {
+        const ar: string[] = []
+        for(const key in templates){
+            const code = `const get_${key} = (args={}) => {return \`${templates[key]}\`}`
+            ar.push(code)
+        }
+        return ar.join(';')
+    }
+
     const saveCode = async () => {
         let data = source()
         if (!data) {
@@ -155,14 +164,15 @@ export default function () {
                 version: "1.0.0",
                 enabled: true,
                 runAt: 'document_idle',
-                templates: []
+                templates: {}
             }
         }
         data.updateTime = Date.now()
         if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
             try {
                 const code = javascriptGenerator.workspaceToCode(workspace);
-                data.code = TextEditorConfig.getEmptyTemplate(code)
+                const tmp = getTemplate(data.templates)
+                data.code = tmp + TextEditorConfig.getEmptyTemplate(code)
             } catch (error: any) {
                 workspace.highlightBlock(error.message)
                 MessageBox.error(ComUtils.tr('args_error'))

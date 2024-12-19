@@ -17,5 +17,5 @@ interface ProjectItem {
     public?: boolean
     icon?: string
     runAt?: ScriptRunAt
-    templates: string[]
+    templates: {[key: string]: string}
 }

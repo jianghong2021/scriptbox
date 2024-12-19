@@ -297,14 +297,13 @@
     "string":"字符",
     "byte":"字节",
     "json":"JSON对象",
-    "document_start":"文档开始",
-    "document_end":"文档结束",
-    "document_idle":"文档空闲",
-    "runAt":"运行时机",
-    "save_success":"保存成功",
-    "save_fail":"保存失败",
     "version":"版本",
     "version_format_error":"版本格式错误",
     "args_error":"参数错误",
-    "load_fail":"加载失败"
+    "load_fail":"加载失败",
+    "template":"模板",
+    "text_format_error":"只能输入字母与数字",
+    "get_template":"获取模板",
+    "element_html":"内容字符元素",
+    "element_text":"内容文本"
 }

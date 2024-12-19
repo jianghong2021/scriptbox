@@ -1,11 +1,12 @@
 import { ComUtils } from "@/utils/Com"
-import { Accessor, onCleanup, onMount } from "solid-js"
+import { onCleanup, onMount } from "solid-js"
 import 'grapesjs/dist/css/grapes.min.css';
 import grapesjs, { Editor } from 'grapesjs';
 import zh from 'grapesjs/locale/zh';
 interface Props {
-    content: Accessor<string[]>
+    content: () => string
     close?: () => void
+    save?: (code: string) => void
 }
 const icClose = ComUtils.getResourceUrl('/icons/close.svg')
 let editor: Editor
@@ -13,6 +14,137 @@ export default function (props: Props) {
     let box: any
     let blcok: any
     let style: any
+    let trait: any
+
+    const getHtmlICon = (k: string) => {
+        const url = ComUtils.getResourceUrl(`/icons/html/${k}.svg`)
+        return `<img class="w-6 h-6" src="${url}" alt="${k}" />`
+    }
+
+    const CanvasComp = (edt: Editor) => {
+        edt.DomComponents.addType('canvas', {
+            isComponent: (el) => el.tagName === 'CANVAS',
+            model: {
+                defaults: {
+                    tagName: 'canvas',
+                    droppable: true,
+                    draggable: '*',
+                    attributes: {
+                        width: 300,
+                        height: 150
+                    },
+                    traits: [
+                        { type: 'number', name: 'width' },
+                        { type: 'number', name: 'height' },
+                    ],
+                },
+            }
+        })
+    };
+
+    const InputComp = (edt: Editor) => {
+        edt.DomComponents.addType('input', {
+            isComponent: (el) => el.tagName === 'INPUT',
+            model: {
+                defaults: {
+                    tagName: 'input',
+                    droppable: true,
+                    draggable: '*',
+                    attributes: {
+                        type: 'text',
+                        value: '123'
+                    },
+                    traits: [
+                        {
+                            type: 'select', name: 'type',
+                            options: [
+                                { id: 'text', text: 'text' },
+                                { id: 'password', text: 'password', },
+                                { id: 'button', text: 'button' },
+                                { id: 'checkbox', text: 'checkbox' },
+                                { id: 'color', text: 'color' },
+                                { id: 'email', text: 'email' },
+                                { id: 'file', text: 'file' },
+                                { id: 'month', text: 'month' },
+                                { id: 'number', text: 'number' },
+                                { id: 'radio', text: 'radio' },
+                                { id: 'range', text: 'range' },
+                            ]
+                        },
+                    ],
+                },
+            }
+        })
+    };
+
+    const LinkComp = (edt: Editor) => {
+        edt.DomComponents.addType('link', {
+            isComponent: (el) => el.tagName === 'A',
+            model: {
+                defaults: {
+                    tagName: 'a',
+                    droppable: true,
+                    draggable: '*',
+                    attributes: {
+                        href: '',
+                        target: '_blank'
+                    },
+                    components: `<a href="" target="_blank">my link</a>`,
+                    traits: [
+                        { type: 'string', name: 'href' },
+                        { type: 'select', name: 'target', options: [{ id: '_blank', text: '_blank' }, { id: '_self', text: '_self' }] },
+                    ],
+                },
+            }
+        })
+    };
+
+    const TableComp = (edt: Editor) => {
+        edt.DomComponents.addType('table', {
+            isComponent: (el) => el.tagName === 'table',
+            model: {
+                defaults: {
+                    tagName: 'table',
+                    droppable: true,
+                    draggable: '*',
+                    components: `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>key1</th>
+                                <th>key2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    `,
+                },
+            }
+        })
+    };
+
+    const SelectComp = (edt: Editor) => {
+        edt.DomComponents.addType('select', {
+            isComponent: (el) => el.tagName === 'select',
+            model: {
+                defaults: {
+                    tagName: 'select',
+                    droppable: true,
+                    draggable: '*',
+                    components: `
+                        <option value="1" selected>option-1</option>
+                        <option value="2">option-2</option>
+                    `,
+                },
+            }
+        })
+    };
+
     const initEditor = () => {
         if (!box) {
             return
@@ -26,53 +158,154 @@ export default function (props: Props) {
             width: rect.width,
             panels: { defaults: [] },
             avoidInlineStyle: false,
-            i18n:{
+            i18n: {
                 locale: 'zh',
                 messages: {
                     zh,
                 }
             },
+            plugins: [
+                CanvasComp,
+                LinkComp,
+                TableComp,
+                SelectComp,
+                InputComp,
+            ],
             blockManager: {
                 appendTo: blcok,
                 blocks: [
                     {
-                        id: 'section', // id is mandatory
-                        label: '<b>Section</b>', // You can use HTML/SVG inside labels
-                        attributes: { class: 'gjs-block-section' },
-                        content: `<section>
-                          <h1>This is a simple title</h1>
-                          <div>This is just a Lorem text: Lorem ipsum dolor sit amet</div>
-                        </section>`,
-                      },
-                      {
+                        id: 'div',
+                        label: getHtmlICon('div'),
+                        category: '',
+                        content: `<div style="height:100px;">
+                            This is a simple box
+                        </div>`,
+                    },
+                    {
                         id: 'text',
-                        label: 'Text',
-                        content: '<div data-gjs-type="text">Insert your text here</div>',
-                      },
-                      {
+                        label: getHtmlICon('span'),
+                        content: '<span>This is a simple text</span>',
+                    },
+                    {
                         id: 'image',
-                        label: 'Image',
-                        // Select the component once it's dropped
+                        label: getHtmlICon('img'),
                         select: true,
-                        // You can pass components as a JSON instead of a simple HTML string,
-                        // in this case we also use a defined component type `image`
                         content: { type: 'image' },
-                        // This triggers `active` event on dropped components and the `image`
-                        // reacts by opening the AssetManager
                         activate: true,
-                      },
+                    },
+                    {
+                        id: 'canvas',
+                        label: getHtmlICon('canvas'),
+                        content: { type: 'canvas' },
+                    },
+                    {
+                        id: 'video',
+                        label: getHtmlICon('video'),
+                        content: { type: 'video' },
+                    },
+                    {
+                        id: 'link',
+                        label: getHtmlICon('link'),
+                        content: { type: 'link', attributes: { target: '_blank' } },
+                    },
+                    {
+                        id: 'table',
+                        label: getHtmlICon('table'),
+                        content: { type: 'table' },
+                    },
+                    {
+                        id: 'select',
+                        label: getHtmlICon('select'),
+                        content: { type: 'select' },
+                    },
+                    {
+                        id: 'button',
+                        label: getHtmlICon('button'),
+                        content: '<button>button-1</button>',
+                    },
+                    {
+                        id: 'h1',
+                        label: getHtmlICon('h1'),
+                        content: '<h1>title-1</h1>',
+                    },
+                    {
+                        id: 'input',
+                        label: getHtmlICon('input'),
+                        content: { type: 'input' },
+                    },
                 ]
             },
             styleManager: {
-                appendTo: style
+                appendTo: style,
+            },
+            traitManager: {
+                appendTo: trait,
+            }
+        })
+
+        editor.I18n.addMessages({
+            'zh': {
+                traitManager: {
+                    traits: {
+                        labels:{
+                            title: "标题",
+                            type: "类型",
+                        },
+                        options:{
+                            type:{
+                                text: "文本",
+                                password: "密码",
+                                button: "按钮",
+                                checkbox: "复选框",
+                                color: "颜色",
+                                email: "邮箱",
+                                file: "文件",
+                                month: "月份",
+                                number: "数字",
+                                radio: "单选框",
+                                range: "范围",
+                                search: "搜索",
+                                tel: "电话",
+                            }
+                        }
+                    }
+
+                }
+            },
+            en:{
+                traits: {
+                    labels:{
+                        title: "title",
+                        type: "type",
+                    },
+                    options:{
+                        type:{
+                            text: "text",
+                            password: "password",
+                            button: "button",
+                            checkbox: "checkbox",
+                            color: "color",
+                            email: "email",
+                            file: "file",
+                            month: "month",
+                            number: "number",
+                            radio: "radio",
+                            range: "range",
+                            search: "search",
+                            tel: "tel",
+                        }
+                    }
+                }
             }
         })
     }
 
-    const saveCode = ()=>{
-        console.log(editor.getHtml({
+    const saveCode = () => {
+        const html = editor.getHtml({
             cleanId: true
-        }))
+        }).replace(/<\/?body>/gi, '')
+        props.save?.(html)
     }
 
     onMount(() => {
@@ -87,15 +320,15 @@ export default function (props: Props) {
         <button class="absolute top-4 z-50 right-4 p-1 bg-[#F44336] rounded-full" onclick={props?.close}>
             <img class="w-6 h-6" src={icClose} alt="icClose" />
         </button>
-        <div class="bg-[#303030] border border-[#5e5e5e] rounded-lg w-full h-full flex gap-1 overflow-y-auto">
-            <div ref={blcok} class="w-[10%] h-full">
+        <div class="bg-[#303030] border border-[#5e5e5e] rounded-lg w-full h-full flex gap-1">
+            <div ref={blcok} class="w-[10%] h-full overflow-y-auto">
 
             </div>
-            <div ref={box} class="w-[70%] h-full">
-
+            <div ref={box} class="w-[70%] h-full overflow-y-auto" innerHTML={props.content()}>
             </div>
-            <div ref={style} class="w-[20%] h-full">
-
+            <div class="w-[20%] h-full overflow-y-auto">
+                <div ref={style} class="w-full"></div>
+                <div ref={trait} class="w-full"></div>
             </div>
         </div>
         <div class="absolute z-50 bottom-4 w-full left-0 flex items-center justify-center gap-8 mt-6 py-4">

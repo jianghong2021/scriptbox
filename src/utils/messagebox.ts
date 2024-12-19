@@ -19,6 +19,7 @@ export namespace MessageBox {
             style.innerHTML = `
             .message-box{
     position: fixed;
+    z-index: 9999;
     top: 3rem;
     left: 50%;
     transform: translateX(-50%);

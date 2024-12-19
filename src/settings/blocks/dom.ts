@@ -25,7 +25,15 @@ export namespace Dom {
                         ],
                         [
                             "%{element_name}",
-                            "title"
+                            "name"
+                        ],
+                        [
+                            "%{element_html}",
+                            "innerHTML"
+                        ],
+                        [
+                            "%{element_text}",
+                            "innerText"
                         ],
                         [
                             "%{element_style}",
@@ -728,8 +736,24 @@ export namespace Dom {
             "output": "style_filter",
             "colour": 100
         },
+        {
+            "key": "get_template",
+            "message0": "%{get_template} %1 %{net_request_and}%{net_request_with} %2",
+            "args0": [
+                {
+                    "type": "field_input",
+                    "name": "key",
+                }, {
+                    "type": "input_value",
+                    "name": "args",
+                    "check": "Object"
+                }
+            ],
+            "output": "String",
+            "colour": 100
+        },
     ]
-    
+
     export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
@@ -758,7 +782,7 @@ export namespace Dom {
     }
 
     function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string|undefined = undefined
+        let val: string | undefined = undefined
         try {
             val = generator.statementToCode(block, name).trim();
         } catch (error) {
@@ -789,12 +813,12 @@ export namespace Dom {
             return `"[${attribute}=${val}]"`
         }
         javascriptGenerator.forBlock['get_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const val = getValue(block,generator, 'condition');
-            if(!val) throw new Error(block.id);
+            const val = getValue(block, generator, 'condition');
+            if (!val) throw new Error(block.id);
             return `document.querySelector(${val.trim()})`;
         }
         javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const val = getValue(block,generator, 'condition');
+            const val = getValue(block, generator, 'condition');
             // if(!val) throw new Error(block.id);
             return `document.querySelectorAll(${val?.trim()})`;
         }
@@ -976,6 +1000,15 @@ export namespace Dom {
         javascriptGenerator.forBlock['backdrop_filter'] = function (block: Blockly.Block) {
             const value = block.getFieldValue('value');
             return `{backdropFilter:'${value}'}`
+        }
+
+        javascriptGenerator.forBlock['get_template'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = block.getFieldValue('key');
+            const args = getValue(block, generator, 'args');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `get_${key}(${args || '{}'})`
         }
     }
 
