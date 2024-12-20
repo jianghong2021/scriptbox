@@ -5,15 +5,14 @@ import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
 
 export class UserScriptWorker {
-    static GM_ID = 'GM_'
-    static CACHE_PREFIX = 'gm-'
+    static GM_CACHE_PREFIX = 'gm-'
     bgWorker: ChromeWorker
-    constructor(w:ChromeWorker) {
+    constructor(w: ChromeWorker) {
         this.bgWorker = w
         this.initEvents()
         this.registOrUpdateScripts()
     }
-    static init(w:ChromeWorker) {
+    static init(w: ChromeWorker) {
         return new UserScriptWorker(w)
     }
 
@@ -39,6 +38,11 @@ export class UserScriptWorker {
         return res
     }
 
+    /**
+     * 生成代码
+     * @param script 
+     * @returns 
+     */
     private async getCode(script: ProjectItem) {
         const info = {
             version: chrome.runtime.getManifest().version,
@@ -47,13 +51,33 @@ export class UserScriptWorker {
             name: script.name,
             matches: script.matches,
         }
-        const gm = ComUtils.getResourceUrl('/gm.js')
-        const gmCode = await fetch(gm).then(res => res.text())
-        const code = `${gmCode}\n GM.info = ${JSON.stringify(info)};GM.init();\n ${script.code};main();`
-        return code
+        const module: string[] = []
+
+        if (script.useDog) {
+            const dog = ComUtils.getResourceUrl('/scripts/dog.js')
+            const dogCode = await fetch(dog).then(res => res.text())
+            module.push(dogCode)
+
+            if (script.showRunLogo) {
+                module.push(`Dog.showRunLogo();`)
+            }
+        }
+
+        if (script.useGM) {
+            const gm = ComUtils.getResourceUrl('/scripts/gm.js')
+            const gmCode = await fetch(gm).then(res => res.text())
+            module.push(gmCode)
+            module.push(`GM.info = ${JSON.stringify(info)};`)
+        }
+
+        return `${module.join('\n')}${script.code}\n main()\n`
 
     }
 
+    /**
+     * 注册或更新用户脚本
+     * @returns 
+     */
     async registOrUpdateScripts() {
         try {
             if (!chrome.userScripts) {
@@ -111,7 +135,7 @@ export class UserScriptWorker {
 
     async _getValue(message: ChromeMessage) {
         const { key, defaultValue } = message.data
-        const val = await CacheUtils.get(UserScriptWorker.CACHE_PREFIX + key)
+        const val = await CacheUtils.get(UserScriptWorker.GM_CACHE_PREFIX + key)
         if (val === undefined || val === null) {
             return this.getChromeResponse(true, defaultValue)
         }
@@ -120,13 +144,13 @@ export class UserScriptWorker {
 
     async _setValue(message: ChromeMessage) {
         const { key, value } = message.data
-        await CacheUtils.set(UserScriptWorker.CACHE_PREFIX + key, value)
+        await CacheUtils.set(UserScriptWorker.GM_CACHE_PREFIX + key, value)
         return this.getChromeResponse(true, undefined)
     }
 
     async _deleteValue(message: ChromeMessage) {
         const { key } = message.data
-        await CacheUtils.remove(UserScriptWorker.CACHE_PREFIX + key)
+        await CacheUtils.remove(UserScriptWorker.GM_CACHE_PREFIX + key)
         return this.getChromeResponse(true, undefined)
     }
 
@@ -211,11 +235,11 @@ export class UserScriptWorker {
             response.statusText = res.statusText
             if (responseType === 'blob') {
                 response.content = await res.blob()
-            }else if (responseType === 'json') {
+            } else if (responseType === 'json') {
                 response.content = await res.json()
-            }else if (responseType === 'arraybuffer') {
+            } else if (responseType === 'arraybuffer') {
                 response.content = await res.arrayBuffer()
-            }else{
+            } else {
                 response.responseText = await res.text()
             }
             return this.getChromeResponse(true, response)
@@ -224,7 +248,7 @@ export class UserScriptWorker {
         }
     }
 
-    async _openSettings(){
+    async _openSettings() {
         await this.bgWorker.openSettings()
         return this.getChromeResponse(true, undefined)
     }

@@ -35,6 +35,8 @@ export default function () {
         enabled: true,
         source: "",
         runAt: 'document_idle',
+        useGM: false,
+        useDog: true,
         templates: {}
     })
 
@@ -63,6 +65,8 @@ export default function () {
             version: "1.0.0",
             enabled: true,
             runAt: 'document_idle',
+            useDog: true,
+            useGM: false,
             templates: {}
         })
         setPopup(false)
@@ -135,7 +139,7 @@ export default function () {
     }
 
     const saveTemplate = async (item: ProjectItem) => {
-        const data = { ...item}
+        const data = { ...item }
         setForm(data)
         const ar = [...projects()]
         const index = projects().findIndex(i => i.id === data.id)
@@ -235,12 +239,30 @@ export default function () {
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
                 </div>
-                <div class="flex gap-4">
-                    <span class="text-[#999]">
+                <label class="text-[#999] align-middle">
+                    <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
+                    <span class=" ml-1">
                         {ComUtils.tr('enabled')}
                     </span>
-                    <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
-                </div>
+                </label>
+                <label class="text-[#999] align-middle">
+                    <input type="checkbox" checked={form().showRunLogo} onchange={(e) => setFormValue('showRunLogo', e.target.checked)} />
+                    <span class=" ml-1">
+                        {ComUtils.tr('show_run_logo')}
+                    </span>
+                </label>
+                <label class="text-[#999] align-middle">
+                    <input type="checkbox" checked={form().useGM} onchange={(e) => setFormValue('useGM', e.target.checked)} />
+                    <span class=" ml-1">
+                        {ComUtils.tr('use_gm')}
+                    </span>
+                </label>
+                <label class="text-[#999] align-middle">
+                    <input type="checkbox" checked={form().useDog} onchange={(e) => setFormValue('useDog', e.target.checked)} />
+                    <span class=" ml-1">
+                        {ComUtils.tr('use_dog')}
+                    </span>
+                </label>
                 <div>
                     <p class="text-[#999]">
                         {ComUtils.tr('runAt')}

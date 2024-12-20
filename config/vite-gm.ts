@@ -9,7 +9,7 @@ export default defineConfig(() => {
       formats: ['umd'],
       fileName: () => `gm.js`
     },
-    outDir:'dist',
+    outDir:'dist/scripts',
     emptyOutDir: false
   }
   ViteComConfig.define = {

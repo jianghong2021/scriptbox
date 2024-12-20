@@ -115,5 +115,14 @@
     },
     "save_fail":{
         "message":"保存失败"
+    },
+    "show_run_logo":{
+        "message":"显示运行图标"
+    },
+    "use_gm":{
+        "message":"使用GM模块(篡改猴,暴力猴)"
+    },
+    "use_dog":{
+        "message":"使用脚本狗模块"
     }
 }

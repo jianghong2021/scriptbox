@@ -163,6 +163,8 @@ export default function () {
                 author: "local user",
                 version: "1.0.0",
                 enabled: true,
+                useDog: true,
+                useGM:false,
                 runAt: 'document_idle',
                 templates: {}
             }
