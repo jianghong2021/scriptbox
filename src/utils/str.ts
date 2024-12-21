@@ -1,6 +1,6 @@
 export namespace StrUtils {
     export function getNameFromUrl(url: string) {
-        return url.split('/').pop()||'---';
+        return url.split('/').pop() || '---';
     }
 
     export function queryToString(query: any) {
@@ -19,5 +19,31 @@ export namespace StrUtils {
             }
             return `${key}=${query[key]}`
         }).filter(item => item.trim() !== '').join('&')
+    }
+
+    export function parseGM_Metadata(scriptText: string) {
+        const metadata: { [key: string]: string } = {};
+        const lines = scriptText.split('\n');
+        let inMetadata = false;
+        for (const line of lines) {
+            if (/\/\/\s==UserScript==\r?/.test(line) || /\/\/\s==\/UserScript==\r?/.test(line)) {
+                inMetadata = !inMetadata;
+            } else if (inMetadata) {
+                const keyReg = /\/\/\s?@[a-zA-Z0-9_]+/
+                const key = line.match(keyReg)?.[0]?.replace('//', '').replace('@', '').trim();
+                if (!key) {
+                    continue
+                }
+                const value = line.replace(keyReg, '').trim()
+
+                if (metadata[key] === undefined) {
+                    metadata[key] = value
+                }else{
+                    metadata[key] += ',' + value
+                }
+            }
+        }
+
+        return metadata;
     }
 }

@@ -121,4 +121,18 @@ export namespace ComUtils {
             return (bytes / 1048576).toFixed(2) + "MB";
         }
     }
+
+    export function downloadFile(url: string, name: string) {
+        if(chrome.downloads){
+            chrome.downloads.download({ url, saveAs: true, filename: name });
+        }else{
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = name;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+    }
 }

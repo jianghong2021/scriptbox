@@ -158,11 +158,12 @@ export default function () {
             data = {
                 id: id,
                 name: "untitled",
+                description: "",
                 matches: ['*://*/*'],
                 code: TextEditorConfig.getEmptyTemplate(),
                 source: "",
                 installTime: Date.now(),
-                author: "local user",
+                author: "script dog",
                 version: "1.0.0",
                 enabled: true,
                 useDog: true,

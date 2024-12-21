@@ -7,6 +7,8 @@ import { useNavigate } from "@solidjs/router"
 import { createSignal, For, Match, onMount, Show, Switch } from "solid-js"
 import { TextEditorConfig } from "../config/text-editor"
 import Templat from "../com/Templat"
+import { BrowserUtils } from "@/utils/browser"
+import { StrUtils } from "@/utils/str"
 
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
@@ -15,6 +17,9 @@ const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 const disabledIcon = ComUtils.getResourceUrl('/icons/disabled.svg')
 const enabledIcon = ComUtils.getResourceUrl('/icons/enabled.svg')
 const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
+const downloadIcon = ComUtils.getResourceUrl('/icons/download.svg')
+const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
+
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
@@ -24,13 +29,15 @@ export default function () {
     const [templatPopup, setTemplatPopup] = createSignal(false)
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
+    const [isImporting, setIsImporting] = createSignal(false)
     const [form, setForm] = createSignal<ProjectItem>({
         id: '',
         name: "untitled",
+        description: "",
         matches: ['*://*/*'],
         code: TextEditorConfig.getEmptyTemplate(),
         installTime: Date.now(),
-        author: "local user",
+        author: "script dog",
         version: "1.0.0",
         enabled: true,
         source: "",
@@ -57,11 +64,12 @@ export default function () {
         setForm({
             id: '',
             name: "untitled",
+            description: "",
             matches: ['*://*/*'],
             code: TextEditorConfig.getEmptyTemplate(),
             source: "",
             installTime: Date.now(),
-            author: "local user",
+            author: "script dog",
             version: "1.0.0",
             enabled: true,
             runAt: 'document_idle',
@@ -69,6 +77,7 @@ export default function () {
             useGM: false,
             templates: {}
         })
+        setIsImporting(false)
         setPopup(false)
     }
 
@@ -155,11 +164,67 @@ export default function () {
         setTemplatPopup(true)
     }
 
+    const getEditPopupTitle = () => {
+        if (isImporting()) {
+            return ComUtils.tr('import_project')
+        }
+        return form().id.trim() === '' ? ComUtils.tr('new_project') : ComUtils.tr('edit_project')
+    }
+
+    const downloadItem = (item: ProjectItem) => {
+        const blob = new Blob([JSON.stringify(item)], { type: 'text/json' });
+        const url = URL.createObjectURL(blob);
+        ComUtils.downloadFile(url, `${item.name}.json`);
+    }
+
+    const importGM = async (txt: string) => {
+        const meta = StrUtils.parseGM_Metadata(txt)
+        const data: ProjectItem = {
+            id: ProjectService.getId(),
+            name: meta.name,
+            matches: meta.match.split(','),
+            description: meta.description,
+            code: txt,
+            installTime: Date.now(),
+            author: meta.author,
+            version: meta.version,
+            enabled: true,
+            useDog: false,
+            useGM: true,
+            runAt: 'document_idle',
+            templates: {},
+            source: ""
+        }
+        setIsImporting(true)
+        editPopup(data)
+    }
+
+    const importProject = async () => {
+        const txt = await BrowserUtils.openFile<string>(true).catch(() => '')
+        if (!txt) {
+            MessageBox.error(ComUtils.tr('import_fail'))
+            return
+        }
+        try {
+            const obj = JSON.parse(txt)
+            obj.id = ProjectService.getId()
+            setIsImporting(true)
+            editPopup(obj)
+        } catch (error) {
+            importGM(txt).catch(()=>{
+                MessageBox.error(ComUtils.tr('import_fail'))
+            })
+        }
+    }
+
     onMount(() => {
         loadData()
     })
     return <div class="px-5 pb-5">
-        <div class="flex justify-end items-center gap-6 py-4">
+        <div class="flex justify-end items-center gap-3 py-4">
+            <button onclick={importProject}>
+                <img class='w-6 h-6' src={importIcon} alt="importIcon" />
+            </button>
             <button onclick={newPopup}>
                 <img class='w-6 h-6' src={newIcon} alt="newIcon" />
             </button>
@@ -212,6 +277,9 @@ export default function () {
                                     <button onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
+                                    <button onclick={() => downloadItem(item)}>
+                                        <img class="w-5 h-5" src={downloadIcon} alt="downloadIcon" />
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -224,7 +292,7 @@ export default function () {
                 {ComUtils.tr('no_data')}
             </p>
         </Show>
-        <Popup title={form().id.trim() === '' ? ComUtils.tr('new_project') : ComUtils.tr('edit_project')} show={popup} close={closePopup} ok={saveData}>
+        <Popup title={getEditPopupTitle()} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
                     <p class="text-[#999]">
@@ -237,6 +305,12 @@ export default function () {
                         {ComUtils.tr('matches')}
                     </p>
                     <textarea class="w-full" rows={4} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
+                        {ComUtils.tr('project_description')}
+                    </p>
+                    <textarea class="w-full" rows={4} value={form().description||'-'} onchange={(e) => setFormValue('description', e.target.value)} />
                 </div>
                 <div>
                     <p class="text-[#999]">

@@ -124,5 +124,17 @@
     },
     "use_dog":{
         "message":"使用脚本狗模块"
+    },
+    "import_fail":{
+        "message":"导入失败"
+    },
+    "import_success":{
+        "message":"导入成功"
+    },
+    "import_project":{
+        "message":"导入项目"
+    },
+    "project_description":{
+        "message":"描述"
     }
 }

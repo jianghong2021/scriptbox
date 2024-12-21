@@ -3,6 +3,7 @@ type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
 interface ProjectItem {
     id: string
     name: string
+    description: string
     matches: string[]
     code: string
     source: string

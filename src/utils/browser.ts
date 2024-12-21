@@ -1,5 +1,4 @@
 
-
 export namespace BrowserUtils {
     export function getUrlFromCanvas(canvas: HTMLCanvasElement) {
         try {
