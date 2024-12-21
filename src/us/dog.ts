@@ -1,3 +1,4 @@
+import { BrowserUtils } from "./browser"
 import { callChromeMethod } from "./com"
 
 //resourc
@@ -68,52 +69,58 @@ export async function hideRunLogo() {
     box.style.display = 'none'
 }
 
-function camelCaseToDash(str: string) {
-    return str.replace(/([A-Z])/g, '-$1').toLowerCase()
+
+export function hexToRgb(hex: string) {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})?$/i.exec(hex);
+    if (!result) {
+        return null
+    }
+    return {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+        a: result[4] ? parseInt(result[4], 16) : 255
+    }
 }
 
-function parseStyle(styleSheet: CSSStyleSheet) {
-    const matchs = [
-        'background-color',
-        'color',
-        'border-color',
-        'border',
-        'box-shadow',
-        'background'
-    ]
-    const ar: string[] = []
-    for (const rule of styleSheet.cssRules) {
-        const style = Reflect.get(rule, 'style')
-        const st = Reflect.get(rule, 'selectorText')
-        for (const key in style) {
-            const sk = camelCaseToDash(key)
-            const val = style[key]
-            if (matchs.includes(sk) && val) {
-                ar.push(`${sk}:${val}`)
-            }
-        }
-
-        ar.push(`${st}{${ar.join(';')}}`)
+export function parseRgba(rgba: string) {
+    const result = /^rgba?\((\d+),(\d+),(\d+),?([\d.]+)?\)$/.exec(rgba);
+    if (!result) {
+        return null
     }
-
-    return ar
+    return {
+        r: parseInt(result[1], 10),
+        g: parseInt(result[2], 10),
+        b: parseInt(result[3], 10),
+        a: result[4] ? parseFloat(result[4]) : 255
+    }
 }
 
-export async function drakTheme() {
-    const ar: string[] = []
-    const styleSheets = document.styleSheets
-    for (let i = 0; i < styleSheets.length; i++) {
-        const styleSheet = styleSheets[i]
-        if (styleSheet.href && !styleSheet.href.includes(location.host)) {
-            const res:string = await callChromeMethod('xmlHttpRequest',styleSheet.href)
-            const tmpStyle = new CSSStyleSheet()
-            tmpStyle.replaceSync(res)
-            const css = parseStyle(tmpStyle)
-            ar.push(...css)
-        } else {
-            const css = parseStyle(styleSheet)
-            ar.push(...css)
+//xhr
+export async function httpRequest(details: any) {
+    const { onerror, onload } = details
+    try {
+        const res = await callChromeMethod<string>('xmlHttpRequest', details)
+        if (typeof onload === 'function') {
+            onload(res)
         }
+        return res
+    } catch (error) {
+        if (typeof onerror === 'function') {
+            onerror(error)
+        }
+        return Promise.reject(error)
     }
-    console.log(ar)
+}
+
+export async function download(url: string, filename?: string) {
+    callChromeMethod('downloadFile', { url, filename })
+}
+
+export async function downloadAll(ar: ResourceInfo[]) {
+    callChromeMethod('downloadFile', ar)
+}
+
+export async function findResources() {
+    return BrowserUtils.getResources()
 }

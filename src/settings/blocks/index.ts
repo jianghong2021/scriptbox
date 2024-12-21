@@ -1,4 +1,4 @@
-import { Network } from './net'
+import { Dog } from './dog'
 import * as Blockly from 'blockly/core';
 import * as coreBlocks from 'blockly/blocks';
 import { registerFieldColour } from '@blockly/field-colour';
@@ -17,7 +17,7 @@ export namespace CustomBlocks {
         Lists.init()
         Dom.init()
         Colors.init()
-        Network.init()
+        Dog.init()
         Funcs.init()
         Utils.init()
         WebCanvas.init()
@@ -58,7 +58,7 @@ export namespace CustomBlocks {
             Variables.getTools(),
             Dom.getTools(),
             WebCanvas.getTools(),
-            Network.getTools(),
+            Dog.getTools(),
             Funcs.getTools()
         ])
         return ar

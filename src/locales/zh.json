@@ -25,6 +25,7 @@
     "dom":"网页",
     "colors":"颜色",
     "network":"网络",
+    "dog":"脚本狗",
     "element_style":"元素样式",
     "element_attribute":"元素属性",
     "set_element":"设置元素",
@@ -287,6 +288,7 @@
     "set_object_property":"设置对象",
     "property":"属性",
     "new_variables":"创建变量",
+    "new_variables_assign":"创建变量并赋值",
     "mutable":"可变",
     "immutable":"不可变",
     "func_args_tips":"函数内传入参数的引用",
@@ -305,5 +307,15 @@
     "text_format_error":"只能输入字母与数字",
     "get_template":"获取模板",
     "element_html":"内容字符元素",
-    "element_text":"内容文本"
+    "element_text":"内容文本",
+    "hex_to_rgb":"十六进制转RGB",
+    "parse_rgb":"解析RGB",
+    "download":"下载",
+    "resource_name":"资源名称",
+    "set":"设置",
+    "get":"获取",
+    "resource_list":"资源",
+    "download_all":"下载全部",
+    "page":"页面",
+    "find_resources":"查找资源"
 }

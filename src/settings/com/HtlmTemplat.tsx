@@ -248,12 +248,12 @@ export default function (props: Props) {
             'zh': {
                 traitManager: {
                     traits: {
-                        labels:{
+                        labels: {
                             title: "标题",
                             type: "类型",
                         },
-                        options:{
-                            type:{
+                        options: {
+                            type: {
                                 text: "文本",
                                 password: "密码",
                                 button: "按钮",
@@ -273,14 +273,14 @@ export default function (props: Props) {
 
                 }
             },
-            en:{
+            en: {
                 traits: {
-                    labels:{
+                    labels: {
                         title: "title",
                         type: "type",
                     },
-                    options:{
-                        type:{
+                    options: {
+                        type: {
                             text: "text",
                             password: "password",
                             button: "button",
@@ -304,8 +304,11 @@ export default function (props: Props) {
     const saveCode = () => {
         const html = editor.getHtml({
             cleanId: true
-        }).replace(/<\/?body>/gi, '')
-        props.save?.(html)
+        }).replace(/<\/?body>/gi, '').replace(/<style>[\s\S]*?<\/style>/gi, '')
+        const style = editor.getCss()
+        const code = `<style>${style}</style>${html}`
+        props.save?.(code)
+        props.close?.()
     }
 
     onMount(() => {

@@ -50,7 +50,9 @@ export default function () {
             theme: DarkTheme,
             media: ComUtils.getResourceUrl('/blockly/media'),
         });
-
+        workspace.addChangeListener(() => {
+            (workspace as Blockly.WorkspaceSvg).highlightBlock(null)
+        })
         const res = source()
         if (!res) {
             return

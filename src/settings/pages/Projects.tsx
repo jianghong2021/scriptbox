@@ -183,6 +183,11 @@ export default function () {
                                         <Match when={key == 'updateTime'}>
                                             {ComUtils.formatDate(getValue(item, key), false, true)}
                                         </Match>
+                                        <Match when={key == 'matches'}>
+                                            <pre>
+                                                {getValue(item, key).join('\n')}
+                                            </pre>
+                                        </Match>
                                         <Match when={key == 'size'}>
                                             {ComUtils.formatBytes(getValue(item, key))}
                                         </Match>

@@ -1,0 +1,211 @@
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
+import { Tanslate } from "./translate";
+import * as Blockly from 'blockly/core';
+export namespace Dog {
+    const blocks = [
+        {
+            "key": "net_request",
+            "message0": "%{use} %1 %{from} %2 %{net_request} %{net_request_and} %{net_request_with} %3 %{net_request_and} %{return} %4",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "method",
+                    "options": [
+                        ["GET", "GET"],
+                        ["POST", "POST"],
+                        ["PUT", "PUT"],
+                        ["DELETE", "DELETE"]
+                    ]
+                },
+                {
+                    "type": "input_value",
+                    "name": "url",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "body",
+                    "check": "String"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "responseType",
+                    "options": [
+                        ["%{string}", "string"],
+                        ["Blob", "blob"],
+                        ["%{json}", "json"],
+                        ["%{byte}", "arraybuffer"],
+                    ]
+                },
+            ],
+            "output": "Promise",
+            "inputsInline": true,
+            "nextStatement": null,
+            "previousStatement": null,
+            "tooltip": "%{net_request_tips}",
+            "colour": 360
+        },
+        {
+            "key": "hex_to_rgb",
+            "message0": "%{hex_to_rgb} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Object",
+            "inputsInline": true,
+            "colour": 360
+        },
+        {
+            "key": "parse_rgb",
+            "message0": "%{parse_rgb} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Object",
+            "inputsInline": true,
+            "colour": 360
+        },
+        {
+            "key": "download",
+            "message0": "%{from} %1 %{download}%{element_src} %{net_request_and} %{set} %{resource_name} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "url"
+                },
+                {
+                    "type": "input_value",
+                    "name": "fileName"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Object",
+            "inputsInline": true,
+            "colour": 360
+        },
+        {
+            "key": "download_all",
+            "message0": "%{from} %1 %{download_all}%{element_src}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "resources"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "output": "Object",
+            "inputsInline": true,
+            "colour": 360
+        },
+        {
+            "key": "find_resources",
+            "message0": "%{from} %{page} %{find_resources}",
+            "output": "Promise",
+            "inputsInline": true,
+            "colour": 360
+        },
+    ]
+
+    export function init() {
+        initGenerator()
+        Tanslate.tr(blocks).forEach((item: any) => {
+            Blockly.Blocks[item.key] = {
+                init: function (this: any) {
+                    this.jsonInit(item);
+                }
+            }
+        })
+    }
+
+    export function getTools() {
+        const netBlocks = {
+            kind: 'category',
+            name: Blockly.Msg['dog'],
+            contents: [] as any[]
+        }
+        blocks.forEach((item: any) => {
+            netBlocks.contents.push({
+                kind: 'block',
+                type: item.key
+            })
+        })
+
+        return netBlocks
+    }
+
+    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
+        let val: string | undefined = undefined
+        try {
+            val = generator.statementToCode(block, name).trim();
+        } catch (error) {
+            try {
+                val = generator.valueToCode(block, name, 0);
+            } catch (error) {
+                val = undefined
+            }
+        }
+        return val
+    }
+
+    function initGenerator() {
+        javascriptGenerator.forBlock['net_request'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const method = block.getFieldValue('method')
+            const responseType = block.getFieldValue('responseType')
+            const url = getValue(block, generator, 'url')?.trim();
+            const body = getValue(block, generator, 'body')?.trim();
+            if (!url) {
+                throw new Error(block.id);
+            }
+            return `Dog.httpRequest({url:${url},  method: '${method}', body: ${body || undefined},responseType:'${responseType}' })`;
+        }
+
+        javascriptGenerator.forBlock['hex_to_rgb'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `Dog.hexToRgb(${value})`;
+        }
+
+        javascriptGenerator.forBlock['parse_rgb'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value')?.trim();
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `Dog.parseRgba(${value})`;
+        }
+
+        javascriptGenerator.forBlock['download'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const url = getValue(block, generator, 'url')?.trim();
+            const fileName = getValue(block, generator, 'fileName')?.trim();
+            if (!url) {
+                throw new Error(block.id);
+            }
+            return `Dog.download(${url}, ${fileName || 'undefined'})`;
+        }
+
+        javascriptGenerator.forBlock['download_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const resources = getValue(block, generator, 'resources')?.trim();
+            if (!resources) {
+                throw new Error(block.id);
+            }
+            return `Dog.downloadAll(${resources})`;
+        }
+
+        javascriptGenerator.forBlock['find_resources'] = function () {
+            return `Dog.findResources()`;
+        }
+    }
+}

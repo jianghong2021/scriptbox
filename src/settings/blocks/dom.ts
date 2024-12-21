@@ -275,7 +275,7 @@ export namespace Dom {
         },
         {
             "key": "element_border",
-            "message0": "%{element_border} \n %{colors} %1 \n %{top} %2 \n %{bottom} %3 \n %{left} %4 \n %{right} %5",
+            "message0": "%{element_border}: %{colors} %1 %{top} %2 %{bottom} %3 %{left} %4 %{right} %5",
             "args0": [
                 {
                     "type": "input_value",
@@ -304,11 +304,12 @@ export namespace Dom {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
             "key": "element_radius",
-            "message0": "%{element_radius} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "message0": "%{element_radius}: %{top} %1 %{bottom} %2 %{left} %3 %{right} %4",
             "args0": [
                 {
                     "type": "input_value",
@@ -332,6 +333,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
@@ -354,7 +356,7 @@ export namespace Dom {
         },
         {
             "key": "element_padding",
-            "message0": "%{element_padding} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "message0": "%{element_padding}: %{top} %1 %{bottom} %2 %{left} %3 %{right} %4",
             "args0": [
                 {
                     "type": "input_value",
@@ -378,11 +380,12 @@ export namespace Dom {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
             "key": "element_margin",
-            "message0": "%{element_margin} \n %{top} %1 \n %{bottom} %2 \n %{left} %3 \n %{right} %4",
+            "message0": "%{element_margin}: %{top} %1 %{bottom} %2 %{left} %3 %{right} %4",
             "args0": [
                 {
                     "type": "input_value",
@@ -406,11 +409,12 @@ export namespace Dom {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
             "key": "element_position",
-            "message0": "%{element_position} \n %{position_type} %1 \n %{top} %2 \n %{bottom} %3 \n %{left} %4 \n %{right} %5",
+            "message0": "%{element_position}: %{position_type} %1 %{top} %2 %{bottom} %3 %{left} %4 %{right} %5",
             "args0": [
                 {
                     "type": "field_dropdown",
@@ -445,6 +449,7 @@ export namespace Dom {
                 },
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 100
         },
         {
