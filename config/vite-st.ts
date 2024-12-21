@@ -6,7 +6,8 @@ export default defineConfig(({  }) => {
 
   ViteComConfig.build = {
     outDir: 'dist/settings',
-    emptyOutDir: false
+    emptyOutDir: false,
+    copyPublicDir: false,
   }
   ViteComConfig.base = '/settings/'
   ViteComConfig.define = {

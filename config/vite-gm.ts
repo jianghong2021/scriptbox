@@ -10,7 +10,8 @@ export default defineConfig(() => {
       fileName: () => `gm.js`
     },
     outDir:'dist/scripts',
-    emptyOutDir: false
+    emptyOutDir: false,
+    copyPublicDir: false,
   }
   ViteComConfig.define = {
     APP_ENV: '"GM"'

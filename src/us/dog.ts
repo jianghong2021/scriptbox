@@ -1,6 +1,5 @@
 import { BrowserUtils } from "./browser"
 import { callChromeMethod } from "./com"
-
 //resourc
 export function getResourceUrl(path: string) {
     return callChromeMethod<string>('getResourceUrl', { path })
@@ -18,38 +17,9 @@ export async function showRunLogo() {
         button.className = 'script-dog-button'
         button.innerHTML = `<img src="${icon}">`
         const style = document.createElement('style')
-        style.innerHTML = `
-        .script-dog-button{
-            position: fixed;
-            right: 1rem;
-            bottom: 1rem;
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 50%;
-            background: #181818;
-            z-index:9999;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: flash 2s linear infinite;
-        }
-        .script-dog-button img{
-            width: 1.5rem;
-            height: 1.5rem;
-        }
-        @keyframes flash {
-            0% {
-                background: #E53935;
-            }
-            50% {
-                background: #181818;
-            }
-            100% {
-                background: #E53935;
-            }
-        }
-        `
+        const styleUrl = await getResourceUrl('/style/dog.css')
+        const res = await callChromeMethod<any>('xmlHttpRequest', { url: styleUrl, method: 'GET' })
+        style.innerHTML = res.responseText
         box.shadowRoot?.appendChild(style)
         box.shadowRoot?.appendChild(button)
         button.onclick = () => {

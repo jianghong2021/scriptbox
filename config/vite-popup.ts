@@ -6,7 +6,8 @@ export default defineConfig(({  }) => {
 
   ViteComConfig.build = {
     outDir: 'dist/popup',
-    emptyOutDir: false
+    emptyOutDir: false,
+    copyPublicDir: false,
   }
   ViteComConfig.base = '/popup/'
   ViteComConfig.define = {

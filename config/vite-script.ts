@@ -9,7 +9,8 @@ export default defineConfig(() => {
       fileName: () => `script.js`
     },
     outDir:'dist',
-    emptyOutDir: false
+    emptyOutDir: false,
+    copyPublicDir: false,
   }
   ViteComConfig.define = {
     APP_ENV: '"content"'

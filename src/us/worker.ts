@@ -58,7 +58,7 @@ export class UserScriptWorker {
         if (script.useDog) {
             const dog = ComUtils.getResourceUrl('/scripts/dog.js')
             const dogCode = await fetch(dog).then(res => res.text())
-            module.push(dogCode)
+            module.push(dogCode.replace('\n', ''))
 
             if (script.showRunLogo) {
                 module.push(`Dog.showRunLogo();`)

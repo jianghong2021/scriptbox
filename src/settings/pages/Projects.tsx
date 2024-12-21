@@ -17,7 +17,7 @@ const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 const disabledIcon = ComUtils.getResourceUrl('/icons/disabled.svg')
 const enabledIcon = ComUtils.getResourceUrl('/icons/enabled.svg')
 const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
-const downloadIcon = ComUtils.getResourceUrl('/icons/download.svg')
+const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']

@@ -10,7 +10,7 @@
     "gm": "tsc -b && vite build -c=config/vite-gm.ts",
     "bg": "tsc -b && vite build -c=config/vite-bg.ts",
     "dog": "tsc -b && vite build -c=config/vite-dog.ts",
-    "ext": "npm run popup && npm run settings && npm run bg && npm run gm && npm run dog && powershell ./scripts/pack.ps1"
+    "ext": "npm run settings && npm run bg && npm run gm && npm run dog && powershell ./scripts/pack.ps1"
   },
   "dependencies": {
     "@blockly/field-colour": "^5.0.12",

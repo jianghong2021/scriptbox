@@ -11,7 +11,7 @@ export default defineConfig(({  }) => {
       fileName: () => `background.js`
     },
     outDir: 'dist',
-    copyPublicDir: false,
+    copyPublicDir: true,
     emptyOutDir: false
   }
   ViteComConfig.define = {
