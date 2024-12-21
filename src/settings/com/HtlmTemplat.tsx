@@ -18,8 +18,22 @@ export default function (props: Props) {
 
     const getHtmlICon = (k: string) => {
         const url = ComUtils.getResourceUrl(`/icons/html/${k}.svg`)
-        return `<img class="w-6 h-6" src="${url}" alt="${k}" />`
+        return `<img src="${url}" alt="${k}" />`
     }
+
+    const ContainerComp = (edt: Editor) => {
+        edt.DomComponents.addType('container', {
+            isComponent: (el) => el.tagName === 'DIV',
+            model: {
+                defaults: {
+                    tagName: 'div',
+                    droppable: true,
+                    draggable: '*',
+                    components: `<div>container</div>`
+                },
+            }
+        })
+    };
 
     const CanvasComp = (edt: Editor) => {
         edt.DomComponents.addType('canvas', {
@@ -165,6 +179,7 @@ export default function (props: Props) {
                 }
             },
             plugins: [
+                ContainerComp,
                 CanvasComp,
                 LinkComp,
                 TableComp,
@@ -175,12 +190,10 @@ export default function (props: Props) {
                 appendTo: blcok,
                 blocks: [
                     {
-                        id: 'div',
+                        id: 'container',
                         label: getHtmlICon('div'),
                         category: '',
-                        content: `<div style="height:100px;">
-                            This is a simple box
-                        </div>`,
+                        content: { type: 'container' },
                     },
                     {
                         id: 'text',

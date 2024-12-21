@@ -2,10 +2,10 @@ import JSZip from "jszip";
 
 export namespace ComUtils {
     export function getResourceUrl(url: string) {
-        if(!chrome.runtime) {
+        if(!chrome.runtime || !chrome.runtime.getURL) {
             return '/settings'+url
         }
-        return chrome.runtime.getURL(url);
+        return chrome.runtime?.getURL(url);
     }
 
     /**
@@ -13,7 +13,7 @@ export namespace ComUtils {
    * @param {ChromeMessage} message
    */
     export function sendMessageForTabs(message: ChromeMessage) {
-        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        chrome?.tabs?.query({ active: true, currentWindow: true }, (tabs) => {
             tabs.forEach((tab) => {
                 if (tab.id) {
                     chrome.tabs.sendMessage(tab.id, message).catch(console.log)
@@ -24,7 +24,7 @@ export namespace ComUtils {
 
     export function callChromeMethod<T>(method: string, arg: any): Promise<T> {
         return new Promise((resolve, reject) => {
-            if(!chrome.runtime) {
+            if(!chrome.runtime || !chrome.runtime.sendMessage) {
                 reject('chrome: runtime not found')
             }
             chrome.runtime.sendMessage({ type: method, data: arg }, (result: ChromeResponse) => {

@@ -75,7 +75,7 @@ export default function (props: Props) {
     }
 
     return <>
-        <Popup title={ComUtils.tr('template')} show={props.show} close={props.close}>
+        <Popup title={ComUtils.tr('template')} show={props.show} close={props.close} ok={props.close}>
             <div class="flex justify-end items-center gap-6">
                 <button onclick={addTemplate}>
                     <img class='w-6 h-6' src={newIcon} alt="newIcon" />
