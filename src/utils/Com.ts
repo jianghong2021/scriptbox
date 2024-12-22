@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-
+export const LANGUAGES = ['en','zh_CN','zh_TW'];
 export namespace ComUtils {
     export function getResourceUrl(url: string) {
         if(!chrome.runtime || !chrome.runtime.getURL) {

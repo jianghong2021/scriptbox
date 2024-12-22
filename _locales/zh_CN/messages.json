@@ -136,5 +136,14 @@
     },
     "project_description":{
         "message":"描述"
+    },
+    "selector":{
+        "message":"选择器"
+    },
+    "style":{
+        "message":"样式"
+    },
+    "trait":{
+        "message":"特性"
     }
 }

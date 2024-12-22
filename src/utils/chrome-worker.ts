@@ -129,4 +129,8 @@ export class ChromeWorker {
         await this.userWorker.registOrUpdateScripts()
         return ChromeWorker.getChromeResponse(true, undefined)
     }
+
+    async _version() {
+        return ChromeWorker.getChromeResponse(true, chrome.runtime.getManifest().version)
+    }
 }

@@ -31,7 +31,7 @@ export namespace Utils {
                 },
                 {
                     "type": "input_value",
-                    "name": ["String", "Number"],
+                    "name": "value"
                 }
             ],
             "nextStatement": null,

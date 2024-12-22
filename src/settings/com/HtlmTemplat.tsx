@@ -1,21 +1,23 @@
 import { ComUtils } from "@/utils/Com"
-import { onCleanup, onMount } from "solid-js"
+import { createSignal, onCleanup, onMount } from "solid-js"
 import 'grapesjs/dist/css/grapes.min.css';
 import grapesjs, { Editor } from 'grapesjs';
 import zh from 'grapesjs/locale/zh';
+import '@/assets/css/template.css'
+
 interface Props {
     content: () => string
     close?: () => void
     save?: (code: string) => void
 }
-const icClose = ComUtils.getResourceUrl('/icons/close.svg')
 let editor: Editor
 export default function (props: Props) {
     let box: any
     let blcok: any
     let style: any
     let trait: any
-
+    let classes: any
+    const [contrTabIndex, setContrTabIndex] = createSignal(0)
     const getHtmlICon = (k: string) => {
         const url = ComUtils.getResourceUrl(`/icons/html/${k}.svg`)
         return `<img src="${url}" alt="${k}" />`
@@ -29,7 +31,65 @@ export default function (props: Props) {
                     tagName: 'div',
                     droppable: true,
                     draggable: '*',
-                    components: `<div>container</div>`
+                    style:{
+                        width:'100%',
+                        height:'60px',
+                        border:'1px solid #0e0'
+                    }
+                },
+            }
+        })
+    };
+
+    const RowComp = (edt: Editor) => {
+        edt.DomComponents.addType('row', {
+            isComponent: (el) => el.tagName === 'DIV',
+            model: {
+                defaults: {
+                    tagName: 'div',
+                    droppable: true,
+                    draggable: '*',
+                    components: `
+                    <div>row1</div>
+                    <div>row2</div>
+                    <div>row3</div>
+                    <div>row4</div>`,
+                    style:{
+                        'min-width':'25%',
+                        'min-height':'60px',
+                        border:'1px solid #0e0',
+                        padding:'10px',
+                        display:'flex',
+                        'flex-wrap':'wrap',
+                        'flex-direction':'column'
+                    }
+                },
+            }
+        })
+    };
+
+    const ColComp = (edt: Editor) => {
+        edt.DomComponents.addType('col', {
+            isComponent: (el) => el.tagName === 'DIV',
+            model: {
+                defaults: {
+                    tagName: 'div',
+                    droppable: true,
+                    draggable: '*',
+                    components: `
+                    <div>col1</div>
+                    <div>col2</div>
+                    <div>col3</div>
+                    <div>col4</div>`,
+                    style:{
+                        'min-width':'25%',
+                        'min-height':'60px',
+                        border:'1px solid #0e0',
+                        padding:'10px',
+                        display:'flex',
+                        'flex-wrap':'wrap',
+
+                    }
                 },
             }
         })
@@ -103,40 +163,11 @@ export default function (props: Props) {
                         href: '',
                         target: '_blank'
                     },
-                    components: `<a href="" target="_blank">my link</a>`,
+                    components: `my link`,
                     traits: [
                         { type: 'string', name: 'href' },
                         { type: 'select', name: 'target', options: [{ id: '_blank', text: '_blank' }, { id: '_self', text: '_self' }] },
                     ],
-                },
-            }
-        })
-    };
-
-    const TableComp = (edt: Editor) => {
-        edt.DomComponents.addType('table', {
-            isComponent: (el) => el.tagName === 'table',
-            model: {
-                defaults: {
-                    tagName: 'table',
-                    droppable: true,
-                    draggable: '*',
-                    components: `
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>key1</th>
-                                <th>key2</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>2</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    `,
                 },
             }
         })
@@ -163,6 +194,13 @@ export default function (props: Props) {
         if (!box) {
             return
         }
+        let locale = 'en'
+        if (chrome.i18n) {
+            const lang = chrome.i18n.getUILanguage()
+            if (lang === 'zh_CN'||lang === 'zh_TW') {
+                locale = 'zh'
+            }
+        }
         const rect = box.getBoundingClientRect()
         editor = grapesjs.init({
             container: box,
@@ -173,16 +211,17 @@ export default function (props: Props) {
             panels: { defaults: [] },
             avoidInlineStyle: false,
             i18n: {
-                locale: 'zh',
+                locale,
                 messages: {
                     zh,
                 }
             },
             plugins: [
                 ContainerComp,
+                RowComp,
+                ColComp,
                 CanvasComp,
                 LinkComp,
-                TableComp,
                 SelectComp,
                 InputComp,
             ],
@@ -223,9 +262,14 @@ export default function (props: Props) {
                         content: { type: 'link', attributes: { target: '_blank' } },
                     },
                     {
-                        id: 'table',
-                        label: getHtmlICon('table'),
-                        content: { type: 'table' },
+                        id: 'row',
+                        label: getHtmlICon('row'),
+                        content: { type: 'row' },
+                    },
+                    {
+                        id: 'col',
+                        label: getHtmlICon('col'),
+                        content: { type: 'col' },
                     },
                     {
                         id: 'select',
@@ -254,6 +298,9 @@ export default function (props: Props) {
             },
             traitManager: {
                 appendTo: trait,
+            },
+            selectorManager:{
+                appendTo:classes
             }
         })
 
@@ -333,9 +380,6 @@ export default function (props: Props) {
     })
 
     return <div class="fixed top-0 left-0 w-full h-full z-50 bg-[rgba(0,0,0,0.4)] p-8">
-        <button class="absolute top-4 z-50 right-4 p-1 bg-[#F44336] rounded-full" onclick={props?.close}>
-            <img class="w-6 h-6" src={icClose} alt="icClose" />
-        </button>
         <div class="bg-[#303030] border border-[#5e5e5e] rounded-lg w-full h-full flex gap-1">
             <div ref={blcok} class="w-[10%] h-full overflow-y-auto">
 
@@ -343,8 +387,20 @@ export default function (props: Props) {
             <div ref={box} class="w-[70%] h-full overflow-y-auto" innerHTML={props.content()}>
             </div>
             <div class="w-[20%] h-full overflow-y-auto">
-                <div ref={style} class="w-full"></div>
-                <div ref={trait} class="w-full"></div>
+                <div class="flex items-center gap-2">
+                    <button class=" cursor-default" classList={{ 'disabled': contrTabIndex() !== 0 }} onclick={() => setContrTabIndex(0)}>
+                        {ComUtils.tr('style')}
+                    </button>
+                    <button class=" cursor-default" classList={{ 'disabled': contrTabIndex() !== 1 }} onclick={() => setContrTabIndex(1)}>
+                        {ComUtils.tr('trait')}
+                    </button>
+                    <button class=" cursor-default" classList={{ 'disabled': contrTabIndex() !== 2 }} onclick={() => setContrTabIndex(2)}>
+                        {ComUtils.tr('selector')}
+                    </button>
+                </div>
+                <div ref={style} class="w-full" style={{ 'display': contrTabIndex() === 0 ? 'block' : 'none' }}></div>
+                <div ref={trait} class="w-full" style={{ 'display': contrTabIndex() === 1 ? 'block' : 'none' }}></div>
+                <div ref={classes} class="w-full" style={{ 'display': contrTabIndex() === 2 ? 'block' : 'none' }}></div>
             </div>
         </div>
         <div class="absolute z-50 bottom-4 w-full left-0 flex items-center justify-center gap-8 mt-6 py-4">

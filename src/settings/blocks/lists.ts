@@ -21,7 +21,7 @@ export namespace Lists {
                 }
             ],
             "output": "Array",
-            "colour": 210
+            "colour": 240
         },
         {
             "key": "list_merge",
@@ -39,7 +39,20 @@ export namespace Lists {
                 }
             ],
             "output": "String",
-            "colour": 210
+            "colour": 240
+        },
+        {
+            "key": "get_list_length",
+            "message0": "%{get} %1 %{size}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "Array"
+                }
+            ],
+            "output": "Array",
+            "colour": 240
         },
     ]
     export function init() {
@@ -124,6 +137,11 @@ export namespace Lists {
             const list = getValue(block, generator, 'list')?.trim();
             const separator = getValue(block, generator, 'separator')?.trim();
             return `${list}.join(${separator})`;
+        }
+
+        javascriptGenerator.forBlock['get_list_length'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const list = getValue(block, generator, 'value')?.trim()
+            return `${list}.length`;
         }
     }
 }

@@ -1,5 +1,7 @@
 import 'blockly/blocks';
 import * as zh from 'blockly/msg/zh-hans';
+import * as zh_hant from 'blockly/msg/zh-hant';
+import * as en from 'blockly/msg/en';
 import { CustomBlocks } from '../blocks';
 import * as Blockly from 'blockly/core';
 import { createSignal, onCleanup, onMount, Show } from "solid-js";
@@ -142,9 +144,9 @@ export default function () {
         }
     }
 
-    const getTemplate = (templates:{[key: string]: string}) => {
+    const getTemplate = (templates: { [key: string]: string }) => {
         const ar: string[] = []
-        for(const key in templates){
+        for (const key in templates) {
             const code = `const get_${key} = (args={}) => {return \`${templates[key]}\`}`
             ar.push(code)
         }
@@ -167,7 +169,7 @@ export default function () {
                 version: "1.0.0",
                 enabled: true,
                 useDog: true,
-                useGM:false,
+                useGM: false,
                 runAt: 'document_idle',
                 templates: {}
             }
@@ -205,8 +207,21 @@ export default function () {
     }
 
     onMount(async () => {
-        Blockly.setLocale(zh as any);
-        await CustomBlocks.setCustonLocale('zh');
+        Blockly.setLocale(en as any);
+        await CustomBlocks.setCustonLocale('en');
+        if (chrome.i18n) {
+            const lang = chrome.i18n.getUILanguage()
+            console.log('lang', lang)
+            if(lang==='zh-CN'){
+                Blockly.setLocale(zh as any);
+                await CustomBlocks.setCustonLocale('zh-CN');
+            }else if(lang==='zh-TW'){
+                Blockly.setLocale(zh_hant as any);
+                await CustomBlocks.setCustonLocale('zh-TW');
+            }
+           
+        }
+        
         CustomBlocks.init()
         await initBlocklyEditor()
         await loadSource()

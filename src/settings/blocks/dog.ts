@@ -116,6 +116,53 @@ export namespace Dog {
             "inputsInline": true,
             "colour": 360
         },
+        {
+            "key": "dog_set_cache",
+            "message0": "%{set_cache} \n %{key} %1 %{value} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "value",
+                }
+            ],
+            "output": "Promise",
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 360
+        },
+        {
+            "key": "dog_get_cache",
+            "message0": "%{get_cache} %{key} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                }
+            ],
+            "output": "Promise",
+            "colour": 360
+        },
+        {
+            "key": "dog_clear_cache",
+            "message0": "%{clear_cache} %{key} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                }
+            ],
+            "output": "Promise",
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 360
+        },
     ]
 
     export function init() {
@@ -206,6 +253,29 @@ export namespace Dog {
 
         javascriptGenerator.forBlock['find_resources'] = function () {
             return `Dog.findResources()`;
+        }
+
+        javascriptGenerator.forBlock['dog_set_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            const value = getValue(block, generator, 'value');
+            if (!key || value === undefined) {
+                throw new Error(block.id);
+            }
+            return `Dog.setValue(${key}, ${value});\n`;
+        }
+        javascriptGenerator.forBlock['dog_get_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `Dog.getValue(${key})`;
+        }
+        javascriptGenerator.forBlock['dog_clear_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `Dog.deleteValue(${key})`;
         }
     }
 }

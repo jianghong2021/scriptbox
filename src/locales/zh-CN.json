@@ -317,5 +317,6 @@
     "resource_list":"资源",
     "download_all":"下载全部",
     "page":"页面",
-    "find_resources":"查找资源"
+    "find_resources":"查找资源",
+    "size":"尺寸"
 }
