@@ -145,5 +145,8 @@
     },
     "trait": {
         "message": "Trait"
+    },
+    "layer":{
+        "message": "Layer"
     }
 }

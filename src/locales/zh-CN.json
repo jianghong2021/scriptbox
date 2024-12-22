@@ -318,5 +318,9 @@
     "download_all":"下载全部",
     "page":"页面",
     "find_resources":"查找资源",
-    "size":"尺寸"
+    "size":"尺寸",
+    "element_object":"文档对象",
+    "element_body":"文档主体",
+    "get_object_keys":"获取对象键",
+    "func_is_global":"全局"
 }

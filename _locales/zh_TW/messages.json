@@ -145,5 +145,8 @@
     },
     "trait":{
         "message":"特性"
+    },
+    "layer":{
+        "message":"層"
     }
 } 

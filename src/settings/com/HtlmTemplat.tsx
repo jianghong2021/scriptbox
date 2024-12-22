@@ -17,6 +17,7 @@ export default function (props: Props) {
     let style: any
     let trait: any
     let classes: any
+    let layers: any
     const [contrTabIndex, setContrTabIndex] = createSignal(0)
     const getHtmlICon = (k: string) => {
         const url = ComUtils.getResourceUrl(`/icons/html/${k}.svg`)
@@ -25,16 +26,23 @@ export default function (props: Props) {
 
     const ContainerComp = (edt: Editor) => {
         edt.DomComponents.addType('container', {
-            isComponent: (el) => el.tagName === 'DIV',
+            isComponent: (el) => {
+                return el.dataset?.container !== undefined
+            },
             model: {
                 defaults: {
                     tagName: 'div',
                     droppable: true,
                     draggable: '*',
+                    attributes: {
+                        'data-container':true,
+                    },
+                    components: `
+                    <div>container</div>
+                    `,
                     style:{
-                        width:'100%',
-                        height:'60px',
-                        border:'1px solid #0e0'
+                        border:'1px solid #0e0',
+                        padding:'10px'
                     }
                 },
             }
@@ -43,20 +51,23 @@ export default function (props: Props) {
 
     const RowComp = (edt: Editor) => {
         edt.DomComponents.addType('row', {
-            isComponent: (el) => el.tagName === 'DIV',
+            isComponent: (el) => {
+                return el.dataset?.row!==undefined
+            },
             model: {
                 defaults: {
                     tagName: 'div',
                     droppable: true,
                     draggable: '*',
+                    attributes: {
+                        'data-row':true,
+                    },
                     components: `
                     <div>row1</div>
                     <div>row2</div>
                     <div>row3</div>
                     <div>row4</div>`,
                     style:{
-                        'min-width':'25%',
-                        'min-height':'60px',
                         border:'1px solid #0e0',
                         padding:'10px',
                         display:'flex',
@@ -70,20 +81,23 @@ export default function (props: Props) {
 
     const ColComp = (edt: Editor) => {
         edt.DomComponents.addType('col', {
-            isComponent: (el) => el.tagName === 'DIV',
+            isComponent: (el) => {
+                return el.dataset?.col !== undefined
+            },
             model: {
                 defaults: {
                     tagName: 'div',
                     droppable: true,
                     draggable: '*',
+                    attributes: {
+                        'data-col':true,
+                    },
                     components: `
                     <div>col1</div>
                     <div>col2</div>
                     <div>col3</div>
                     <div>col4</div>`,
                     style:{
-                        'min-width':'25%',
-                        'min-height':'60px',
                         border:'1px solid #0e0',
                         padding:'10px',
                         display:'flex',
@@ -190,6 +204,28 @@ export default function (props: Props) {
         })
     };
 
+    const ButtonComp = (edt: Editor) => {
+        edt.DomComponents.addType('button', {
+            isComponent: (el) => el.tagName === 'BUTTON',
+            model: {
+                defaults: {
+                    tagName: 'button',
+                    droppable: true,
+                    draggable: '*',
+                    components: `
+                        <span>button</span>
+                    `,
+                    attributes: {
+                        onClick: '',
+                    },
+                    traits: [
+                        { type: 'string', name: 'onClick' },
+                    ],
+                },
+            }
+        })
+    };
+
     const initEditor = () => {
         if (!box) {
             return
@@ -224,6 +260,7 @@ export default function (props: Props) {
                 LinkComp,
                 SelectComp,
                 InputComp,
+                ButtonComp,
             ],
             blockManager: {
                 appendTo: blcok,
@@ -279,7 +316,7 @@ export default function (props: Props) {
                     {
                         id: 'button',
                         label: getHtmlICon('button'),
-                        content: '<button>button-1</button>',
+                        content: { type: 'button' },
                     },
                     {
                         id: 'h1',
@@ -301,6 +338,39 @@ export default function (props: Props) {
             },
             selectorManager:{
                 appendTo:classes
+            },
+            layerManager: {
+                appendTo: layers,
+            },
+            assetManager:{
+                assets:[
+                    ComUtils.getResourceUrl('/logo.png'),
+                    ComUtils.getResourceUrl('/icons/save.svg'),
+                    ComUtils.getResourceUrl('/icons/blockly_36.png'),
+                    ComUtils.getResourceUrl('/icons/close.svg'),
+                    ComUtils.getResourceUrl('/icons/delete.svg'),
+                    ComUtils.getResourceUrl('/icons/edit.svg'),
+                    ComUtils.getResourceUrl('/icons/html.svg'),
+                    ComUtils.getResourceUrl('/icons/ic-download.svg'),
+                    ComUtils.getResourceUrl('/icons/import.svg'),
+                    ComUtils.getResourceUrl('/icons/new.svg'),
+                    ComUtils.getResourceUrl('/icons/obj.svg'),
+                    ComUtils.getResourceUrl('/icons/left.svg'),
+                    ComUtils.getResourceUrl('/icons/right.svg'),
+                    ComUtils.getResourceUrl('/icons/html/audio.svg'),
+                    ComUtils.getResourceUrl('/icons/html/button.svg'),
+                    ComUtils.getResourceUrl('/icons/html/canvas.svg'),
+                    ComUtils.getResourceUrl('/icons/html/col.svg'),
+                    ComUtils.getResourceUrl('/icons/html/div.svg'),
+                    ComUtils.getResourceUrl('/icons/html/h1.svg'),
+                    ComUtils.getResourceUrl('/icons/html/img.svg'),
+                    ComUtils.getResourceUrl('/icons/html/input.svg'),
+                    ComUtils.getResourceUrl('/icons/html/link.svg'),
+                    ComUtils.getResourceUrl('/icons/html/row.svg'),
+                    ComUtils.getResourceUrl('/icons/html/span.svg'),
+                    ComUtils.getResourceUrl('/icons/html/select.svg'),
+                    ComUtils.getResourceUrl('/icons/html/video.svg'),
+                ]
             }
         })
 
@@ -311,6 +381,7 @@ export default function (props: Props) {
                         labels: {
                             title: "标题",
                             type: "类型",
+                            onClick: "点击事件",
                         },
                         options: {
                             type: {
@@ -338,6 +409,7 @@ export default function (props: Props) {
                     labels: {
                         title: "title",
                         type: "type",
+                        onClick: "onClick",
                     },
                     options: {
                         type: {
@@ -362,10 +434,9 @@ export default function (props: Props) {
     }
 
     const saveCode = () => {
-        const html = editor.getHtml({
-            cleanId: true
-        }).replace(/<\/?body>/gi, '').replace(/<style>[\s\S]*?<\/style>/gi, '')
+        const html = editor.getHtml().replace(/<\/?body>/gi, '').replace(/<style>[\s\S]*?<\/style>/gi, '')
         const style = editor.getCss()
+        console.log(html)
         const code = `<style>${style}</style>${html}`
         props.save?.(code)
         props.close?.()
@@ -397,10 +468,14 @@ export default function (props: Props) {
                     <button class=" cursor-default" classList={{ 'disabled': contrTabIndex() !== 2 }} onclick={() => setContrTabIndex(2)}>
                         {ComUtils.tr('selector')}
                     </button>
+                    <button class=" cursor-default" classList={{ 'disabled': contrTabIndex() !== 3 }} onclick={() => setContrTabIndex(3)}>
+                        {ComUtils.tr('layer')}
+                    </button>
                 </div>
                 <div ref={style} class="w-full" style={{ 'display': contrTabIndex() === 0 ? 'block' : 'none' }}></div>
                 <div ref={trait} class="w-full" style={{ 'display': contrTabIndex() === 1 ? 'block' : 'none' }}></div>
                 <div ref={classes} class="w-full" style={{ 'display': contrTabIndex() === 2 ? 'block' : 'none' }}></div>
+                <div ref={layers} class="w-full" style={{ 'display': contrTabIndex() === 3 ? 'block' : 'none' }}></div>
             </div>
         </div>
         <div class="absolute z-50 bottom-4 w-full left-0 flex items-center justify-center gap-8 mt-6 py-4">

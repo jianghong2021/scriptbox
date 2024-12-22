@@ -123,6 +123,18 @@ export namespace Dom {
             "colour": 100
         },
         {
+            "key": "element_object",
+            "message0": "%{element_object}",
+            "output": "Object",
+            "colour": 100
+        },
+        {
+            "key": "element_body",
+            "message0": "%{element_body}",
+            "output": "element",
+            "colour": 100
+        },
+        {
             "key": "get_element_all",
             "message0": "%{get_element_all} %1",
             "args0": [
@@ -1014,6 +1026,14 @@ export namespace Dom {
                 throw new Error(block.id);
             }
             return `get_${key}(${args || '{}'})`
+        }
+
+        javascriptGenerator.forBlock['element_object'] = function () {
+            return `document`
+        }
+
+        javascriptGenerator.forBlock['element_body'] = function () {
+            return `document.body`
         }
     }
 

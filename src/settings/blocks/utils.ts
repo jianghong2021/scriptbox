@@ -180,8 +180,6 @@ export namespace Utils {
                     "check": "String"
                 }
             ],
-            "nextStatement": null,
-            "previousStatement": null,
             "output": "String",
             "colour": 200
         },
@@ -195,8 +193,6 @@ export namespace Utils {
                     "check": "String"
                 }
             ],
-            "nextStatement": null,
-            "previousStatement": null,
             "output": "String",
             "colour": 200
         },
@@ -210,8 +206,6 @@ export namespace Utils {
                     "check": "String"
                 }
             ],
-            "nextStatement": null,
-            "previousStatement": null,
             "output": "String",
             "colour": 200
         },
@@ -225,8 +219,6 @@ export namespace Utils {
                     "check": "String"
                 }
             ],
-            "nextStatement": null,
-            "previousStatement": null,
             "output": "String",
             "colour": 200
         },
@@ -281,6 +273,20 @@ export namespace Utils {
             "nextStatement": null,
             "previousStatement": null,
             "output": "String",
+            "inputsInline": true,
+            "colour": 200
+        },
+        {
+            "key": "get_object_keys",
+            "message0": "%{get_object_keys} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "obj",
+                    "check": "Object"
+                }
+            ],
+            "output": "Array",
             "inputsInline": true,
             "colour": 200
         },
@@ -459,6 +465,14 @@ export namespace Utils {
                 throw new Error(block.id);
             }
             return `${obj}["${key.replace(/["']/g, '')}"]=${value};\n`;
+        }
+
+        javascriptGenerator.forBlock['get_object_keys'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const obj = getValue(block, generator, 'obj')?.trim();
+            if (!obj) {
+                throw new Error(block.id);
+            }
+            return `Reflect.ownKeys(${obj})`;
         }
     }
 }

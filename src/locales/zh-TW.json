@@ -318,5 +318,9 @@
     "download_all": "下載全部",
     "page": "頁面",
     "find_resources": "查找資源",
-    "size": "大小"
+    "size": "大小",
+    "element_object":"元素對象",
+    "element_body":"元素體",
+    "get_object_keys":"獲取對象鍵",
+    "func_is_global":"全域"
 }

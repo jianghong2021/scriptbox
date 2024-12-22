@@ -17,12 +17,12 @@ export namespace Funcs {
                 },
             ],
             "output": null,
-            "tooltip":"%{func_args_tips}",
+            "tooltip": "%{func_args_tips}",
             "colour": 260
         },
         {
             "key": "async_func",
-            "message0": "%{async_func} %1 %{func_is_async} %2 %{func_args_length} %3",
+            "message0": "%{async_func} %1 %{func_is_async} %2 %{func_is_global} %3 %{func_args_length} %4",
             "args0": [
                 {
                     "type": "field_input",
@@ -34,6 +34,11 @@ export namespace Funcs {
                     "type": "field_checkbox",
                     "name": "isAsync",
                     "checked": true
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "global",
+                    "checked": false
                 },
                 {
                     "type": "field_number",
@@ -101,9 +106,9 @@ export namespace Funcs {
             "nextStatement": null,
             "previousStatement": null,
             "inputsInline": true,
-            "tooltip":"%{call_func_tips}",
+            "tooltip": "%{call_func_tips}",
             "colour": 260
-        },
+        }
     ]
 
     export function init() {
@@ -162,6 +167,7 @@ export namespace Funcs {
         javascriptGenerator.forBlock['async_func'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const name = block.getFieldValue('name');
             const isAsync = block.getFieldValue('isAsync');
+            const isGlobal = block.getFieldValue('global');
             const args = block.getFieldValue('args');
             let body = block.getInputTargetBlock('body0');
             let lines = ''
@@ -176,7 +182,10 @@ export namespace Funcs {
             if (!name) {
                 throw new Error(block.id);
             }
-            return `const ${name} =${isAsync==='TRUE' ? 'async ' : ''} (${argsAr.join(',')})=>{\n${lines}\n};\n`;
+            if (isGlobal === 'TRUE') {
+                return `window.${name} = ${isAsync === 'TRUE' ? 'async ' : ''} (${argsAr.join(',')})=>{\n${lines}\n};\n`;
+            }
+            return `${isAsync === 'TRUE' ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
         }
 
         javascriptGenerator.forBlock['func_await'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -193,7 +202,7 @@ export namespace Funcs {
             if (!func) {
                 throw new Error(block.id);
             }
-            return `${func.replace(/['"]/g,'')}(...${args || '[]'})`;
+            return `${func.replace(/['"]/g, '')}(...${args || '[]'})`;
         }
     }
 }

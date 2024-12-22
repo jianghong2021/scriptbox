@@ -318,5 +318,9 @@
     "download_all": "Download all",
     "page": "Page",
     "find_resources": "Find resources",
-    "size": "Size"
+    "size": "Size",
+    "element_object":"Document",
+    "element_body":"Body",
+    "get_object_keys":"Get object keys",
+    "func_is_global":"Global"
 }
