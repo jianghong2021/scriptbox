@@ -96,10 +96,10 @@ export default function (props: Props) {
                                 </td>
                                 <td>
                                     <div class="flex gap-3 justify-center">
-                                        <button onclick={() => showDelete(key)}>
+                                        <button title={ComUtils.tr('delete')} onclick={() => showDelete(key)}>
                                             <img class="w-5 h-5" src={delIcon} alt="delete" />
                                         </button>
-                                        <button onclick={() => showHtml(key)}>
+                                        <button title={ComUtils.tr('template')} onclick={() => showHtml(key)}>
                                             <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                         </button>
                                     </div>

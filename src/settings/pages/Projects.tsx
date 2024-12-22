@@ -222,10 +222,10 @@ export default function () {
     })
     return <div class="px-5 pb-5">
         <div class="flex justify-end items-center gap-3 py-4">
-            <button onclick={importProject}>
+            <button title={ComUtils.tr('import')} onclick={importProject}>
                 <img class='w-6 h-6' src={importIcon} alt="importIcon" />
             </button>
-            <button onclick={newPopup}>
+            <button title={ComUtils.tr('new_project')} onclick={newPopup}>
                 <img class='w-6 h-6' src={newIcon} alt="newIcon" />
             </button>
         </div>
@@ -265,19 +265,19 @@ export default function () {
                             </For>
                             <td>
                                 <div class="flex gap-3 justify-center">
-                                    <button onclick={() => showDelete(item)}>
+                                    <button title={ComUtils.tr('delete')} onclick={() => showDelete(item)}>
                                         <img class="w-5 h-5" src={delIcon} alt="delete" />
                                     </button>
-                                    <button onclick={() => editPopup(item)}>
+                                    <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
                                         <img class="w-5 h-5" src={editIcon} alt="editIcon" />
                                     </button>
-                                    <button onclick={() => showHtml(item)}>
+                                    <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
                                         <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                     </button>
-                                    <button onclick={() => goEditor(item)}>
+                                    <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
-                                    <button onclick={() => downloadItem(item)}>
+                                    <button title={ComUtils.tr('download')} onclick={() => downloadItem(item)}>
                                         <img class="w-5 h-5" src={downloadIcon} alt="downloadIcon" />
                                     </button>
                                 </div>
