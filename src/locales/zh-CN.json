@@ -322,5 +322,13 @@
     "element_object":"文档对象",
     "element_body":"文档主体",
     "get_object_keys":"获取对象键",
-    "func_is_global":"全局"
+    "func_is_global":"全局",
+    "controls_flow_index":"循环索引",
+    "lists_push":"添加到末尾",
+    "lists_pop":"删除末尾",
+    "lists_splice":"删除子项",
+    "list_the":"第",
+    "list_th":"个",
+    "list_indexof":"查找子项",
+    "list_position":"位置"
 }

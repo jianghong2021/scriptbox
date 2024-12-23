@@ -10,7 +10,8 @@ export namespace Variables {
                 {
                     "type": "field_input",
                     "name": "name",
-                    "check": "String"
+                    "check": "String",
+                    "text": "var1"
                 },
             ],
             "output": null,
@@ -23,7 +24,8 @@ export namespace Variables {
                 {
                     "type": "field_input",
                     "name": "name",
-                    "check": "String"
+                    "check": "String",
+                    "text": "var1"
                 },
             ],
             "nextStatement": null,
@@ -37,7 +39,8 @@ export namespace Variables {
                 {
                     "type": "field_input",
                     "name": "name",
-                    "check": "String"
+                    "check": "String",
+                    "text": "var1"
                 },
                 {
                     "type": "input_value",
@@ -55,11 +58,12 @@ export namespace Variables {
                 {
                     "type": "input_value",
                     "name": "value",
+                    "text": "var1"
                 },
                 {
                     "type": "field_input",
                     "name": "name",
-                    "check": "String"
+                    "check": "String",
                 },
             ],
             "nextStatement": null,

@@ -753,22 +753,6 @@ export namespace Dom {
             "output": "style_filter",
             "colour": 100
         },
-        {
-            "key": "get_template",
-            "message0": "%{get_template} %1 %{net_request_and}%{net_request_with} %2",
-            "args0": [
-                {
-                    "type": "field_input",
-                    "name": "key",
-                }, {
-                    "type": "input_value",
-                    "name": "args",
-                    "check": "Object"
-                }
-            ],
-            "output": "String",
-            "colour": 100
-        },
     ]
 
     export function init() {
@@ -1017,15 +1001,6 @@ export namespace Dom {
         javascriptGenerator.forBlock['backdrop_filter'] = function (block: Blockly.Block) {
             const value = block.getFieldValue('value');
             return `{backdropFilter:'${value}'}`
-        }
-
-        javascriptGenerator.forBlock['get_template'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const key = block.getFieldValue('key');
-            const args = getValue(block, generator, 'args');
-            if (!key) {
-                throw new Error(block.id);
-            }
-            return `get_${key}(${args || '{}'})`
         }
 
         javascriptGenerator.forBlock['element_object'] = function () {

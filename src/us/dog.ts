@@ -94,3 +94,26 @@ export async function downloadAll(ar: ResourceInfo[]) {
 export async function findResources() {
     return BrowserUtils.getResources()
 }
+
+export const GlobalMap: { [key: string]: any } = {}
+
+export const EVENTS_PREFIX = 'script-dog-'
+/**
+ * 注册事件以调用全局函数
+ */
+function registerEvents() {
+    window.addEventListener('message', async (e) => {
+        const { data } = e
+        if (!data || !data.type) {
+            return
+        }
+        const eveKey = String(data.type).replace(EVENTS_PREFIX, '')
+        if (typeof GlobalMap[eveKey] === 'function') {
+            GlobalMap[eveKey](data.data)
+        }
+    })
+}
+
+export async function init() {
+    registerEvents()
+}

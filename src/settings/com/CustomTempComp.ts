@@ -1,0 +1,214 @@
+import { Editor } from "grapesjs";
+
+export const ContainerComp = (edt: Editor) => {
+    edt.DomComponents.addType('container', {
+        isComponent: (el) => {
+            return el.dataset?.container !== undefined
+        },
+        model: {
+            defaults: {
+                tagName: 'div',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    'data-container': true,
+                },
+                components: `
+                    <div>container</div>
+                    `,
+                style: {
+                    border: '1px solid #0e0',
+                    padding: '10px'
+                }
+            },
+        }
+    })
+};
+
+export const RowComp = (edt: Editor) => {
+    edt.DomComponents.addType('row', {
+        isComponent: (el) => {
+            return el.dataset?.row !== undefined
+        },
+        model: {
+            defaults: {
+                tagName: 'div',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    'data-row': true,
+                },
+                components: `
+                    <div>row1</div>
+                    <div>row2</div>
+                    <div>row3</div>
+                    <div>row4</div>`,
+                style: {
+                    border: '1px solid #0e0',
+                    padding: '10px',
+                    display: 'flex',
+                    'flex-wrap': 'wrap',
+                    'flex-direction': 'column'
+                }
+            },
+        }
+    })
+};
+
+export const ColComp = (edt: Editor) => {
+    edt.DomComponents.addType('col', {
+        isComponent: (el) => {
+            return el.dataset?.col !== undefined
+        },
+        model: {
+            defaults: {
+                tagName: 'div',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    'data-col': true,
+                },
+                components: `
+                    <div>col1</div>
+                    <div>col2</div>
+                    <div>col3</div>
+                    <div>col4</div>`,
+                style: {
+                    border: '1px solid #0e0',
+                    padding: '10px',
+                    display: 'flex',
+                    'flex-wrap': 'wrap',
+
+                }
+            },
+        }
+    })
+};
+
+export const CanvasComp = (edt: Editor) => {
+    edt.DomComponents.addType('canvas', {
+        isComponent: (el) => el.tagName === 'CANVAS',
+        model: {
+            defaults: {
+                tagName: 'canvas',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    width: 300,
+                    height: 150
+                },
+                traits: [
+                    { type: 'number', name: 'width' },
+                    { type: 'number', name: 'height' },
+                ],
+            },
+        }
+    })
+};
+
+export const InputComp = (edt: Editor) => {
+    edt.DomComponents.addType('input', {
+        isComponent: (el) => el.tagName === 'INPUT',
+        model: {
+            defaults: {
+                tagName: 'input',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    type: 'text',
+                    value: '123',
+                    onchange: 'SD_eventDispatch(event)',
+                    'data-script-dog-func': ''
+                },
+                traits: [
+                    {
+                        type: 'select', name: 'type',
+                        options: [
+                            { id: 'text', text: 'text' },
+                            { id: 'password', text: 'password', },
+                            { id: 'button', text: 'button' },
+                            { id: 'checkbox', text: 'checkbox' },
+                            { id: 'color', text: 'color' },
+                            { id: 'email', text: 'email' },
+                            { id: 'file', text: 'file' },
+                            { id: 'month', text: 'month' },
+                            { id: 'number', text: 'number' },
+                            { id: 'radio', text: 'radio' },
+                            { id: 'range', text: 'range' },
+                        ]
+                    },
+                    { type: 'string', name: 'data-script-dog-func' },
+                ],
+            },
+        }
+    })
+};
+
+export const LinkComp = (edt: Editor) => {
+    edt.DomComponents.addType('link', {
+        isComponent: (el) => el.tagName === 'A',
+        model: {
+            defaults: {
+                tagName: 'a',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    href: '',
+                    target: '_blank'
+                },
+                components: `my link`,
+                traits: [
+                    { type: 'string', name: 'href' },
+                    { type: 'select', name: 'target', options: [{ id: '_blank', text: '_blank' }, { id: '_self', text: '_self' }] },
+                ],
+            },
+        }
+    })
+};
+
+export const SelectComp = (edt: Editor) => {
+    edt.DomComponents.addType('select', {
+        isComponent: (el) => el.tagName === 'select',
+        model: {
+            defaults: {
+                tagName: 'select',
+                droppable: true,
+                draggable: '*',
+                components: `
+                        <option value="1" selected>option-1</option>
+                        <option value="2">option-2</option>
+                    `,
+                attributes: {
+                    onchange: 'SD_eventDispatch(event)',
+                    'data-script-dog-func': ''
+                },
+                traits: [
+                    { type: 'string', name: 'data-script-dog-func' },
+                ],
+            },
+        }
+    })
+};
+
+export const ButtonComp = (edt: Editor) => {
+    edt.DomComponents.addType('button', {
+        isComponent: (el) => el.tagName === 'BUTTON',
+        model: {
+            defaults: {
+                tagName: 'button',
+                droppable: true,
+                draggable: '*',
+                components: `
+                        <span>button</span>
+                    `,
+                attributes: {
+                    onclick: 'SD_eventDispatch(event)',
+                    'data-script-dog-func': ''
+                },
+                traits: [
+                    { type: 'string', name: 'data-script-dog-func' },
+                ],
+            },
+        }
+    })
+};

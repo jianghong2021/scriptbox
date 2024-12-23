@@ -9,6 +9,8 @@ import JSZip from "jszip"
 export class UserScriptWorker {
     static GM_CACHE_PREFIX = 'gm-'
     bgWorker: ChromeWorker
+    static MAIN_SCRIPT_PREFIX = 'script-dog-'
+    static GLOBAL_FUNC_PREFIX = 'SD_'
     constructor(w: ChromeWorker) {
         this.bgWorker = w
         this.initEvents()
@@ -39,7 +41,14 @@ export class UserScriptWorker {
 
         return res
     }
-
+    private getTemplates(templates: { [key: string]: string }) {
+        const ar: string[] = []
+        for (const key in templates) {
+            const code = `const get_${key} = (args={}) => {return \`${templates[key]}\`}`
+            ar.push(code)
+        }
+        return ar
+    }
     /**
      * 生成代码
      * @param script 
@@ -59,9 +68,15 @@ export class UserScriptWorker {
             const dog = ComUtils.getResourceUrl('/scripts/dog.js')
             const dogCode = await fetch(dog).then(res => res.text())
             module.push(dogCode.replace('\n', ''))
+            module.push('Dog.init()')
+            // 添加模板
+            const tmps = this.getTemplates(script.templates)
+            if (tmps.length > 0) {
+                module.push(tmps.join(';'))
+            }
 
             if (script.showRunLogo) {
-                module.push(`Dog.showRunLogo();`)
+                module.push(`Dog.showRunLogo()`)
             }
         }
 
@@ -69,13 +84,29 @@ export class UserScriptWorker {
             const gm = ComUtils.getResourceUrl('/scripts/gm.js')
             const gmCode = await fetch(gm).then(res => res.text())
             module.push(gmCode)
-            module.push(`GM.info = ${JSON.stringify(info)};`)
+            module.push(`GM.info = ${JSON.stringify(info)}`)
         }
 
-        return `${module.join('\n')}${script.code}\n main()\n`
+        return `${module.join(';')}${script.code}\n main();`
 
     }
-
+    private eventDispatch(e: Event) {
+        const target = e.currentTarget  as HTMLElement
+        if (!target) {
+            return
+        }
+        const func = target.getAttribute('data-script-dog-func')
+        if (!func) {
+            return
+        }
+        window.postMessage({ type: `script-dog-${func}`, data: {} }, '*')
+    }
+    private getGlobalFunc() {
+        const ar = [
+            `function ${UserScriptWorker.GLOBAL_FUNC_PREFIX}` + this.eventDispatch.toString(),
+        ]
+        return ar.join('\n')
+    }
     /**
      * 注册或更新用户脚本
      * @returns 
@@ -109,8 +140,19 @@ export class UserScriptWorker {
                         }
                     ])
                 } else if (scripts[i].code && scripts[i].enabled) {
-
+                    //首次注册
                     await chrome.userScripts.register([
+                        {
+                            id: UserScriptWorker.MAIN_SCRIPT_PREFIX + sid,
+                            matches: scripts[i].matches,
+                            runAt: 'document_start',
+                            world: 'MAIN',
+                            js: [
+                                {
+                                    code: this.getGlobalFunc()
+                                }
+                            ]
+                        },
                         {
                             id: sid,
                             matches: scripts[i].matches,
@@ -285,7 +327,7 @@ export class UserScriptWorker {
         const blob = await zip.generateAsync({ type: "blob" })
         const file = new File([blob], "resources.zip", { type: "application/zip" })
         const url = URL.createObjectURL(file)
-        
+
         chrome.downloads.download({
             url,
             filename: "resources.zip",

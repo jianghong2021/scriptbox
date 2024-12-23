@@ -163,6 +163,22 @@ export namespace Dog {
             "previousStatement": null,
             "colour": 360
         },
+        {
+            "key": "get_template",
+            "message0": "%{get_template} %1 %{net_request_and}%{net_request_with} %2",
+            "args0": [
+                {
+                    "type": "field_input",
+                    "name": "key",
+                }, {
+                    "type": "input_value",
+                    "name": "args",
+                    "check": "Object"
+                }
+            ],
+            "output": "String",
+            "colour": 360
+        },
     ]
 
     export function init() {
@@ -276,6 +292,15 @@ export namespace Dog {
                 throw new Error(block.id);
             }
             return `Dog.deleteValue(${key})`;
+        }
+
+        javascriptGenerator.forBlock['get_template'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = block.getFieldValue('key');
+            const args = getValue(block, generator, 'args');
+            if (!key) {
+                throw new Error(block.id);
+            }
+            return `get_${key}(${args || '{}'})`
         }
     }
 }

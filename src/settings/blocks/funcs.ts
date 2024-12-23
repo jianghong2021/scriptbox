@@ -169,7 +169,7 @@ export namespace Funcs {
             const isAsync = block.getFieldValue('isAsync');
             const isGlobal = block.getFieldValue('global');
             const args = block.getFieldValue('args');
-            let body = block.getInputTargetBlock('body0');
+            const body = block.getInputTargetBlock('body0');
             let lines = ''
             if (body) {
                 const line = generator.blockToCode(body)
@@ -183,7 +183,7 @@ export namespace Funcs {
                 throw new Error(block.id);
             }
             if (isGlobal === 'TRUE') {
-                return `window.${name} = ${isAsync === 'TRUE' ? 'async ' : ''} (${argsAr.join(',')})=>{\n${lines}\n};\n`;
+                return `Dog.GlobalMap['${name}'] = ${isAsync === 'TRUE' ? 'async ' : ''} (${argsAr.join(',')})=>{\n${lines}\n};\n`;
             }
             return `${isAsync === 'TRUE' ? 'async ' : ''} function ${name}(${argsAr.join(',')}){\n${lines}\n};\n`;
         }

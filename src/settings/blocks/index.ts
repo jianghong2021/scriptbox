@@ -1,6 +1,5 @@
 import { Dog } from './dog'
 import * as Blockly from 'blockly/core';
-import * as coreBlocks from 'blockly/blocks';
 import { registerFieldColour } from '@blockly/field-colour';
 import { Colors } from './colors';
 import { Dom } from './dom';
@@ -9,12 +8,17 @@ import { Funcs } from './funcs';
 import { Utils } from './utils';
 import { WebCanvas } from './canvas';
 import { Variables } from './variables';
+import { Loops } from './loops';
+import { Logic } from './logic';
+import { Maths } from './maths';
 
-const FilterModuls = ['blocks', 'variablesDynamic','variables', 'procedures']
 export namespace CustomBlocks {
     export function init() {
+        Logic.init()
+        Loops.init()
         Variables.init()
         Lists.init()
+        Maths.init()
         Dom.init()
         Colors.init()
         Dog.init()
@@ -26,33 +30,11 @@ export namespace CustomBlocks {
 
     export function getCoreBlocks() {
         const ar: Blockly.utils.toolbox.ToolboxItemInfo[] = []
-        for (const key in coreBlocks) {
-            if (FilterModuls.includes(key)) {
-                continue
-            }
-            const item = {
-                kind: 'category',
-                name: Blockly.Msg[key],
-                contents: [] as any[]
-            }
-            const itemBlocks = Reflect.get(coreBlocks, key)
-            if (typeof itemBlocks !== 'object') {
-                continue
-            }
-            for (const k in itemBlocks.blocks) {
-
-                item.contents.push({
-                    kind: 'block',
-                    type: k
-                })
-            }
-            if (key === 'lists') {
-                const listsBlocks = Lists.getTools()
-                item.contents.unshift(...listsBlocks.contents)
-            }
-            ar.push(item)
-        }
         ar.push(...[
+            Logic.getTools(),
+            Loops.getTools(),
+            Lists.getTools(),
+            Maths.getTools(),
             Colors.getTools(),
             Utils.getTools(),
             Variables.getTools(),
