@@ -141,7 +141,7 @@ export namespace Lists {
                 {
                     'type': 'input_value',
                     'name': 'VALUE',
-                    'check': ['String', 'Array'],
+                    'check': 'Array',
                 },
             ],
             'output': 'Number',
@@ -208,6 +208,31 @@ export namespace Lists {
             'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
             'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
         },
+        {
+            'key': 'math_on_list',
+            'message0': '%1 %2',
+            'args0': [
+                {
+                    'type': 'field_dropdown',
+                    'name': 'OP',
+                    'options': [
+                        ['%{BKY_MATH_ONLIST_OPERATOR_SUM}', 'SUM'],
+                        ['%{BKY_MATH_ONLIST_OPERATOR_MIN}', 'MIN'],
+                        ['%{BKY_MATH_ONLIST_OPERATOR_MAX}', 'MAX'],
+                        ['%{BKY_MATH_ONLIST_OPERATOR_AVERAGE}', 'AVERAGE'],
+                        ['%{BKY_MATH_ONLIST_OPERATOR_RANDOM}', 'RANDOM'],
+                    ],
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'LIST',
+                    'check': 'Array',
+                },
+            ],
+            'output': ['Number', 'Array'],
+            'style': 'list_blocks',
+            'helpUrl': '%{BKY_MATH_ONLIST_HELPURL}'
+        },
     ]
     export function init() {
         initGenerator()
@@ -272,7 +297,7 @@ export namespace Lists {
         javascriptGenerator.forBlock['lists_repeat'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ITEM = getValue(block, generator, 'ITEM')
             const NUM = getValue(block, generator, 'NUM')
-            if(!ITEM || !NUM){
+            if (!ITEM || !NUM) {
                 throw new Error(block.id)
             };
             return `Array(${NUM}).fill(${ITEM})`;
@@ -293,7 +318,7 @@ export namespace Lists {
         javascriptGenerator.forBlock['list_merge'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const list = getValue(block, generator, 'list')?.trim();
             const separator = getValue(block, generator, 'separator')?.trim();
-            if(!list || !separator){
+            if (!list || !separator) {
                 throw new Error(block.id)
             };
             return `${list}.join(${separator})`;
@@ -306,7 +331,7 @@ export namespace Lists {
 
         javascriptGenerator.forBlock['lists_reverse'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ITEM = getValue(block, generator, 'LIST')
-            if(!ITEM){
+            if (!ITEM) {
                 throw new Error(block.id)
             };
             return `[${ITEM}.reverse()]`;
@@ -314,15 +339,15 @@ export namespace Lists {
 
         javascriptGenerator.forBlock['lists_isEmpty'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const VALUE = getValue(block, generator, 'VALUE')
-            if(!VALUE){
+            if (!VALUE) {
                 throw new Error(block.id)
             };
-            return `${VALUE}.length === 0`;
+            return `Array.from(${VALUE}).length === 0`;
         }
 
         javascriptGenerator.forBlock['lists_length'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const VALUE = getValue(block, generator, 'VALUE')
-            if(!VALUE){
+            if (!VALUE) {
                 throw new Error(block.id)
             };
             return `${VALUE}.length`;
@@ -331,7 +356,7 @@ export namespace Lists {
         javascriptGenerator.forBlock['lists_push'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const LIST = getValue(block, generator, 'LIST')
             const VALUE = getValue(block, generator, 'VALUE')
-            if(!LIST || !VALUE){
+            if (!LIST || !VALUE) {
                 throw new Error(block.id)
             };
             return `${LIST}.push(${VALUE})`;
@@ -340,7 +365,7 @@ export namespace Lists {
         javascriptGenerator.forBlock['list_indexof'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const LIST = getValue(block, generator, 'LIST')
             const INDEX = getValue(block, generator, 'INDEX')
-            if(!LIST || !INDEX){
+            if (!LIST || !INDEX) {
                 throw new Error(block.id)
             };
             return `${LIST}.splice(${INDEX}, 1)`;
@@ -349,10 +374,29 @@ export namespace Lists {
         javascriptGenerator.forBlock['list_indexof'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const LIST = getValue(block, generator, 'LIST')
             const VALUE = getValue(block, generator, 'VALUE')
-            if(!LIST || !VALUE){
+            if (!LIST || !VALUE) {
                 throw new Error(block.id)
             };
             return `${LIST}.indexOf(${VALUE})`;
+        }
+
+        javascriptGenerator.forBlock['math_on_list'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const LIST = getValue(block, generator, 'LIST')
+            const OP = getValue(block, generator, 'OP')
+            if (!LIST || !OP) {
+                throw new Error(block.id)
+            };
+            if (OP === 'MIN') {
+                return `Math.min(${LIST})`;
+            } else if (OP === 'MAX') {
+                return `Math.max(${LIST})`;
+            }else if(OP === 'AVERAGE'){
+                return `(${LIST}).reduce((a, b) => a + b, 0) / ${LIST}.length`
+            }else if(OP === 'SUM'){
+                return `(${LIST}).reduce((a, b) => a + b, 0)`
+            }else{
+                return `(${LIST}).sort(() => Math.random() - 0.5)`
+            }
         }
     }
 }

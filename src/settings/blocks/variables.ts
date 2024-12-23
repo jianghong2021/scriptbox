@@ -1,6 +1,7 @@
 import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 export namespace Variables {
     const blocks = [
         {
@@ -70,9 +71,21 @@ export namespace Variables {
             "previousStatement": null,
             "colour": 310
         },
+        {
+            "key": "variables_is_invalid",
+            "message0": "%{variables_is_invalid} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VAR"
+                },
+            ],
+            "output": null,
+            "colour": 310
+        },
     ]
 
-    export function init(){
+    export function init() {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
             Blockly.Blocks[item.key] = {
@@ -99,21 +112,7 @@ export namespace Variables {
         return netBlocks
     }
 
-    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string|undefined = undefined
-        try {
-            val = generator.statementToCode(block, name).trim();
-        } catch (error) {
-            try {
-                val = generator.valueToCode(block, name, 0);
-            } catch (error) {
-                val = undefined
-            }
-        }
-        return val
-    }
-
-    function initGenerator(){
+    function initGenerator() {
         javascriptGenerator.forBlock['variables'] = function (block: Blockly.Block) {
             const name = block.getFieldValue('name');
             if (!name) {
@@ -126,8 +125,8 @@ export namespace Variables {
             if (!name) {
                 throw new Error(block.id);
             }
-            
-            if(!/^[a-zA-Z_$][a-zA-Z_$0-9]*$/.test(name)){
+
+            if (!/^[a-zA-Z_$][a-zA-Z_$0-9]*$/.test(name)) {
                 throw new Error(block.id);
             }
             return `let ${name};\n`;
@@ -139,8 +138,8 @@ export namespace Variables {
             if (!name) {
                 throw new Error(block.id);
             }
-            
-            if(!/^[a-zA-Z_$][a-zA-Z_$0-9]*$/.test(name)){
+
+            if (!/^[a-zA-Z_$][a-zA-Z_$0-9]*$/.test(name)) {
                 throw new Error(block.id);
             }
             return `let ${name} = ${value};\n`;
@@ -153,6 +152,14 @@ export namespace Variables {
                 throw new Error(block.id);
             }
             return `${name} = ${value};\n`;
+        }
+
+        javascriptGenerator.forBlock['variables_is_invalid'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VAR = getValue(block, generator, 'VAR');
+            if (!VAR) {
+                throw new Error(block.id);
+            }
+            return `(${VAR}===undefined || ${VAR}===null)`;
         }
     }
 }

@@ -4,9 +4,6 @@ import * as Blockly from 'blockly/core';
 import { WorkspaceSvg } from "blockly/core";
 import { getValue } from "./com";
 
-/**
-  列表扩充
-**/
 export namespace Maths {
     const blocks = [
         {
@@ -131,7 +128,7 @@ export namespace Maths {
             'helpUrl': '%{BKY_MATH_CONSTANT_HELPURL}',
         },
         {
-            'type': 'math_round',
+            'key': 'math_round',
             'message0': '%1 %2',
             'args0': [
                 {
@@ -155,34 +152,13 @@ export namespace Maths {
             'tooltip': '%{BKY_MATH_ROUND_TOOLTIP}',
         },
         {
-            'key': 'math_on_list',
-            'message0': '%1 %2',
-            'args0': [
-              {
-                'type': 'field_dropdown',
-                'name': 'OP',
-                'options': [
-                  ['%{BKY_MATH_ONLIST_OPERATOR_SUM}', 'SUM'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_MIN}', 'MIN'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_MAX}', 'MAX'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_AVERAGE}', 'AVERAGE'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_MEDIAN}', 'MEDIAN'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_MODE}', 'MODE'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_STD_DEV}', 'STD_DEV'],
-                  ['%{BKY_MATH_ONLIST_OPERATOR_RANDOM}', 'RANDOM'],
-                ],
-              },
-              {
-                'type': 'input_value',
-                'name': 'LIST',
-                'check': 'Array',
-              },
-            ],
+            'key': 'math_random_float',
+            'message0': '%{BKY_MATH_RANDOM_FLOAT_TITLE_RANDOM}',
             'output': 'Number',
             'style': 'math_blocks',
-            'helpUrl': '%{BKY_MATH_ONLIST_HELPURL}',
-            'mutator': 'math_modes_of_list_mutator'
-          },
+            'tooltip': '%{BKY_MATH_RANDOM_FLOAT_TOOLTIP}',
+            'helpUrl': '%{BKY_MATH_RANDOM_FLOAT_HELPURL}',
+        },
     ]
     export function init() {
         initGenerator()
@@ -312,29 +288,6 @@ export namespace Maths {
             } else {
                 return `Math.floor(${NUM})`;
             }
-        }
-
-        javascriptGenerator.forBlock['math_on_list'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const NUM = getValue(block, generator, 'NUM')
-            const OP = getValue(block, generator, 'OP')
-            if (!NUM || !OP) {
-                throw new Error(block.id)
-            };
-            if (OP === 'MIN') {
-                return `Math.min(${NUM})`;
-            } else if (OP === 'MAX') {
-                return `Math.max(${NUM})`;
-            }else if (OP === 'SUM') {
-                return `Math.sum(${NUM})`;
-            }else if (OP === 'AVERAGE') {
-                return `Math.average(${NUM})`;
-            }else if (OP === 'MEDIAN') {
-                return `Math.median(${NUM})`;
-            }else if (OP === 'MODE') {
-                return `Math.mode(${NUM})`;
-            }else if (OP === 'STDDEV') {
-                return `Math.stddev(${NUM})`;
-            } return `Math.variance(${NUM})`;
         }
 
     }

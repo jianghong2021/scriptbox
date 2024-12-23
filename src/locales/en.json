@@ -319,8 +319,17 @@
     "page": "Page",
     "find_resources": "Find resources",
     "size": "Size",
-    "element_object":"Document",
-    "element_body":"Body",
-    "get_object_keys":"Get object keys",
-    "func_is_global":"Global"
+    "element_object": "Document",
+    "element_body": "Body",
+    "get_object_keys": "Get object keys",
+    "func_is_global": "Global",
+    "controls_flow_index": "Loop Index",
+    "lists_push": "Add to End",
+    "lists_pop": "Remove from End",
+    "lists_splice": "Remove Subitem",
+    "list_the": "The",
+    "list_th": "th",
+    "list_indexof": "Find Subitem",
+    "list_position": "Position",
+    "variables_is_invalid": "Is Variable Invalid"
 }

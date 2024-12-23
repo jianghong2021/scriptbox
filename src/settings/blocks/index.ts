@@ -11,6 +11,7 @@ import { Variables } from './variables';
 import { Loops } from './loops';
 import { Logic } from './logic';
 import { Maths } from './maths';
+import { Texts } from './texts';
 
 export namespace CustomBlocks {
     export function init() {
@@ -19,6 +20,7 @@ export namespace CustomBlocks {
         Variables.init()
         Lists.init()
         Maths.init()
+        Texts.init()
         Dom.init()
         Colors.init()
         Dog.init()
@@ -35,6 +37,7 @@ export namespace CustomBlocks {
             Loops.getTools(),
             Lists.getTools(),
             Maths.getTools(),
+            Texts.getTools(),
             Colors.getTools(),
             Utils.getTools(),
             Variables.getTools(),
