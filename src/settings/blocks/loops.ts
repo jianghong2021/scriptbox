@@ -7,7 +7,7 @@ export namespace Loops {
     const blocks = [
         {
             'key': 'controls_flow_index',
-            'message0': '%[controls_flow_index]',
+            'message0': '%{controls_flow_index}',
             'style': 'loop_blocks',
             "output": "Number",
         },
