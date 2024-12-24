@@ -193,6 +193,33 @@ export namespace Utils {
             "colour": 200
         },
         {
+            "key": "alert",
+            "message0": "%{alert} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
+            "key": "prompt",
+            "message0": "%{prompt} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value"
+                }
+            ],
+            "output": "String",
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 200
+        },
+        {
             "key": "to_base64",
             "message0": "%{to_base64} %1",
             "args0": [
@@ -506,6 +533,22 @@ export namespace Utils {
                 throw new Error(block.id);
             }
             return `console.${ct}(${value});\n`;
+        }
+
+        javascriptGenerator.forBlock['alert'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `window.alert(${value});\n`;
+        }
+
+        javascriptGenerator.forBlock['prompt'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `window.prompt(${value});\n`;
         }
 
         javascriptGenerator.forBlock['to_base64'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

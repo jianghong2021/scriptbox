@@ -123,6 +123,46 @@ export namespace Dom {
             "colour": 100
         },
         {
+            "key": "show_element",
+            "message0": "%1 %{show_element} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": 'element'
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "show",
+                    "checked": true
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 100
+        },
+        {
+            "key": "show_element_with_var",
+            "message0": "%1 %{show_element} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": 'element'
+                },
+                {
+                    "type": "input_value",
+                    "name": "show",
+                    "check": "Boolean"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 100
+        },
+        {
             "key": "element_object",
             "message0": "%{element_object}",
             "output": "Object",
@@ -818,9 +858,21 @@ export namespace Dom {
             if (!val) throw new Error(block.id);
             return `document.querySelector(${val.trim()})`;
         }
+        javascriptGenerator.forBlock['show_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = getValue(block, generator, 'element');
+            const show = getValue(block, generator, 'show');
+            if (!element) throw new Error(block.id);
+            return `${element}.style.display = "${show==='TRUE' ? 'block' : 'none'}";`;
+        }
+        javascriptGenerator.forBlock['show_element_with_var'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = getValue(block, generator, 'element');
+            const show = getValue(block, generator, 'show');
+            if (!element || !show) throw new Error(block.id);
+            return `${element}.style.display = ${show}? 'block' : 'none';`;
+        }
         javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const val = getValue(block, generator, 'condition');
-            // if(!val) throw new Error(block.id);
+            if(!val) throw new Error(block.id);
             return `document.querySelectorAll(${val?.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

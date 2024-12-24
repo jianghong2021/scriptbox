@@ -59,12 +59,12 @@ export namespace Variables {
                 {
                     "type": "input_value",
                     "name": "value",
-                    "text": "var1"
+                    "check": "String",
                 },
                 {
                     "type": "field_input",
                     "name": "name",
-                    "check": "String",
+                    "text": "var1"
                 },
             ],
             "nextStatement": null,

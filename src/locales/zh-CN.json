@@ -345,5 +345,8 @@
     "media":"媒体",
     "stylesheet":"样式表",
     "other":"其他",
-    "script":"脚本"
+    "script":"脚本",
+    "show_element":"是否显示",
+    "alert":"浏览器警告弹窗",
+    "prompt":"浏览器弹出输入框"
 }
