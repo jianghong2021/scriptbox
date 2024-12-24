@@ -91,7 +91,7 @@ export class UserScriptWorker {
 
     }
     private eventDispatch(e: Event) {
-        const target = e.currentTarget  as HTMLElement
+        const target = e.currentTarget as HTMLElement
         if (!target) {
             return
         }
@@ -99,7 +99,8 @@ export class UserScriptWorker {
         if (!func) {
             return
         }
-        window.postMessage({ type: `script-dog-${func}`, data: {} }, '*')
+        const args = target.getAttribute('data-script-dog-args')
+        window.postMessage({ type: `script-dog-${func}`, data: args }, '*')
     }
     private getGlobalFunc() {
         const ar = [

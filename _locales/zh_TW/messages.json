@@ -148,5 +148,8 @@
     },
     "layer":{
         "message":"層"
+    },
+    "advanced": {
+        "message": "高級"
     }
 } 

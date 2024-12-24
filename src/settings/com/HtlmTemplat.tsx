@@ -4,7 +4,7 @@ import 'grapesjs/dist/css/grapes.min.css';
 import grapesjs, { Editor } from 'grapesjs';
 import zh from 'grapesjs/locale/zh';
 import '@/assets/css/template.css'
-import { ButtonComp, CanvasComp, ColComp, ContainerComp, InputComp, LinkComp, RowComp, SelectComp } from "./CustomTempComp";
+import { ButtonComp, CanvasComp, ColComp, ContainerComp, extendedStyleManager, InputComp, LinkComp, RowComp, SelectComp } from "./CustomTempComp";
 import { TPL_LANGS } from "../config/tpl-lang";
 
 interface Props {
@@ -33,7 +33,7 @@ export default function (props: Props) {
         let locale = 'en'
         if (chrome.i18n) {
             const lang = chrome.i18n.getUILanguage()
-            if (lang === 'zh_CN'||lang === 'zh_TW') {
+            if (lang === 'zh_CN' || lang === 'zh_TW') {
                 locale = 'zh'
             }
         }
@@ -136,14 +136,14 @@ export default function (props: Props) {
             traitManager: {
                 appendTo: trait,
             },
-            selectorManager:{
-                appendTo:classes
+            selectorManager: {
+                appendTo: classes
             },
             layerManager: {
                 appendTo: layers,
             },
-            assetManager:{
-                assets:[
+            assetManager: {
+                assets: [
                     ComUtils.getResourceUrl('/logo.png'),
                     ComUtils.getResourceUrl('/icons/save.svg'),
                     ComUtils.getResourceUrl('/icons/blockly_36.png'),
@@ -175,6 +175,8 @@ export default function (props: Props) {
         })
 
         editor.I18n.addMessages(TPL_LANGS)
+
+        extendedStyleManager(editor)
     }
 
     const saveCode = () => {

@@ -1,3 +1,4 @@
+import { ComUtils } from "@/utils/Com";
 import { Editor } from "grapesjs";
 
 export const ContainerComp = (edt: Editor) => {
@@ -118,7 +119,8 @@ export const InputComp = (edt: Editor) => {
                     type: 'text',
                     value: '123',
                     onchange: 'SD_eventDispatch(event)',
-                    'data-script-dog-func': ''
+                    'data-script-dog-func': '',
+                    'data-script-dog-args': ''
                 },
                 traits: [
                     {
@@ -138,6 +140,7 @@ export const InputComp = (edt: Editor) => {
                         ]
                     },
                     { type: 'string', name: 'data-script-dog-func' },
+                    { type: 'string', name: 'data-script-dog-args' },
                 ],
             },
         }
@@ -180,10 +183,12 @@ export const SelectComp = (edt: Editor) => {
                     `,
                 attributes: {
                     onchange: 'SD_eventDispatch(event)',
-                    'data-script-dog-func': ''
+                    'data-script-dog-func': '',
+                    'data-script-dog-args': ''
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
+                    { type: 'string', name: 'data-script-dog-args' },
                 ],
             },
         }
@@ -203,12 +208,101 @@ export const ButtonComp = (edt: Editor) => {
                     `,
                 attributes: {
                     onclick: 'SD_eventDispatch(event)',
-                    'data-script-dog-func': ''
+                    'data-script-dog-func': '',
+                    'data-script-dog-args': ''
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
+                    { type: 'string', name: 'data-script-dog-args' },
                 ],
             },
         }
     })
 };
+
+
+export const extendedStyleManager = (editor: Editor) => {
+    editor.StyleManager.addSector('advanced', {
+        name: ComUtils.tr('advanced'),
+        open: true,
+        properties: [
+            {
+                name: 'overflow-x',
+                type: 'select',
+                default: 'auto',
+                options: [
+                    { id: 'unset', label: 'unset' },
+                    { id: 'hidden', label: 'hidden' },
+                    { id: 'auto', label: 'auto' },
+                    { id: 'visible', label: 'visible' },
+                    { id: 'scroll', label: 'scroll' },
+                ],
+            },
+            {
+                name: 'overflow-y',
+                type: 'select',
+                default: 'auto',
+                options: [
+                    { id: 'unset', label: 'unset' },
+                    { id: 'hidden', label: 'hidden' },
+                    { id: 'auto', label: 'auto' },
+                    { id: 'visible', label: 'visible' },
+                    { id: 'scroll', label: 'scroll' },
+                ],
+            },
+            {
+                name: 'text-wrap-mode',
+                type: 'select',
+                default: 'wrap',
+                options: [
+                    { id: 'nowrap', label: 'nowrap' },
+                    { id: 'wrap', label: 'wrap' },
+                    { id: 'unset', label: 'unset' }
+                ],
+            },
+            {
+                name: 'text-overflow',
+                type: 'select',
+                default: 'unset',
+                options: [
+                    { id: 'clip', label: 'clip' },
+                    { id: 'ellipsis', label: 'ellipsis' },
+                    { id: 'unset', label: 'unset' }
+                ],
+            },
+            {
+                name: 'min-width',
+                type: 'number',
+                default: '',
+                unit: 'px',
+                units:['px','%','rem','em','vw','vh'],
+            },
+            {
+                name: 'max-width',
+                type: 'number',
+                default: '',
+                unit: 'px',
+                units:['px','%','rem','em','vw','vh'],
+            },
+            {
+                name: 'min-height',
+                type: 'number',
+                default: '',
+                unit: 'px',
+                units:['px','%','rem','em','vw','vh'],
+            },
+            {
+                name: 'max-height',
+                type: 'number',
+                default: '',
+                unit: 'px',
+                units:['px','%','rem','em','vw','vh'],
+            },
+            {
+                name:'aspect-ratio',
+                type: 'string',
+                default: 'auto',
+            }
+        ]
+    }, { at: 0 });
+}

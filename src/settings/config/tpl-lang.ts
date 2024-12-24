@@ -7,6 +7,7 @@ export const TPL_LANGS = {
                     type: "类型",
                     onClick: "点击事件",
                     'data-script-dog-func': "脚本狗事件",
+                    'data-script-dog-args': "脚本狗参数"
                 },
                 options: {
                     type: {
@@ -40,6 +41,7 @@ export const TPL_LANGS = {
                 type: "type",
                 onClick: "onClick",
                 'data-script-dog-func': "script dog event",
+                'data-script-dog-args': "script dog args"
             },
             options: {
                 type: {

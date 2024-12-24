@@ -1,152 +1,155 @@
 {
-    "app_name":{
-        "message":"脚本狗"
+    "app_name": {
+        "message": "脚本狗"
     },
-    "description":{
-        "message":"可视化用户脚本运行入口"
+    "description": {
+        "message": "可视化用户脚本运行入口"
     },
-    "no_data":{
-        "message":"暂无数据"
+    "no_data": {
+        "message": "暂无数据"
     },
-    "download":{
-        "message":"下载"
+    "download": {
+        "message": "下载"
     },
-    "copy":{
-        "message":"复制"
+    "copy": {
+        "message": "复制"
     },
-    "close":{
-        "message":"关闭"
+    "close": {
+        "message": "关闭"
     },
-    "scripts":{
-        "message":"脚本"
+    "scripts": {
+        "message": "脚本"
     },
-    "home":{
-        "message":"主页"
+    "home": {
+        "message": "主页"
     },
-    "editor":{
-        "message":"编辑器"
+    "editor": {
+        "message": "编辑器"
     },
-    "name":{
-        "message":"名称"
+    "name": {
+        "message": "名称"
     },
-    "matches":{
-        "message":"匹配"
+    "matches": {
+        "message": "匹配"
     },
-    "installTime":{
-        "message":"安装时间"
+    "installTime": {
+        "message": "安装时间"
     },
-    "updateTime":{
-        "message":"更新时间"
+    "updateTime": {
+        "message": "更新时间"
     },
-    "author":{
-        "message":"作者"
+    "author": {
+        "message": "作者"
     },
-    "size":{
-        "message":"大小"
+    "size": {
+        "message": "大小"
     },
-    "version":{
-        "message":"版本"
+    "version": {
+        "message": "版本"
     },
-    "enabled":{
-        "message":"启用"
+    "enabled": {
+        "message": "启用"
     },
-    "opreation":{
-        "message":"操作"
+    "opreation": {
+        "message": "操作"
     },
-    "save":{
-        "message":"保存"
+    "save": {
+        "message": "保存"
     },
-    "save_as":{
-        "message":"另存为"
+    "save_as": {
+        "message": "另存为"
     },
-    "import":{
-        "message":"导入"
+    "import": {
+        "message": "导入"
     },
-    "text_code":{
-        "message":"文本编码"
+    "text_code": {
+        "message": "文本编码"
     },
-    "edit":{
-        "message":"编辑"
+    "edit": {
+        "message": "编辑"
     },
-    "delete":{
-        "message":"删除"
+    "delete": {
+        "message": "删除"
     },
-    "code":{
-        "message":"编码"
+    "code": {
+        "message": "编码"
     },
-    "cancel":{
-        "message":"取消"
+    "cancel": {
+        "message": "取消"
     },
-    "blockly":{
-        "message":"blockly"
+    "blockly": {
+        "message": "blockly"
     },
-    "new_project":{
-        "message":"新建项目"
+    "new_project": {
+        "message": "新建项目"
     },
-    "edit_project":{
-        "message":"编辑项目"
+    "edit_project": {
+        "message": "编辑项目"
     },
-    "warning":{
-        "message":"警告"
+    "warning": {
+        "message": "警告"
     },
-    "delete_warn_msg":{
-        "message":"是否确实要删除此项目？"
+    "delete_warn_msg": {
+        "message": "是否确实要删除此项目？"
     },
-    "key":{
-        "message":"键"
+    "key": {
+        "message": "键"
     },
-    "template":{
-        "message":"模板"
+    "template": {
+        "message": "模板"
     },
-    "document_start":{
-        "message":"文档开始"
+    "document_start": {
+        "message": "文档开始"
     },
-    "document_end":{
-        "message":"文档结束"
+    "document_end": {
+        "message": "文档结束"
     },
-    "document_idle":{
-        "message":"文档空闲"
+    "document_idle": {
+        "message": "文档空闲"
     },
-    "runAt":{
-        "message":"运行时机"
+    "runAt": {
+        "message": "运行时机"
     },
-    "save_success":{
-        "message":"保存成功"
+    "save_success": {
+        "message": "保存成功"
     },
-    "save_fail":{
-        "message":"保存失败"
+    "save_fail": {
+        "message": "保存失败"
     },
-    "show_run_logo":{
-        "message":"显示运行图标"
+    "show_run_logo": {
+        "message": "显示运行图标"
     },
-    "use_gm":{
-        "message":"使用GM模块(篡改猴,暴力猴)"
+    "use_gm": {
+        "message": "使用GM模块(篡改猴,暴力猴)"
     },
-    "use_dog":{
-        "message":"使用脚本狗模块"
+    "use_dog": {
+        "message": "使用脚本狗模块"
     },
-    "import_fail":{
-        "message":"导入失败"
+    "import_fail": {
+        "message": "导入失败"
     },
-    "import_success":{
-        "message":"导入成功"
+    "import_success": {
+        "message": "导入成功"
     },
-    "import_project":{
-        "message":"导入项目"
+    "import_project": {
+        "message": "导入项目"
     },
-    "project_description":{
-        "message":"描述"
+    "project_description": {
+        "message": "描述"
     },
-    "selector":{
-        "message":"选择器"
+    "selector": {
+        "message": "选择器"
     },
-    "style":{
-        "message":"样式"
+    "style": {
+        "message": "样式"
     },
-    "trait":{
-        "message":"特性"
+    "trait": {
+        "message": "特性"
     },
-    "layer":{
-        "message":"层"
+    "layer": {
+        "message": "层"
+    },
+    "advanced": {
+        "message": "高级"
     }
 }
