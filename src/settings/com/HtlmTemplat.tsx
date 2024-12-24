@@ -195,7 +195,7 @@ export default function (props: Props) {
     })
 
     return <div class="fixed top-0 left-0 w-full h-full z-50 bg-[rgba(0,0,0,0.4)] p-8">
-        <div class="bg-[#303030] border border-[#5e5e5e] rounded-lg w-full h-full flex gap-1">
+        <div class="bg-[#303030] border border-[#5e5e5e] rounded-lg w-full h-full flex gap-1 pb-[3rem]">
             <div ref={blcok} class="w-[10%] h-full overflow-y-auto">
 
             </div>

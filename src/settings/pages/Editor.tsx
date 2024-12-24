@@ -3,7 +3,7 @@ import * as zh_hant from 'blockly/msg/zh-hant';
 import * as en from 'blockly/msg/en';
 import { CustomBlocks } from '../blocks';
 import * as Blockly from 'blockly/core';
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
 import DarkTheme from '@blockly/theme-dark';
 import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
@@ -17,6 +17,8 @@ import { TextEditorConfig } from '../config/text-editor';
 import { MessageBox } from '@/utils/messagebox';
 import { BrowserUtils } from '@/utils/browser';
 import { ChromeClient } from '@/utils/chrome-client';
+import { setTitle } from "@/store/tabs";
+
 enum EditorType {
     Blockly,
     Text
@@ -195,6 +197,10 @@ export default function () {
         }
     }
 
+    createEffect(() => {
+        setTitle(source()?.name || 'untitled')
+    })
+
     onMount(async () => {
         Blockly.setLocale(en as any);
         await CustomBlocks.setCustonLocale('en');
@@ -217,6 +223,7 @@ export default function () {
     })
 
     onCleanup(() => {
+        setTitle('')
         clearEditor()
     })
     return <div class='w-full h-full relative'>
