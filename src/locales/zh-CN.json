@@ -331,5 +331,19 @@
     "list_th":"个",
     "list_indexof":"查找子项",
     "list_position":"位置",
-    "variables_is_invalid":"变量是否无效"
+    "variables_is_invalid":"变量是否无效",
+    "set_timeout_wait":"延迟",
+    "set_timeout_ms":"毫秒",
+    "set_interval_wait":"间隔",
+    "set_interval_repeat":"重复",
+    "clear_timeout":"清除延迟函数",
+    "clear_interval":"清除间隔函数",
+    "code_comment":"代码注释",
+    "code_block":"代码块",
+    "create_resource":"创建资源",
+    "resource_type":"资源类型",
+    "media":"媒体",
+    "stylesheet":"样式表",
+    "other":"其他",
+    "script":"脚本"
 }

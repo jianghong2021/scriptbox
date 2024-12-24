@@ -1,6 +1,7 @@
 import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 export namespace Dog {
     const blocks = [
         {
@@ -90,7 +91,6 @@ export namespace Dog {
             ],
             "nextStatement": null,
             "previousStatement": null,
-            "output": "Object",
             "inputsInline": true,
             "colour": 360
         },
@@ -105,6 +105,36 @@ export namespace Dog {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
+            "colour": 360
+        },
+        {
+            "key": "create_resource",
+            "message0": "%{create_resource} \n %{resource_name} %1 %{element_href} %2 %{type} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "name",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "url",
+                    "check": "String"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{image}", "image"],
+                        ["%{canvas}", "canvas"],
+                        ["%{media}", "media"],
+                        ["%{stylesheet}", "stylesheet"],
+                        ["%{other}", "other"],
+                        ["%{script}", "script"],
+                    ]
+                },
+            ],
             "output": "Object",
             "inputsInline": true,
             "colour": 360
@@ -208,20 +238,6 @@ export namespace Dog {
         return netBlocks
     }
 
-    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string | undefined = undefined
-        try {
-            val = generator.statementToCode(block, name).trim();
-        } catch (error) {
-            try {
-                val = generator.valueToCode(block, name, 0);
-            } catch (error) {
-                val = undefined
-            }
-        }
-        return val
-    }
-
     function initGenerator() {
         javascriptGenerator.forBlock['net_request'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const method = block.getFieldValue('method')
@@ -265,6 +281,16 @@ export namespace Dog {
                 throw new Error(block.id);
             }
             return `Dog.downloadAll(${resources})`;
+        }
+
+        javascriptGenerator.forBlock['create_resource'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const name = getValue(block, generator, 'name')
+            const url = getValue(block, generator, 'url')
+            const type = getValue(block, generator, 'type')
+            if (!name || !url || !type) {
+                throw new Error(block.id);
+            }
+            return `{name: ${name}, url: ${url}, type: '${type}'}`;
         }
 
         javascriptGenerator.forBlock['find_resources'] = function () {

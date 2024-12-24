@@ -331,5 +331,19 @@
     "list_th": "th",
     "list_indexof": "Find Subitem",
     "list_position": "Position",
-    "variables_is_invalid": "Is Variable Invalid"
+    "variables_is_invalid": "Is Variable Invalid",
+    "set_timeout_wait": "Delay",
+    "set_timeout_ms": "Millisecond",
+    "set_interval_wait": "Interval",
+    "set_interval_repeat": "Repeat",
+    "clear_timeout": "Clear delay function",
+    "clear_interval": "Clear interval function",
+    "code_comment": "Code comment",
+    "code_block": "Code block",
+    "create_resource": "Create resource",
+    "resource_type": "Resource type",
+    "media": "Media",
+    "stylesheet": "Stylesheet",
+    "other": "Other",
+    "script": "Script"
 }

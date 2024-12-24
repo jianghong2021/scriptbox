@@ -331,5 +331,19 @@
     "list_th": "個",
     "list_indexof": "查找子項",
     "list_position": "位置",
-    "variables_is_invalid": "變量是否無效"
+    "variables_is_invalid": "變量是否無效",
+    "set_timeout_wait": "延遲",
+    "set_timeout_ms": "毫秒",
+    "set_interval_wait": "間隔",
+    "set_interval_repeat": "重複",
+    "clear_timeout": "清除延遲函數",
+    "clear_interval": "清除間隔函數",
+    "code_comment": "代碼註釋",
+    "code_block": "代碼塊",
+    "create_resource": "創建資源",
+    "resource_type": "資源類型",
+    "media": "媒體",
+    "stylesheet": "樣式表",
+    "other": "其他",
+    "script": "腳本"
 }

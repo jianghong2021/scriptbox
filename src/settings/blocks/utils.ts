@@ -1,8 +1,30 @@
 import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 export namespace Utils {
     const blocks = [
+        {
+            'key': 'code_comment',
+            'message0': '%{code_comment} %1',
+            'args0': [
+                {
+                    'type': 'field_input',
+                    'name': 'VALUE',
+                    'text': 'Code Comment'
+                },
+            ],
+            'message1': '%{code_block} %1',
+            'args1': [
+                {
+                    'type': 'input_statement',
+                    'name': 'DO0',
+                },
+            ],
+            'previousStatement': null,
+            'nextStatement': null,
+            'colour': 45
+        },
         {
             "key": "await_time",
             "message0": "%{await_time} %1 %{milliseconds}",
@@ -247,7 +269,7 @@ export namespace Utils {
             ],
             "nextStatement": null,
             "previousStatement": null,
-            "output": ["Number","Object","String","Function"],
+            "output": ["Number", "Object", "String", "Function"],
             "inputsInline": true,
             "colour": 200
         },
@@ -290,6 +312,80 @@ export namespace Utils {
             "inputsInline": true,
             "colour": 200
         },
+        {
+            'key': 'set_timeout',
+            'message0': '%{set_timeout_wait} %1 %{set_timeout_ms}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'TIME',
+                    'check': 'Number',
+                },
+            ],
+            'message1': '%{do} %1',
+            'args1': [
+                {
+                    'type': 'input_statement',
+                    'name': 'DO0',
+                },
+            ],
+            'previousStatement': null,
+            'nextStatement': null,
+            "output": "Timeout",
+            'colour': 200
+        },
+        {
+            "key": "clear_timeout",
+            "message0": "%{clear_timeout} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                    "check": "Timeout"
+                }
+            ],
+            'previousStatement': null,
+            'nextStatement': null,
+            "inputsInline": true,
+            "colour": 200
+        },
+        {
+            'key': 'set_interval',
+            'message0': '%{set_interval_wait} %1 %{set_timeout_ms}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'TIME',
+                    'check': 'Number',
+                },
+            ],
+            'message1': '%{set_interval_repeat}%{do} %1',
+            'args1': [
+                {
+                    'type': 'input_statement',
+                    'name': 'DO0',
+                },
+            ],
+            'previousStatement': null,
+            'nextStatement': null,
+            "output": "Interval",
+            'colour': 200
+        },
+        {
+            "key": "clear_interval",
+            "message0": "%{clear_interval} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                    "check": "Interval"
+                }
+            ],
+            'previousStatement': null,
+            'nextStatement': null,
+            "inputsInline": true,
+            "colour": 200
+        },
     ]
     export function init() {
         initGenerator()
@@ -318,21 +414,21 @@ export namespace Utils {
         return netBlocks
     }
 
-    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string | undefined = undefined
-        try {
-            val = generator.statementToCode(block, name).trim();
-        } catch (error) {
-            try {
-                val = generator.valueToCode(block, name, 0).trim();
-            } catch (error) {
-                val = undefined
-            }
-        }
-        return val
-    }
-
     function initGenerator() {
+        javascriptGenerator.forBlock['code_comment'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const body = block.getInputTargetBlock('DO0');
+            let VALUE = getValue(block, generator, 'VALUE')
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            if (!VALUE) {
+                VALUE = 'Code Comment'
+            }
+            return `/* ${VALUE} */\n${lines}\n`;
+        }
+
         javascriptGenerator.forBlock['await_time'] = function (block: Blockly.Block, _generator: JavascriptGenerator) {
             const time = block.getFieldValue('time');
             return `await new Promise(resolve => setTimeout(resolve, ${time}));\n`;
@@ -473,6 +569,50 @@ export namespace Utils {
                 throw new Error(block.id);
             }
             return `Reflect.ownKeys(${obj})`;
+        }
+
+        javascriptGenerator.forBlock['set_timeout'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const body = block.getInputTargetBlock('DO0');
+            const TIME = getValue(block, generator, 'TIME')
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            if (!TIME) {
+                throw new Error(block.id);
+            }
+            return `setTimeout(() => {\n${lines}\n}, ${TIME})`;
+        }
+
+        javascriptGenerator.forBlock['clear_timeout'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `clearTimeout(${VALUE})`;
+        }
+
+        javascriptGenerator.forBlock['set_interval'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const body = block.getInputTargetBlock('DO0');
+            const TIME = getValue(block, generator, 'TIME')
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            if (!TIME) {
+                throw new Error(block.id);
+            }
+            return `setInterval(() => {\n${lines}\n}, ${TIME})`;
+        }
+
+        javascriptGenerator.forBlock['clear_interval'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `clearInterval(${VALUE})`;
         }
     }
 }
