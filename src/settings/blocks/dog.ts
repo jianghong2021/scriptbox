@@ -141,7 +141,21 @@ export namespace Dog {
         },
         {
             "key": "find_resources",
-            "message0": "%{from} %{page} %{find_resources}",
+            "message0": "%{from} %{page} %{find_resources} %1",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{image}", "image"],
+                        ["%{canvas}", "canvas"],
+                        ["%{media}", "media"],
+                        ["%{stylesheet}", "stylesheet"],
+                        ["%{other}", "other"],
+                        ["%{script}", "script"],
+                    ]
+                },
+            ],
             "output": "Promise",
             "inputsInline": true,
             "colour": 360
@@ -207,6 +221,22 @@ export namespace Dog {
                 }
             ],
             "output": "String",
+            "colour": 360
+        },
+        {
+            "key": "open_file",
+            "message0": "%1",
+            "args0": [
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{open_file}", "false"],
+                        ["%{open_file_text}", "true"],
+                    ]
+                },
+            ],
+            "output": "Promise",
             "colour": 360
         },
     ]
@@ -293,8 +323,9 @@ export namespace Dog {
             return `{name: ${name}, url: ${url}, type: '${type}'}`;
         }
 
-        javascriptGenerator.forBlock['find_resources'] = function () {
-            return `Dog.findResources()`;
+        javascriptGenerator.forBlock['find_resources'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const type = getValue(block, generator, 'type')
+            return `Dog.findResources(${type ? ('"' + type + '"') : 'undefined'})`;
         }
 
         javascriptGenerator.forBlock['dog_set_cache'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -327,6 +358,11 @@ export namespace Dog {
                 throw new Error(block.id);
             }
             return `get_${key}(${args || '{}'})`
+        }
+
+        javascriptGenerator.forBlock['open_file'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const args = getValue(block, generator, 'type');
+            return `Dog.openFile(${args})`
         }
     }
 }

@@ -4,7 +4,7 @@ import * as Blockly from 'blockly/core';
 import { WorkspaceSvg } from "blockly/core";
 import { getValue } from "./com";
 
-export namespace Maths {
+export namespace Numbers {
     const blocks = [
         {
             'key': 'math_number',
@@ -159,6 +159,60 @@ export namespace Maths {
             'tooltip': '%{BKY_MATH_RANDOM_FLOAT_TOOLTIP}',
             'helpUrl': '%{BKY_MATH_RANDOM_FLOAT_HELPURL}',
         },
+        {
+            'key': 'date_object',
+            'message0': '%{date_object}',
+            'output': 'Date',
+            'style': 'math_blocks',
+        },
+        {
+            'key': 'date_timestamp',
+            'message0': '%{date_timestamp}',
+            'output': 'Number',
+            'style': 'math_blocks',
+        },
+        {
+            'key': 'date_object_new',
+            'message0': '%{from} %1 %{date_object_new}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': ['Number', 'String'],
+                },
+            ],
+            'output': 'Date',
+            'style': 'math_blocks',
+        },
+        {
+            'key': 'date_object_get',
+            'message0': '%{from} %1 %2',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'Date',
+                },
+                {
+                    'type': 'field_dropdown',
+                    'name': 'GET',
+                    'options': [
+                        ['%{date_get_timestamp}', 'getTime'],
+                        ['%{date_get_year}', 'getFullYear'],
+                        ['%{date_get_month}', 'getMonth'],
+                        ['%{date_get_date}', 'getDate'],
+                        ['%{date_get_day}', 'getDay'],
+                        ['%{date_get_hour}', 'getHours'],
+                        ['%{date_get_minute}', 'getMinutes'],
+                        ['%{date_get_second}', 'getSeconds'],
+                        ['%{date_get_millisecond}', 'getMilliseconds'],
+                    ],
+                },
+            ],
+            'output': 'Number',
+            'style': 'math_blocks',
+        },
+
     ]
     export function init() {
         initGenerator()
@@ -189,7 +243,7 @@ export namespace Maths {
     export function getTools() {
         const colorsBlocks = {
             kind: 'category',
-            name: Blockly.Msg['math'],
+            name: Blockly.Msg['numbers'],
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {
@@ -290,5 +344,29 @@ export namespace Maths {
             }
         }
 
+        javascriptGenerator.forBlock['date_object'] = function () {
+            return '(new Date())';
+        }
+
+        javascriptGenerator.forBlock['date_timestamp'] = function () {
+            return 'Date.now()';
+        }
+
+        javascriptGenerator.forBlock['date_object_new'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            return `(new Date(${VALUE}))`;
+        }
+
+        javascriptGenerator.forBlock['date_object_get'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const GET = getValue(block, generator, 'GET')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.${GET}()`;
+        }
     }
 }

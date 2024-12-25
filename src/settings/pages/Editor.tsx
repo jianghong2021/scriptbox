@@ -189,7 +189,6 @@ export default function () {
             data.size = encoder.encode(data.code + data.source).length
             setSource(data)
             ProjectService.save(data)
-            await ComUtils.callChromeMethod('updateScripts', {})
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)

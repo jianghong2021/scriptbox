@@ -10,7 +10,7 @@ import { WebCanvas } from './canvas';
 import { Variables } from './variables';
 import { Loops } from './loops';
 import { Logic } from './logic';
-import { Maths } from './maths';
+import { Numbers } from './numbers';
 import { Texts } from './texts';
 
 export namespace CustomBlocks {
@@ -19,7 +19,7 @@ export namespace CustomBlocks {
         Loops.init()
         Variables.init()
         Lists.init()
-        Maths.init()
+        Numbers.init()
         Texts.init()
         Dom.init()
         Colors.init()
@@ -36,7 +36,7 @@ export namespace CustomBlocks {
             Logic.getTools(),
             Loops.getTools(),
             Lists.getTools(),
-            Maths.getTools(),
+            Numbers.getTools(),
             Texts.getTools(),
             Colors.getTools(),
             Utils.getTools(),

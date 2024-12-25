@@ -10,6 +10,7 @@ import Templat from "../com/Templat"
 import { BrowserUtils } from "@/utils/browser"
 import { StrUtils } from "@/utils/str"
 
+const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
 const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
@@ -138,8 +139,6 @@ export default function () {
             setProjects(ar)
             await ProjectService.saveAll(ar)
             closePopup()
-
-            await ComUtils.callChromeMethod('updateScripts', {})
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)
@@ -211,10 +210,18 @@ export default function () {
             setIsImporting(true)
             editPopup(obj)
         } catch (error) {
-            importGM(txt).catch(()=>{
+            importGM(txt).catch(() => {
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }
+    }
+
+    const refreshProject = () => {
+        ComUtils.callChromeMethod('updateScripts', {}).then(() => {
+            MessageBox.success(ComUtils.tr('refresh_success'))
+        }).catch(() => {
+            MessageBox.error(ComUtils.tr('refresh_fail'))
+        })
     }
 
     onMount(() => {
@@ -222,6 +229,9 @@ export default function () {
     })
     return <div class="px-5 pb-5">
         <div class="flex justify-end items-center gap-3 py-4">
+            <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
+                <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
+            </button>
             <button title={ComUtils.tr('import')} onclick={importProject}>
                 <img class='w-6 h-6' src={importIcon} alt="importIcon" />
             </button>
@@ -310,7 +320,7 @@ export default function () {
                     <p class="text-[#999]">
                         {ComUtils.tr('project_description')}
                     </p>
-                    <textarea class="w-full" rows={4} value={form().description||'-'} onchange={(e) => setFormValue('description', e.target.value)} />
+                    <textarea class="w-full" rows={4} value={form().description || '-'} onchange={(e) => setFormValue('description', e.target.value)} />
                 </div>
                 <div>
                     <p class="text-[#999]">

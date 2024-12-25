@@ -151,5 +151,14 @@
     },
     "advanced": {
         "message": "Advanced"
+    },
+    "refresh": {
+        "message": "Refresh"
+    },
+    "refresh_success":{
+        "message":"Refresh successful"
+    },
+    "refresh_fail":{
+        "message":"Refresh failed"
     }
 }

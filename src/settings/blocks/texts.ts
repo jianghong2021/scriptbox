@@ -102,22 +102,108 @@ export namespace Texts {
             'key': 'text_charAt',
             'message0': '%{BKY_TEXT_CHARAT_TITLE}',
             'args0': [
-              {
-                'type': 'input_value',
-                'name': 'VALUE',
-                'check': 'String',
-              },
-              {
-                'type': 'input_value',
-                'name': 'WHERE',
-                'check': 'Number',
-              },
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'WHERE',
+                    'check': 'Number',
+                },
             ],
             'output': 'String',
             'style': 'text_blocks',
             'helpUrl': '%{BKY_TEXT_CHARAT_HELPURL}',
             'inputsInline': true,
-          },
+        },
+        {
+            'key': 'text_includes',
+            'message0': '%1 %{text_includes} %2',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'WHERE',
+                    'check': 'String',
+                },
+            ],
+            'output': 'Boolean',
+            'style': 'text_blocks',
+            'inputsInline': true,
+        },
+        {
+            'key': 'text_replace',
+            'message0': '%{from} %1 %{text_replace_find} %2 %{text_replace} %3',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'WHERE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'VAR',
+                    'check': 'String',
+                },
+            ],
+            'output': 'String',
+            'style': 'text_blocks',
+            'inputsInline': true,
+        },
+        {
+            'key': 'text_split',
+            'message0': '%{use} %1 %{text_split} %2',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'WHERE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+            ],
+            'output': 'Array',
+            'style': 'text_blocks',
+            'inputsInline': true,
+        },
+        {
+            'key': 'text_substring',
+            'message0': '%{text_substring} %1 %{from} %2 %{to} %3',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'START',
+                    'check': 'Number',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'END',
+                    'check': 'Number',
+                },
+            ],
+            'output': 'String',
+            'style': 'text_blocks',
+            'inputsInline': true,
+        },
     ]
     export function init() {
         initGenerator()
@@ -214,9 +300,9 @@ export namespace Texts {
         if (!VALUE || !FIND || !END) {
             throw new Error(block.id)
         };
-        if(END === 'FIRST') {
+        if (END === 'FIRST') {
             return `${VALUE}.indexOf(${FIND})`;
-        }else{
+        } else {
             return `${VALUE}.lastIndexOf(${FIND})`;
         }
     }
@@ -228,5 +314,43 @@ export namespace Texts {
             throw new Error(block.id)
         };
         return `${VALUE}.charAt(${WHERE})`;
+    }
+
+    javascriptGenerator.forBlock['text_includes'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const WHERE = getValue(block, generator, 'WHERE')
+        if (!VALUE || !WHERE) {
+            throw new Error(block.id)
+        };
+        return `${VALUE}.includes(${WHERE})`;
+    }
+
+    javascriptGenerator.forBlock['text_replace'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const WHERE = getValue(block, generator, 'WHERE')
+        const VAR = getValue(block, generator, 'VAR') || ''
+        if (!VALUE || !WHERE) {
+            throw new Error(block.id)
+        };
+        return `${VALUE}.replace(${WHERE},${VAR})`;
+    }
+
+    javascriptGenerator.forBlock['text_split'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const WHERE = getValue(block, generator, 'WHERE')
+        if (!VALUE || !WHERE) {
+            throw new Error(block.id)
+        };
+        return `${VALUE}.split(${WHERE})`;
+    }
+
+    javascriptGenerator.forBlock['text_substring'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const START = getValue(block, generator, 'START')
+        const END = getValue(block, generator, 'END') || ''
+        if (!VALUE || !START || !END) {
+            throw new Error(block.id)
+        };
+        return `${VALUE}.substring(${START},${END})`;
     }
 }

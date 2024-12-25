@@ -413,6 +413,71 @@ export namespace Utils {
             "inputsInline": true,
             "colour": 200
         },
+        {
+            "key": "location_get",
+            "message0": "%{location_get} %1",
+            "args0": [
+                {
+                    'type': 'field_dropdown',
+                    'name': 'GET',
+                    'options': [
+                        ['%{location_get_hash}', 'hash'],
+                        ['%{location_get_search}', 'search'],
+                        ['%{location_get_host}', 'host'],
+                        ['%{location_get_hostname}', 'hostname'],
+                        ['%{location_get_port}', 'port'],
+                        ['%{location_get_pathname}', 'pathname'],
+                        ['%{location_get_protocol}', 'protocol'],
+                        ['%{location_get_origin}', 'origin'],
+                        ['%{location_get_href}', 'href'],
+                        ['%{location_reload}', 'reload'],
+                    ],
+                },
+            ],
+            "output": ["String", "Number", "Function"],
+            'previousStatement': null,
+            'nextStatement': null,
+            "inputsInline": true,
+            "colour": 200
+        },
+        {
+            "key": "navigator_get",
+            "message0": "%{navigator_get} %1",
+            "args0": [
+                {
+                    'type': 'field_dropdown',
+                    'name': 'GET',
+                    'options': [
+                        ['%{location_get_appName}', 'appName'],
+                        ['%{location_get_appCodeName}', 'appCodeName'],
+                        ['%{location_get_appVersion}', 'appVersion'],
+                        ['%{location_get_platform}', 'platform'],
+                        ['%{location_get_userAgent}', 'userAgent'],
+                        ['%{location_get_language}', 'language'],
+                        ['%{location_get_languages}', 'languages'],
+                    ],
+                },
+            ],
+            "output": ["String", "Number", "Array"],
+            'previousStatement': null,
+            'nextStatement': null,
+            "inputsInline": true,
+            "colour": 200
+        },
+        {
+            "key": "object_to_url",
+            "message0": "%{from} %1 %{object_to_url}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "OBJ",
+                    "check": "Object"
+                }
+            ],
+            "output": "String",
+            "inputsInline": true,
+            "colour": 200
+        },
     ]
     export function init() {
         initGenerator()
@@ -656,6 +721,30 @@ export namespace Utils {
                 throw new Error(block.id);
             }
             return `clearInterval(${VALUE})`;
+        }
+
+        javascriptGenerator.forBlock['location_get'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const GET = getValue(block, generator, 'GET')
+            if (!GET) {
+                throw new Error(block.id);
+            }
+            return `location.${GET}`;
+        }
+
+        javascriptGenerator.forBlock['navigator_get'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const GET = getValue(block, generator, 'GET')
+            if (!GET) {
+                throw new Error(block.id);
+            }
+            return `navigator.${GET}`;
+        }
+
+        javascriptGenerator.forBlock['object_to_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const OBJ = getValue(block, generator, 'OBJ')
+            if (!OBJ) {
+                throw new Error(block.id);
+            }
+            return `URL.createObjectURL(${OBJ})`;
         }
     }
 }

@@ -91,8 +91,12 @@ export async function downloadAll(ar: ResourceInfo[]) {
     callChromeMethod('downloadFile', ar)
 }
 
-export async function findResources() {
-    return BrowserUtils.getResources()
+export async function findResources(t?:ResourceInfoType) {
+    return BrowserUtils.getResources(t)
+}
+
+export function openFile(text = false) {
+    return BrowserUtils.openFile(text)
 }
 
 export const GlobalMap: { [key: string]: any } = {}

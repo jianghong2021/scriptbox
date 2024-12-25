@@ -58,8 +58,7 @@ export namespace Variables {
             "args0": [
                 {
                     "type": "input_value",
-                    "name": "value",
-                    "check": "String",
+                    "name": "value"
                 },
                 {
                     "type": "field_input",

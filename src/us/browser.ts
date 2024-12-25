@@ -8,7 +8,45 @@ export namespace BrowserUtils {
             return ''
         }
     }
-    export async function getResources() {
+    export function getResourceSuffix(res: ResourceInfo) {
+        if (res.type === 'canvas') {
+            return '.png'
+        } else if (res.type === 'image') {
+            if (res.name.includes('.jpg') || res.name.includes('.jpeg')) {
+                return '.jpg'
+            } else if (res.name.includes('svg')) {
+                return '.svg'
+            } else {
+                return '.png'
+            }
+        } else if (res.type === 'media') {
+            const matchAudio = res.name.match(/.(mp3|wav|ogg|m4a|aac)/)
+            const matchVideo = res.name.match(/.(mp4|webm)/)
+            if (matchAudio) {
+                return matchAudio[0]
+            } else if (matchVideo) {
+                return matchVideo[0]
+            } else {
+                return '.mp4'
+            }
+        } else if (res.type === 'script') {
+            return '.js'
+        } else if (res.type === 'stylesheet') {
+            return '.css'
+        } else if (res.type === 'font') {
+            return '.ttf'
+        } else if (res.type === '3dmodle') {
+            const match = res.name.match(/.(glb|gltf|fbx|obj|stl|ply|dae)/)
+            if (match) {
+                return match[0]
+            } else {
+                return '.glb'
+            }
+        } else {
+            return ''
+        }
+    }
+    export async function getResources(t?:ResourceInfoType) {
         const res: ResourceInfo[] = []
         //img
         const imgs = document.getElementsByTagName('img')
@@ -68,7 +106,7 @@ export namespace BrowserUtils {
         //audio
         const audio = document.getElementsByTagName('audio')
         const audioRes: ResourceInfo[] = Array.from(audio).map((item) => {
-            const res: ResourceInfo =  {
+            const res: ResourceInfo = {
                 name: StrUtils.getNameFromUrl(item.src),
                 url: item.src,
                 type: 'media',
@@ -89,6 +127,38 @@ export namespace BrowserUtils {
         const temp = new Set(urls)
         const newres = Array.from(temp).map(url => res.find(item => item.url === url))
 
-        return newres
+        return newres.map(item => {
+            if (item) {
+                item.name += getResourceSuffix(item)
+            }
+            return item
+        }).filter(item => item && (t ? item.type === t : true))
+    }
+
+    export async function openFile(text = false): Promise<File | string | undefined> {
+        return new Promise((resolve) => {
+            const input = document.createElement('input');
+            input.style.display = 'none';
+            input.type = 'file';
+            document.body.appendChild(input);
+            input.onchange = () => {
+                const file = input.files?.[0];
+                if (!file) {
+                    input.remove();
+                    resolve(undefined);
+                    return;
+                }
+                if (!text) {
+                    resolve(file)
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resolve(reader.result as string);
+                };
+                reader.readAsText(file);
+                input.remove();
+            };
+            input.click();
+        })
     }
 }

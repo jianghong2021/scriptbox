@@ -5,7 +5,7 @@ export namespace Dom {
     const blocks = [
         {
             "key": "element_attribute",
-            "message0": "%{element_attribute} %1",
+            "message0": "%1",
             "args0": [
                 {
                     "type": "field_dropdown",
@@ -92,7 +92,7 @@ export namespace Dom {
         },
         {
             "key": "attribute_selector",
-            "message0": "%{attribute_selector} %1 = %2",
+            "message0": "%{when} %{element} %1 = %2",
             "args0": [
                 {
                     "type": "input_value",
@@ -169,6 +169,12 @@ export namespace Dom {
             "colour": 100
         },
         {
+            "key": "element_title",
+            "message0": "%{element_page_title}",
+            "output": "String",
+            "colour": 100
+        },
+        {
             "key": "element_body",
             "message0": "%{element_body}",
             "output": "element",
@@ -216,7 +222,7 @@ export namespace Dom {
         },
         {
             "key": "element_type",
-            "message0": "%{element_type} %1",
+            "message0": "%1",
             "args0": [
                 {
                     "type": "field_dropdown",
@@ -301,7 +307,7 @@ export namespace Dom {
         },
         {
             "key": "dom_size",
-            "message0": "%{dom_size} \n %{size_value} %1 %{size_unit} %2",
+            "message0": "%1 %2",
             "args0": [
                 {
                     "type": "field_number",
@@ -313,11 +319,11 @@ export namespace Dom {
                     "type": "field_dropdown",
                     "name": "unit",
                     "options": [
-                        ["%{px}", "px"],
-                        ["%{em}", "em"],
-                        ["%{rem}", "rem"],
-                        ["%{vw}", "vw"],
-                        ["%{vh}", "vh"],
+                        ["px", "px"],
+                        ["em", "em"],
+                        ["rem", "rem"],
+                        ["vw", "vw"],
+                        ["vh", "vh"],
                         ["%", "%"]
                     ]
                 }
@@ -647,6 +653,8 @@ export namespace Dom {
                     "type": "field_dropdown",
                     "name": "event",
                     "options": [
+                        ["%{event_change}", "change"],
+                        ["%{event_input}", "input"],
                         ["%{event_focus}", "focus"],
                         ["%{event_blur}", "blur"],
                         ["%{event_click}", "click"],
@@ -1061,6 +1069,10 @@ export namespace Dom {
 
         javascriptGenerator.forBlock['element_body'] = function () {
             return `document.body`
+        }
+
+        javascriptGenerator.forBlock['element_title'] = function () {
+            return `document.title`
         }
     }
 

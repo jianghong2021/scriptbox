@@ -151,5 +151,14 @@
     },
     "advanced": {
         "message": "高级"
+    },
+    "refresh": {
+        "message": "刷新"
+    },
+    "refresh_success":{
+        "message":"刷新成功"
+    },
+    "refresh_fail":{
+        "message":"刷新失败"
     }
 }
