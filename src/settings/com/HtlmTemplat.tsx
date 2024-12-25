@@ -81,7 +81,7 @@ export default function (props: Props) {
                         id: 'image',
                         label: getHtmlICon('img'),
                         select: true,
-                        content: { type: 'image' },
+                        content: { type: 'myImage' },
                         activate: true,
                     },
                     {

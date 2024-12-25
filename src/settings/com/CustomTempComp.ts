@@ -221,7 +221,7 @@ export const ButtonComp = (edt: Editor) => {
 };
 
 export const ImageComp = (edt: Editor) => {
-    edt.DomComponents.addType('image', {
+    edt.DomComponents.addType('myImage', {
         isComponent: (el) => el.tagName === 'IMG',
         model: {
             defaults: {
@@ -231,13 +231,17 @@ export const ImageComp = (edt: Editor) => {
                 attributes: {
                     onclick: 'SD_eventDispatch(event)',
                     'data-script-dog-func': '',
-                    'data-script-dog-args': ''
+                    'data-script-dog-args': '',
+                    src: ComUtils.getResourceUrl('/logo.png')
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'src' },
                 ],
+            },
+            updated(property, value, prevValue) {
+                console.log('Local hook: model.updated', 'property', property, 'value', value, 'prevValue', prevValue);
             },
         }
     })
