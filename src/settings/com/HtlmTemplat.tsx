@@ -4,7 +4,7 @@ import 'grapesjs/dist/css/grapes.min.css';
 import grapesjs, { Editor } from 'grapesjs';
 import zh from 'grapesjs/locale/zh';
 import '@/assets/css/template.css'
-import { ButtonComp, CanvasComp, ColComp, ContainerComp, extendedStyleManager, InputComp, LinkComp, RowComp, SelectComp } from "./CustomTempComp";
+import { ButtonComp, CanvasComp, ColComp, ContainerComp, extendedStyleManager, ImageComp, InputComp, LinkComp, RowComp, SelectComp } from "./CustomTempComp";
 import { TPL_LANGS } from "../config/tpl-lang";
 
 interface Props {
@@ -61,6 +61,7 @@ export default function (props: Props) {
                 SelectComp,
                 InputComp,
                 ButtonComp,
+                ImageComp,
             ],
             blockManager: {
                 appendTo: blcok,

@@ -220,6 +220,29 @@ export const ButtonComp = (edt: Editor) => {
     })
 };
 
+export const ImageComp = (edt: Editor) => {
+    edt.DomComponents.addType('image', {
+        isComponent: (el) => el.tagName === 'IMG',
+        model: {
+            defaults: {
+                tagName: 'img',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    onclick: 'SD_eventDispatch(event)',
+                    'data-script-dog-func': '',
+                    'data-script-dog-args': ''
+                },
+                traits: [
+                    { type: 'string', name: 'data-script-dog-func' },
+                    { type: 'string', name: 'data-script-dog-args' },
+                    { type: 'string', name: 'src' },
+                ],
+            },
+        }
+    })
+};
+
 
 export const extendedStyleManager = (editor: Editor) => {
     editor.StyleManager.addSector('advanced', {
