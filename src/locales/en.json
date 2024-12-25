@@ -391,5 +391,9 @@
     "element_page_title": "Page title",
     "object_to_url":"Object to URL",
     "open_file":"Open file",
-    "open_file_text":"Open text file"
+    "open_file_text":"Open text file",
+    "shadow_element":"Shadow element",
+    "shadow_element_tips":"Element will be detached from the document flow, if it is opened, it can be accessed externally",
+    "shadow_open":"Open",
+    "shadow_close":"Close"
 }

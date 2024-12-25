@@ -364,6 +364,18 @@ export const extendedStyleManager = (editor: Editor) => {
                     { id: 'not-allowed', label: 'not-allowed' },
                 ],
             },
+            {
+                name: 'object-fit',
+                type: 'select',
+                default: 'unset',
+                options: [
+                    { id: 'contain', label: 'contain' },
+                    { id: 'cover', label: 'cover' },
+                    { id: 'fill', label: 'fill' },
+                    { id: 'none', label: 'none' },
+                    { id: 'unset', label: 'unset' },
+                ],
+            },
         ]
     }, { at: 0 });
 }

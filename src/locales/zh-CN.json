@@ -391,5 +391,9 @@
     "element_page_title":"网页标题",
     "object_to_url":"对象转URL",
     "open_file":"打开文件",
-    "open_file_text":"打开文本文件"
+    "open_file_text":"打开文本文件",
+    "shadow_element":"影子元素",
+    "shadow_element_tips":"元素将脱离文档流，如果公开，则可以外部访问",
+    "shadow_open":"公开",
+    "shadow_close":"关闭"
 }

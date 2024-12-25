@@ -1,6 +1,7 @@
 import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 export namespace Dom {
     const blocks = [
         {
@@ -281,6 +282,28 @@ export namespace Dom {
                 }
             ],
             "output": "element",
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 100
+        },
+        {
+            "key": "set_shadow_element",
+            "message0": "%{set} %1 %{to} %2 %{shadow_element}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "open",
+                    "options": [
+                        ["%{shadow_open}", "open"],
+                        ["%{shadow_close}", "close"]
+                    ]
+                }
+            ],
             "nextStatement": null,
             "previousStatement": null,
             "colour": 100
@@ -830,24 +853,6 @@ export namespace Dom {
         return domBlocks
     }
 
-    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string | undefined = undefined
-        try {
-            val = generator.statementToCode(block, name).trim();
-        } catch (error) {
-            try {
-                val = generator.valueToCode(block, name, 0).trim();
-            } catch (error) {
-                try {
-                    val = block.getFieldValue(name);
-                } catch (error) {
-                    val = undefined
-                }
-            }
-        }
-        return val
-    }
-
     function initGenerator() {
         javascriptGenerator.forBlock['element_style'] = function (block: Blockly.Block) {
             return block.getFieldValue('value');
@@ -870,7 +875,7 @@ export namespace Dom {
             const element = getValue(block, generator, 'element');
             const show = getValue(block, generator, 'show');
             if (!element) throw new Error(block.id);
-            return `${element}.style.display = "${show==='TRUE' ? 'block' : 'none'}";`;
+            return `${element}.style.display = "${show === 'TRUE' ? 'block' : 'none'}";`;
         }
         javascriptGenerator.forBlock['show_element_with_var'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = getValue(block, generator, 'element');
@@ -880,7 +885,7 @@ export namespace Dom {
         }
         javascriptGenerator.forBlock['get_element_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const val = getValue(block, generator, 'condition');
-            if(!val) throw new Error(block.id);
+            if (!val) throw new Error(block.id);
             return `document.querySelectorAll(${val?.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -920,6 +925,15 @@ export namespace Dom {
                 throw new Error(block.id);
             }
             return `document.createElement(${element})`
+        }
+
+        javascriptGenerator.forBlock['set_shadow_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = getValue(block, generator, 'value');
+            const open = getValue(block, generator, 'open');
+            if (!element) {
+                throw new Error(block.id);
+            }
+            return `${element}.attachShadow({mode: "${open}"})`
         }
 
         javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
