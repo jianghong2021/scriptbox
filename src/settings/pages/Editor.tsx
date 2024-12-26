@@ -18,6 +18,7 @@ import { MessageBox } from '@/utils/messagebox';
 import { BrowserUtils } from '@/utils/browser';
 import { ChromeClient } from '@/utils/chrome-client';
 import { setTitle } from "@/store/tabs";
+import '@/assets/css/editor.css'
 
 enum EditorType {
     Blockly,
@@ -235,8 +236,8 @@ export default function () {
         setTitle('')
         clearEditor()
     })
-    return <div class='w-full h-full relative'>
-        <div class="absolute z-[999] top-0 right-0 flex items-center gap-2 p-4">
+    return <div class='w-full h-full relative overflow-hidden'>
+        <div class="toolbar absolute z-[999] top-0 right-0 flex items-center justify-end gap-2 p-2">
             <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
                 <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
             </button>
@@ -258,6 +259,6 @@ export default function () {
                 <img class='w-6 h-6' src={saveAsIcon} alt="saveAsIcon" />
             </button>
         </div>
-        <div ref={box} class='w-full h-full'></div>
+        <div ref={box} class='h-full w-full overflow-y-auto'></div>
     </div>
 }

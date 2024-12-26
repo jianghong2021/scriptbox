@@ -272,7 +272,7 @@ export namespace Texts {
             if (!VAR || !TEXT) {
                 throw new Error(block.id)
             };
-            return `${VAR} += ${TEXT}`;
+            return `${VAR} += ${TEXT};`;
         }
 
     }

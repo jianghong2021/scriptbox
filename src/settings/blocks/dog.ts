@@ -302,7 +302,10 @@ export namespace Dog {
             if (!url) {
                 throw new Error(block.id);
             }
-            return `Dog.download(${url}, ${fileName || 'undefined'})`;
+            if(block.outputConnection?.targetBlock()){
+                return `Dog.download(${url}, ${fileName || 'undefined'})`;
+            }
+            return `Dog.download(${url}, ${fileName || 'undefined'});\n`;
         }
 
         javascriptGenerator.forBlock['download_all'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -310,7 +313,10 @@ export namespace Dog {
             if (!resources) {
                 throw new Error(block.id);
             }
-            return `Dog.downloadAll(${resources})`;
+            if(block.outputConnection?.targetBlock()){
+                return `Dog.downloadAll(${resources})`;
+            }
+            return `Dog.downloadAll(${resources});\n`;
         }
 
         javascriptGenerator.forBlock['create_resource'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -348,7 +354,7 @@ export namespace Dog {
             if (!key) {
                 throw new Error(block.id);
             }
-            return `Dog.deleteValue(${key})`;
+            return `Dog.deleteValue(${key});\n`;
         }
 
         javascriptGenerator.forBlock['get_template'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

@@ -215,8 +215,6 @@ export namespace Utils {
                 }
             ],
             "output": "String",
-            "nextStatement": null,
-            "previousStatement": null,
             "colour": 200
         },
         {
@@ -546,7 +544,7 @@ export namespace Utils {
             if (!key) {
                 throw new Error(block.id);
             }
-            return `localStorage.removeItem(${key})`;
+            return `localStorage.removeItem(${key});\n`;
         }
         javascriptGenerator.forBlock['serialize_data'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const value = getValue(block, generator, 'value');
@@ -570,7 +568,10 @@ export namespace Utils {
             if (!value) {
                 throw new Error(block.id);
             }
-            return `window.open(${value}, '${name}') `;
+            if(block.outputConnection?.targetBlock()) {
+                return `window.open(${value}, '${name}')`;
+            }
+            return `window.open(${value}, '${name}');\n`;
         }
         javascriptGenerator.forBlock['close_tab'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const tab = getValue(block, generator, 'tab')?.trim();
@@ -613,7 +614,7 @@ export namespace Utils {
             if (!value) {
                 throw new Error(block.id);
             }
-            return `window.prompt(${value});\n`;
+            return `window.prompt(${value})`;
         }
 
         javascriptGenerator.forBlock['to_base64'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -690,7 +691,10 @@ export namespace Utils {
             if (!TIME) {
                 throw new Error(block.id);
             }
-            return `setTimeout(() => {\n${lines}\n}, ${TIME})`;
+            if(block.outputConnection?.targetBlock()) {
+                return `setTimeout(() => {\n${lines}\n}, ${TIME})`;
+            }
+            return `setTimeout(() => {\n${lines}\n}, ${TIME});\n`;
         }
 
         javascriptGenerator.forBlock['clear_timeout'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -698,7 +702,7 @@ export namespace Utils {
             if (!VALUE) {
                 throw new Error(block.id);
             }
-            return `clearTimeout(${VALUE})`;
+            return `clearTimeout(${VALUE});`;
         }
 
         javascriptGenerator.forBlock['set_interval'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -712,7 +716,10 @@ export namespace Utils {
             if (!TIME) {
                 throw new Error(block.id);
             }
-            return `setInterval(() => {\n${lines}\n}, ${TIME})`;
+            if(block.outputConnection?.targetBlock()) {
+                return `setInterval(() => {\n${lines}\n}, ${TIME})`;
+            }
+            return `setInterval(() => {\n${lines}\n}, ${TIME});`;
         }
 
         javascriptGenerator.forBlock['clear_interval'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -720,7 +727,7 @@ export namespace Utils {
             if (!VALUE) {
                 throw new Error(block.id);
             }
-            return `clearInterval(${VALUE})`;
+            return `clearInterval(${VALUE});`;
         }
 
         javascriptGenerator.forBlock['location_get'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

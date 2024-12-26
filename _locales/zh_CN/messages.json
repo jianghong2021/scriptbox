@@ -160,5 +160,8 @@
     },
     "refresh_fail":{
         "message":"刷新失败"
+    },
+    "editing": {
+        "message": "正在编辑"
     }
 }

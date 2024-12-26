@@ -1,7 +1,8 @@
-import { For } from "solid-js"
+import { For, Show } from "solid-js"
 import { menus } from "../config/menus"
 import { useNavigate } from "@solidjs/router";
 import { currPath, setCurrPath, title } from "@/store/tabs";
+import { ComUtils } from "@/utils/Com";
 export default function () {
 
     const navigate = useNavigate()
@@ -22,9 +23,16 @@ export default function () {
             </For>
         </div>
         <div class="flex items-center justify-center ">
-            <span class="font-bold text-[#607D8B] whitespace-nowrap overflow-hidden text-ellipsis">
-                {title()}
-            </span>
+            <p class="whitespace-nowrap overflow-hidden text-ellipsis">
+                <Show when={currPath() === '/editor'} fallback={<span>{title()}</span>}>
+                    <span class="text-[#8d9091] mr-1">
+                        {ComUtils.tr('editing')}
+                    </span>
+                    <span>
+                        [ {title()} ]
+                    </span>
+                </Show>
+            </p>
         </div>
         <div>
 

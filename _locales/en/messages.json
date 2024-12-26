@@ -160,5 +160,8 @@
     },
     "refresh_fail":{
         "message":"Refresh failed"
+    },
+    "editing": {
+        "message": "Editing"
     }
 }

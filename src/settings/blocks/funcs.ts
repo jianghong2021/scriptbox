@@ -202,7 +202,10 @@ export namespace Funcs {
             if (!func) {
                 throw new Error(block.id);
             }
-            return `${func.replace(/['"]/g, '')}(...${args || '[]'})`;
+            if(block.outputConnection?.targetBlock()) {
+                return `${func.replace(/['"]/g, '')}(...${args || '[]'})`;
+            }
+            return `${func.replace(/['"]/g, '')}(...${args || '[]'});`;
         }
     }
 }
