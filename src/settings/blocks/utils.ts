@@ -621,7 +621,7 @@ export namespace Utils {
             if (!value) {
                 throw new Error(block.id);
             }
-            return `atob(${value})`;
+            return `btoa(${value})`;
         }
 
         javascriptGenerator.forBlock['from_base64'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -629,7 +629,7 @@ export namespace Utils {
             if (!value) {
                 throw new Error(block.id);
             }
-            return `btoa(${value})`;
+            return `atob(${value})`;
         }
 
         javascriptGenerator.forBlock['url_encode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

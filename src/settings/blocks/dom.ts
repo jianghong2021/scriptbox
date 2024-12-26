@@ -904,6 +904,9 @@ export namespace Dom {
             if (!element || !attribute) {
                 throw new Error(block.id);
             }
+            if (attribute === 'innerHTML' || attribute === 'innerText') {
+                return `(${element}.shadowRoot||${element}).${attribute} = ${value};\n`
+            }
             return `${element}.${attribute} = ${value};\n`
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
@@ -933,7 +936,7 @@ export namespace Dom {
             if (!element) {
                 throw new Error(block.id);
             }
-            return `${element}.attachShadow({mode: "${open}"})`
+            return `${element}.attachShadow({mode: "${open}"});\n${element}.setAttribute('data-shadow-root', 'true');\n`
         }
 
         javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -942,7 +945,7 @@ export namespace Dom {
             if (!father || !child) {
                 throw new Error(block.id);
             }
-            return `${father}.appendChild(${child});\n`
+            return `(${father}.shadowRoot||${father}).appendChild(${child});\n`
         }
 
         javascriptGenerator.forBlock['dom_size'] = function (block: Blockly.Block) {

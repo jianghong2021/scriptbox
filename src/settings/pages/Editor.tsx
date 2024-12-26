@@ -23,6 +23,8 @@ enum EditorType {
     Blockly,
     Text
 }
+
+const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
 const textIcon = ComUtils.getResourceUrl('/icons/obj.svg')
@@ -196,6 +198,14 @@ export default function () {
         }
     }
 
+    const refreshProject = () => {
+        ComUtils.callChromeMethod('updateScripts', {}).then(() => {
+            MessageBox.success(ComUtils.tr('refresh_success'))
+        }).catch(() => {
+            MessageBox.error(ComUtils.tr('refresh_fail'))
+        })
+    }
+
     createEffect(() => {
         setTitle(source()?.name || 'untitled')
     })
@@ -206,16 +216,16 @@ export default function () {
         if (chrome.i18n) {
             const lang = chrome.i18n.getUILanguage()
             console.log('lang', lang)
-            if(lang==='zh-CN'){
+            if (lang === 'zh-CN') {
                 Blockly.setLocale(zh as any);
                 await CustomBlocks.setCustonLocale('zh-CN');
-            }else if(lang==='zh-TW'){
+            } else if (lang === 'zh-TW') {
                 Blockly.setLocale(zh_hant as any);
                 await CustomBlocks.setCustonLocale('zh-TW');
             }
-           
+
         }
-        
+
         CustomBlocks.init()
         await initBlocklyEditor()
         await loadSource()
@@ -227,6 +237,9 @@ export default function () {
     })
     return <div class='w-full h-full relative'>
         <div class="absolute z-[999] top-0 right-0 flex items-center gap-2 p-4">
+            <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
+                <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
+            </button>
             <Show when={editorType() === EditorType.Blockly}>
                 <button title={ComUtils.tr('import')} onclick={importCode}>
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />

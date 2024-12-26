@@ -56,3 +56,11 @@ export function getResourceSuffix(res: ResourceInfo) {
         return ''
     }
 }
+
+export async function awaitTime(time: number) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(true)
+        }, time)
+    })
+}

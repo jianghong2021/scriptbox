@@ -118,9 +118,9 @@ export const InputComp = (edt: Editor) => {
                 attributes: {
                     type: 'text',
                     value: '123',
-                    onchange: 'SD_eventDispatch(event)',
                     'data-script-dog-func': '',
-                    'data-script-dog-args': ''
+                    'data-script-dog-args': '',
+                    title:''
                 },
                 traits: [
                     {
@@ -141,6 +141,7 @@ export const InputComp = (edt: Editor) => {
                     },
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
+                    { type: 'string', name: 'title' },
                 ],
             },
         }
@@ -182,13 +183,14 @@ export const SelectComp = (edt: Editor) => {
                         <option value="2">option-2</option>
                     `,
                 attributes: {
-                    onchange: 'SD_eventDispatch(event)',
                     'data-script-dog-func': '',
-                    'data-script-dog-args': ''
+                    'data-script-dog-args': '',
+                    title: ''
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
+                    { type: 'string', name: 'title' },
                 ],
             },
         }
@@ -207,13 +209,14 @@ export const ButtonComp = (edt: Editor) => {
                         <span>button</span>
                     `,
                 attributes: {
-                    onclick: 'SD_eventDispatch(event)',
                     'data-script-dog-func': '',
-                    'data-script-dog-args': ''
+                    'data-script-dog-args': '',
+                    title: ''
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
+                    { type: 'string', name: 'title' },
                 ],
             },
         }
@@ -229,15 +232,16 @@ export const ImageComp = (edt: Editor) => {
                 droppable: true,
                 draggable: '*',
                 attributes: {
-                    onclick: 'SD_eventDispatch(event)',
                     'data-script-dog-func': '',
                     'data-script-dog-args': '',
+                    title: '',
                     src: ComUtils.getResourceUrl('/logo.png')
                 },
                 traits: [
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'src' },
+                    { type: 'string', name: 'title' },
                 ],
             },
             updated(property, value, prevValue) {

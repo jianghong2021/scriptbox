@@ -1,5 +1,5 @@
 import { BrowserUtils } from "./browser"
-import { callChromeMethod } from "./com"
+import { awaitTime, callChromeMethod } from "./com"
 //resourc
 export function getResourceUrl(path: string) {
     return callChromeMethod<string>('getResourceUrl', { path })
@@ -91,7 +91,7 @@ export async function downloadAll(ar: ResourceInfo[]) {
     callChromeMethod('downloadFile', ar)
 }
 
-export async function findResources(t?:ResourceInfoType) {
+export async function findResources(t?: ResourceInfoType) {
     return BrowserUtils.getResources(t)
 }
 
@@ -102,22 +102,79 @@ export function openFile(text = false) {
 export const GlobalMap: { [key: string]: any } = {}
 
 export const EVENTS_PREFIX = 'script-dog-'
+
+function callGlobalFunc(key: string, data: any) {
+    if (typeof GlobalMap[key] === 'function') {
+        GlobalMap[key](data)
+    }
+}
+
+function registerEls(els: NodeListOf<Element>) {
+    for (const el of els) {
+        if (!(el instanceof HTMLElement)) {
+            continue
+        }
+        const func = el.getAttribute(`data-${EVENTS_PREFIX}func`)
+        if (!func) {
+            continue
+        }
+        let args: any = el.getAttribute(`data-${EVENTS_PREFIX}args`)
+        if (el.tagName === 'INPUT') {
+            const input = el as HTMLInputElement
+            if (input.type === 'button') {
+                input.onclick = () => {
+                    callGlobalFunc(func, input.value)
+                }
+            } else {
+                if (!args) {
+                    if (input.type === 'checkbox') {
+                        args = input.checked
+                    } else if (input.type === 'file') {
+                        args = input.files
+                    } else {
+                        args = input.value
+                    }
+                }
+                input.onchange = () => {
+                    callGlobalFunc(func, args)
+                }
+            }
+
+        } else if (el.tagName === 'SELECT') {
+            const select = el as HTMLSelectElement
+            if (!args) {
+                args = select.value
+            }
+            select.onchange = () => {
+                callGlobalFunc(func, args)
+            }
+        } else {
+            el.onclick = () => {
+                callGlobalFunc(func, args || el)
+            }
+        }
+    }
+}
+
 /**
  * 注册事件以调用全局函数
  */
-function registerEvents() {
-    window.addEventListener('message', async (e) => {
-        const { data } = e
-        if (!data || !data.type) {
-            return
+export async function registerEvents() {
+    await awaitTime(700)
+    const els = document.querySelectorAll(`[data-${EVENTS_PREFIX}func]`)
+    registerEls(els)
+
+    const shadows = document.querySelectorAll(`[data-shadow-root]`)
+    for (const el of shadows) {
+        const shadowRoot = el.shadowRoot
+        if (!shadowRoot) {
+            continue
         }
-        const eveKey = String(data.type).replace(EVENTS_PREFIX, '')
-        if (typeof GlobalMap[eveKey] === 'function') {
-            GlobalMap[eveKey](data.data)
-        }
-    })
+        const shadowEls = shadowRoot.querySelectorAll(`[data-${EVENTS_PREFIX}func]`)
+        registerEls(shadowEls)
+    }
 }
 
 export async function init() {
-    registerEvents()
+    console.log('script dog init')
 }

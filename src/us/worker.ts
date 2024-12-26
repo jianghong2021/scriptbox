@@ -44,7 +44,8 @@ export class UserScriptWorker {
     private getTemplates(templates: { [key: string]: string }) {
         const ar: string[] = []
         for (const key in templates) {
-            const code = `const get_${key} = (args={}) => {return \`${templates[key]}\`}`
+            const eventDispatch = `Dog.registerEvents();`
+            const code = `const get_${key} = (args={}) => {${eventDispatch}\n return \`${templates[key]}\`}`
             ar.push(code)
         }
         return ar
@@ -90,24 +91,7 @@ export class UserScriptWorker {
         return `${module.join(';')}${script.code}\n main();`
 
     }
-    private eventDispatch(e: Event) {
-        const target = e.currentTarget as HTMLElement
-        if (!target) {
-            return
-        }
-        const func = target.getAttribute('data-script-dog-func')
-        if (!func) {
-            return
-        }
-        const args = target.getAttribute('data-script-dog-args')
-        window.postMessage({ type: `script-dog-${func}`, data: args }, '*')
-    }
-    private getGlobalFunc() {
-        const ar = [
-            `function ${UserScriptWorker.GLOBAL_FUNC_PREFIX}` + this.eventDispatch.toString(),
-        ]
-        return ar.join('\n')
-    }
+
     /**
      * 注册或更新用户脚本
      * @returns 
@@ -143,17 +127,6 @@ export class UserScriptWorker {
                 } else if (scripts[i].code && scripts[i].enabled) {
                     //首次注册
                     await chrome.userScripts.register([
-                        {
-                            id: UserScriptWorker.MAIN_SCRIPT_PREFIX + sid,
-                            matches: scripts[i].matches,
-                            runAt: 'document_start',
-                            world: 'MAIN',
-                            js: [
-                                {
-                                    code: this.getGlobalFunc()
-                                }
-                            ]
-                        },
                         {
                             id: sid,
                             matches: scripts[i].matches,
