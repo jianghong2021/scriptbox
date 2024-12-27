@@ -85,6 +85,8 @@ export namespace Funcs {
                 },
             ],
             "output": null,
+            "nextStatement": null,
+            "previousStatement": null,
             "colour": 260
         },
         {
