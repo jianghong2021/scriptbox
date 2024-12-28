@@ -14,7 +14,7 @@ export default function (props: any) {
 
     return <div class="page w-full h-screen">
         <div class="py-2 px-5 flex items-center justify-between " classList={{ 'bg-[#a72b04]': !isDev() }}>
-            <Show when={!isDev()}>
+            <Show when={!isDev()} fallback={<span>&nbsp;</span>}>
                 <strong>
                     {ComUtils.tr('need_dev_mode')}
                 </strong>
