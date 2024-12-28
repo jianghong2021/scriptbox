@@ -15,7 +15,7 @@ export class ChromeWorker {
         chrome.userScripts.configureWorld({
             messaging: true
         });
-        
+
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
@@ -36,7 +36,7 @@ export class ChromeWorker {
         })
     }
 
-    
+
 
     async openSettings() {
         chrome.tabs.query({}, async function (tabs) {
@@ -125,12 +125,20 @@ export class ChromeWorker {
         return res
     }
 
-    async _updateScripts(){
+    async _updateScripts() {
         await this.userWorker.registOrUpdateScripts()
         return ChromeWorker.getChromeResponse(true, undefined)
     }
 
     async _version() {
         return ChromeWorker.getChromeResponse(true, chrome.runtime.getManifest().version)
+    }
+
+    async _isDev() {
+        try {
+            return ChromeWorker.getChromeResponse(true, chrome.userScripts !== undefined)
+        } catch (error) {
+            return ChromeWorker.getChromeResponse(true, false)
+        }
     }
 }

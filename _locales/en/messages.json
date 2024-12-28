@@ -163,5 +163,8 @@
     },
     "editing": {
         "message": "Editing"
+    },
+    "need_dev_mode":{
+        "message":"Need to open developer mode"
     }
 }

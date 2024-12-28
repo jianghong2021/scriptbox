@@ -1,16 +1,31 @@
 import { ComUtils } from "@/utils/Com"
 import PageTab from "./PageTab"
-import { createSignal } from "solid-js"
+import { createSignal, Show } from "solid-js"
 export default function (props: any) {
     const [version, setVersion] = createSignal('0.0.1')
-    ComUtils.callChromeMethod<string>('version',{}).then((res) => setVersion(res))
+    const [isDev, setIsDev] = createSignal(true)
+
+    ComUtils.callChromeMethod<string>('version', {})
+        .then((res) => setVersion(res))
+
+    ComUtils.callChromeMethod<boolean>('isDev', {})
+        .then((res) => setIsDev(res))
+        .catch(() => setIsDev(false))
+
     return <div class="page w-full h-screen">
-        <h3 class=" font-bold mb-2 pt-2 px-5 flex items-center justify-end gap-2">
-            <img class="w-6 h-6" src={ComUtils.getResourceUrl('/logo.png')} alt="logo" />
-            <span>
-            {ComUtils.tr('app_name')} v{version()}
-            </span>
-        </h3>
+        <div class="py-2 px-5 flex items-center justify-between " classList={{ 'bg-[#a72b04]': !isDev() }}>
+            <Show when={!isDev()}>
+                <strong>
+                    {ComUtils.tr('need_dev_mode')}
+                </strong>
+            </Show>
+            <h3 class=" font-bold flex items-center gap-2">
+                <img class="w-6 h-6" src={ComUtils.getResourceUrl('/logo.png')} alt="logo" />
+                <span>
+                    {ComUtils.tr('app_name')} v{version()}
+                </span>
+            </h3>
+        </div>
         <PageTab />
         <div class="content">
             {props.children}

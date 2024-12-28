@@ -163,5 +163,8 @@
     },
     "editing": {
         "message": "正在编辑"
+    },
+    "need_dev_mode":{
+        "message":"需要开启开发者模式"
     }
 }
