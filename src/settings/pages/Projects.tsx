@@ -43,6 +43,7 @@ export default function () {
         enabled: true,
         source: "",
         runAt: 'document_idle',
+        showRunLogo: true,
         useGM: false,
         useDog: true,
         templates: {}
@@ -74,6 +75,7 @@ export default function () {
             version: "1.0.0",
             enabled: true,
             runAt: 'document_idle',
+            showRunLogo: true,
             useDog: true,
             useGM: false,
             templates: {}
@@ -187,6 +189,7 @@ export default function () {
             installTime: Date.now(),
             author: meta.author,
             version: meta.version,
+            showRunLogo: true,
             enabled: true,
             useDog: false,
             useGM: true,

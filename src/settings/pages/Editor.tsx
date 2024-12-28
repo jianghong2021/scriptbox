@@ -165,6 +165,7 @@ export default function () {
                 enabled: true,
                 useDog: true,
                 useGM: false,
+                showRunLogo: true,
                 runAt: 'document_idle',
                 templates: {}
             }

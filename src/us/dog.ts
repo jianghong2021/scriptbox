@@ -23,7 +23,36 @@ export async function showRunLogo() {
         box.shadowRoot?.appendChild(style)
         box.shadowRoot?.appendChild(button)
         button.onclick = () => {
+            if(state.move) {
+                return
+            }
             callChromeMethod('openSettings', undefined)
+        }
+        const btnRect = button.getBoundingClientRect()
+        const state = {
+            down: false,
+            move: false
+        }
+        const onmouseup = () => {
+            state.down = false
+            document.removeEventListener('mousemove', onmousemove)
+            document.removeEventListener('mouseup', onmouseup)
+        }
+        const onmousemove = (e: MouseEvent) => {
+            if (!state.down) {
+                return
+            }
+            state.move = true
+            button.style.left = `${e.clientX - btnRect.width / 2}px`
+            button.style.top = `${e.clientY - btnRect.height / 2}px`
+        }
+        button.onmousedown = (e:MouseEvent) => {
+            e.preventDefault()
+            e.stopPropagation()
+            state.move = false
+            state.down = true
+            document.addEventListener('mousemove', onmousemove)
+            document.addEventListener('mouseup', onmouseup)
         }
 
     } else {
