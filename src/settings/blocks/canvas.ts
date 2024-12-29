@@ -498,6 +498,28 @@ export namespace WebCanvas {
             return `${ctx}.fill();`;
         }
 
+        javascriptGenerator.forBlock['set_fill_style'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const color = getValue(block, generator, 'color');
+            if (!ctx || !color) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.fillStyle = '${color}';`;
+        }
+
+        javascriptGenerator.forBlock['ctx_arc'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            const radius = getValue(block, generator, 'radius');
+            const startAngle = getValue(block, generator, 'startAngle');
+            const endAngle = getValue(block, generator, 'endAngle');
+            if (!ctx || !x || !y || !radius || !startAngle || !endAngle) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.arc(${x}, ${y}, ${radius}, ${startAngle}, ${endAngle});`;
+        }
+
         javascriptGenerator.forBlock['ctx_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');

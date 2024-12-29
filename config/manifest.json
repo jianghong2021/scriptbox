@@ -9,7 +9,8 @@
     "userScripts",
     "storage",
     "tabs",
-    "notifications"
+    "notifications",
+    "desktopCapture"
   ],
   "default_locale": "en",
   "options_page": "settings/index.html",

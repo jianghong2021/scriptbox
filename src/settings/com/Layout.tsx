@@ -12,12 +12,15 @@ export default function (props: any) {
         .then((res) => setIsDev(res))
         .catch(() => setIsDev(false))
 
+    const goExtensions = () => {
+        ComUtils.callChromeMethod('openTab',{ url: 'chrome://extensions/' })
+    }
     return <div class="page w-full h-screen">
         <div class="py-2 px-5 flex items-center justify-between " classList={{ 'bg-[#a72b04]': !isDev() }}>
             <Show when={!isDev()} fallback={<span>&nbsp;</span>}>
-                <strong>
+                <button onclick={goExtensions}>
                     {ComUtils.tr('need_dev_mode')}
-                </strong>
+                </button>
             </Show>
             <h3 class=" font-bold flex items-center gap-2">
                 <img class="w-6 h-6" src={ComUtils.getResourceUrl('/logo.png')} alt="logo" />

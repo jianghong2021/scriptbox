@@ -23,7 +23,7 @@ export async function showRunLogo() {
         box.shadowRoot?.appendChild(style)
         box.shadowRoot?.appendChild(button)
         button.onclick = () => {
-            if(state.move) {
+            if (state.move) {
                 return
             }
             callChromeMethod('openSettings', undefined)
@@ -46,7 +46,7 @@ export async function showRunLogo() {
             button.style.left = `${e.clientX - btnRect.width / 2}px`
             button.style.top = `${e.clientY - btnRect.height / 2}px`
         }
-        button.onmousedown = (e:MouseEvent) => {
+        button.onmousedown = (e: MouseEvent) => {
             e.preventDefault()
             e.stopPropagation()
             state.move = false
@@ -126,6 +126,14 @@ export async function findResources(t?: ResourceInfoType) {
 
 export function openFile(text = false) {
     return BrowserUtils.openFile(text)
+}
+
+export function desktopCapture(sources: string[]) {
+    return callChromeMethod('desktopCapture', sources)
+}
+
+export function cancelDesktopCapture(desktopMediaRequestId: number) {
+    return callChromeMethod('cancelDesktopCapture', desktopMediaRequestId)
 }
 
 export const GlobalMap: { [key: string]: any } = {}

@@ -12,6 +12,8 @@ import { Loops } from './loops';
 import { Logic } from './logic';
 import { Numbers } from './numbers';
 import { Texts } from './texts';
+import { Medias } from './medias';
+import { Runtims } from './runtimes';
 
 export namespace CustomBlocks {
     export function init() {
@@ -21,11 +23,13 @@ export namespace CustomBlocks {
         Lists.init()
         Numbers.init()
         Texts.init()
+        Runtims.init()
         Dom.init()
         Colors.init()
         Dog.init()
         Funcs.init()
         Utils.init()
+        Medias.init()
         WebCanvas.init()
         registerFieldColour()
     }
@@ -38,11 +42,13 @@ export namespace CustomBlocks {
             Lists.getTools(),
             Numbers.getTools(),
             Texts.getTools(),
+            Runtims.getTools(),
             Colors.getTools(),
             Utils.getTools(),
             Variables.getTools(),
             Dom.getTools(),
             WebCanvas.getTools(),
+            Medias.getTools(),
             Dog.getTools(),
             Funcs.getTools()
         ])

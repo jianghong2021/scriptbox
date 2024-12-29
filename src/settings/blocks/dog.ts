@@ -239,6 +239,68 @@ export namespace Dog {
             "output": "Promise",
             "colour": 360
         },
+        {
+            "key": "desktop_capture",
+            "message0": "%{desktop_capture} \n %{desktop_capture_screen} %1 %{desktop_capture_window} %2 %{desktop_capture_tab} %3 %{desktop_capture_audio} %4",
+            "args0": [
+                {
+                    "type": "field_checkbox",
+                    "name": "screen",
+                    "checked": true
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "window",
+                    "checked": false
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "tab",
+                    "checked": false
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "audio",
+                    "checked": false
+                },
+            ],
+            "output": "Promise",
+            "colour": 360
+        }, {
+            "key": "desktop_capture_result",
+            "message0": "%{from} %1 %{get} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "result",
+                    "check": "Object"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "key",
+                    "options": [
+                        ["%{desktop_capture_result_streamId}", "streamId"],
+                        ["%{desktop_capture_result_requestId}", "desktopMediaRequestId"],
+                    ]
+                },
+            ],
+            "output": ["String", "Number"],
+            "colour": 360
+        },
+        {
+            "key": "cancel_desktop_capture",
+            "message0": "%{cancel_desktop_capture} %1",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "args",
+                    "check": "Number"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 360
+        },
     ]
 
     export function init() {
@@ -302,7 +364,7 @@ export namespace Dog {
             if (!url) {
                 throw new Error(block.id);
             }
-            if(block.outputConnection?.targetBlock()){
+            if (block.outputConnection?.targetBlock()) {
                 return `Dog.download(${url}, ${fileName || 'undefined'})`;
             }
             return `Dog.download(${url}, ${fileName || 'undefined'});\n`;
@@ -313,7 +375,7 @@ export namespace Dog {
             if (!resources) {
                 throw new Error(block.id);
             }
-            if(block.outputConnection?.targetBlock()){
+            if (block.outputConnection?.targetBlock()) {
                 return `Dog.downloadAll(${resources})`;
             }
             return `Dog.downloadAll(${resources});\n`;
@@ -369,6 +431,44 @@ export namespace Dog {
         javascriptGenerator.forBlock['open_file'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const args = getValue(block, generator, 'type');
             return `Dog.openFile(${args})`
+        }
+
+        javascriptGenerator.forBlock['desktop_capture'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const val1 = getValue(block, generator, 'screen');
+            const val2 = getValue(block, generator, 'window');
+            const val3 = getValue(block, generator, 'tab');
+            const val4 = getValue(block, generator, 'audio');
+            const ar: string[] = []
+            if (val1 === 'TRUE') {
+                ar.push('"screen"')
+            }
+            if (val2 === 'TRUE') {
+                ar.push('"window"')
+            }
+            if (val3 === 'TRUE') {
+                ar.push('"tab"')
+            }
+            if (val4 === 'TRUE') {
+                ar.push('"audio"')
+            }
+            return `Dog.desktopCapture([${ar.join(',')}] )`
+        }
+
+        javascriptGenerator.forBlock['desktop_capture_result'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const result = getValue(block, generator, 'result');
+            const key = getValue(block, generator, 'key');
+            if (!result || !key) {
+                throw new Error(block.id);
+            }
+            return `${result}.${key}`
+        }
+
+        javascriptGenerator.forBlock['cancel_desktop_capture'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const args = getValue(block, generator, 'args');
+            if (!args) {
+                throw new Error(block.id);
+            }
+            return `Dog.cancelDesktopCapture(${args})`
         }
     }
 }

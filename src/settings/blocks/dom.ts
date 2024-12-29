@@ -45,6 +45,10 @@ export namespace Dom {
                             "src"
                         ],
                         [
+                            "%{element_src_object}",
+                            "srcObject"
+                        ],
+                        [
                             "%{element_href}",
                             "href"
                         ],
@@ -233,6 +237,7 @@ export namespace Dom {
                         ["%{element_span}", "span"],
                         ["%{element_audio}", "audio"],
                         ["%{element_video}", "video"],
+                        ["%{element_canvas}", "canvas"],
                         ["%{element_p}", "p"],
                         ["%{element_h1}", "h1"],
                         ["%{element_h2}", "h2"],
@@ -665,7 +670,7 @@ export namespace Dom {
         },
         {
             "key": "element_event",
-            "message0": "%{when} %{element} %1 %2",
+            "message0": "%{when} %1 %2 %{element_event_args} %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -690,8 +695,16 @@ export namespace Dom {
                         ["%{mouse_down}", "mousedown"],
                         ["%{mouse_up}", "mouseup"],
                         ["%{mouse_move}", "mousemove"],
+                        ["%{event_contextmenu}", "contextmenu"],
+                        ["%{event_dblclick}", "dblclick"],
+                        ["%{event_loadedmetadata}", "loadedmetadata"]
                     ]
-                }
+                },
+                {
+                    "type": "field_input",
+                    "name": "args",
+                    "text": "event"
+                },
             ],
             "message1": "%{do} %1",
             "args1": [
@@ -824,6 +837,24 @@ export namespace Dom {
             "output": "style_filter",
             "colour": 100
         },
+        {
+            "key": "style_size",
+            "message0": "%{style_size} \n %{element_width} %1 %{element_height} %2 ",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "dom_size"
+                },
+                {
+                    "type": "input_value",
+                    "name": "height",
+                    "check": "dom_size"
+                }
+            ],
+            "output": "style_z_index",
+            "colour": 100
+        },
     ]
 
     export function init() {
@@ -891,12 +922,7 @@ export namespace Dom {
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'element').trim();
             const attribute = generator.statementToCode(block, 'attribute').trim();
-            let value = ''
-            try {
-                value = generator.statementToCode(block, 'value').trim();
-            } catch (error) {
-                value = generator.valueToCode(block, 'value', 0);
-            }
+            let value = getValue(block, generator, 'value');
             if (attribute === 'style') {
                 value = generator.statementToCode(block, 'value').trim();
                 return `Object.assign(${element}.style,${value});\n`
@@ -906,6 +932,9 @@ export namespace Dom {
             }
             if (attribute === 'innerHTML' || attribute === 'innerText') {
                 return `(${element}.shadowRoot||${element}).${attribute} = ${value};\n`
+            }
+            if (attribute === 'width' || attribute === 'height') {
+                return `${element}.${attribute} = ${parseFloat(value || '0')};\n`
             }
             return `${element}.${attribute} = ${value};\n`
         }
@@ -1034,6 +1063,7 @@ export namespace Dom {
         javascriptGenerator.forBlock['element_event'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const element = generator.statementToCode(block, 'element').trim();
             const event = block.getFieldValue('event');
+            const args = getValue(block, generator, 'args');
             if (!element) {
                 throw new Error(block.id);
             }
@@ -1043,7 +1073,7 @@ export namespace Dom {
                 const line = generator.blockToCode(body)
                 lines = (typeof line === 'string' ? line : line.join('\n'))
             }
-            return `${element}.addEventListener('${event}', async (args_0) => {\n${lines}\n})`
+            return `${element}.addEventListener('${event}', async (${args}) => {\n${lines}\n})`
         }
         javascriptGenerator.forBlock['get_computed_style'] = function (block: Blockly.Block) {
             const value = block.getFieldValue('value');
@@ -1090,6 +1120,12 @@ export namespace Dom {
 
         javascriptGenerator.forBlock['element_title'] = function () {
             return `document.title`
+        }
+
+        javascriptGenerator.forBlock['style_size'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const width = getValue(block, generator, 'width');
+            const height = getValue(block, generator, 'height');
+            return `{width:'${width}', height:'${height}'}`
         }
     }
 

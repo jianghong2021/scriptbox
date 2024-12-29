@@ -24,7 +24,7 @@ export class UserScriptWorker {
         chrome.runtime.onUserScriptMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
-                func.call(this, message, sender.tab?.id).then(sendResponse)
+                func.call(this, message, sender.tab).then(sendResponse)
             } else {
                 sendResponse('unknown message type')
             }
@@ -307,6 +307,31 @@ export class UserScriptWorker {
             filename: "resources.zip",
             saveAs: true
         });
-        this.getChromeResponse(true, undefined)
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _desktopCapture(message: ChromeMessage, targetTab: chrome.tabs.Tab) {
+        const sources = message.data
+        return new Promise((resolve) => {
+            try {
+                const desktopMediaRequestId = chrome.desktopCapture.chooseDesktopMedia(sources, targetTab, (streamId) => {
+                    const res = this.getChromeResponse(true, { streamId, desktopMediaRequestId })
+                    resolve(res)
+                })
+            } catch (error: any) {
+                const res = this.getChromeResponse(false, undefined, error.message)
+                resolve(res)
+            }
+        })
+    }
+
+    async _cancelDesktopCapture(message: ChromeMessage) {
+        const desktopMediaRequestId = message.data
+        try {
+            chrome.desktopCapture.cancelChooseDesktopMedia(desktopMediaRequestId)
+            return this.getChromeResponse(true, undefined)
+        } catch (error: any) {
+            return this.getChromeResponse(false, undefined, error.message)
+        }
     }
 }
