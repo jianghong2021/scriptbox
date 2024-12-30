@@ -88,7 +88,7 @@ export class UserScriptWorker {
             module.push(`GM.info = ${JSON.stringify(info)}`)
         }
 
-        return `${module.join(';')}${script.code}\n main();`
+        return `${module.join(';')}\n${script.code}\n typeof main === 'function' && main();`
 
     }
 

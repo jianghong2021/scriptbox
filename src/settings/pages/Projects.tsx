@@ -193,7 +193,7 @@ export default function () {
             enabled: true,
             useDog: false,
             useGM: true,
-            runAt: 'document_idle',
+            runAt: (meta['run-at'] || 'document_idle').replace('-','_') as ScriptRunAt,
             templates: {},
             source: ""
         }
