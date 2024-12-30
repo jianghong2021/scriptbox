@@ -287,8 +287,6 @@ export namespace Dom {
                 }
             ],
             "output": "element",
-            "nextStatement": null,
-            "previousStatement": null,
             "colour": 100
         },
         {
@@ -1054,10 +1052,10 @@ export namespace Dom {
             const element = generator.statementToCode(block, 'element').trim();
             const name = block.getFieldValue('name');
             const args = generator.statementToCode(block, 'args').trim();
-            if (!element || !args) {
+            if (!element) {
                 throw new Error(block.id);
             }
-            return `${element}.${name}(...${args})`
+            return `${element}.${name}(...${args||'[]'})`
         }
 
         javascriptGenerator.forBlock['element_event'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -1073,7 +1071,7 @@ export namespace Dom {
                 const line = generator.blockToCode(body)
                 lines = (typeof line === 'string' ? line : line.join('\n'))
             }
-            return `${element}.addEventListener('${event}', async (${args}) => {\n${lines}\n})`
+            return `${element}.addEventListener('${event}', async (${args}) => {\n${lines}\n});\n`
         }
         javascriptGenerator.forBlock['get_computed_style'] = function (block: Blockly.Block) {
             const value = block.getFieldValue('value');

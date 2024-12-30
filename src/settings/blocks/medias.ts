@@ -329,7 +329,7 @@ export namespace Medias {
             if (!STREAM || !MIME_TYPE || !AUDIO_BITRATE || !VIDEO_BITRATE) {
                 throw new Error(block.id);
             }
-            return `new MediaRecorder(${STREAM}, {mimeType: ${MIME_TYPE}, audioBitsPerSecond: ${AUDIO_BITRATE}, videoBitsPerSecond: ${VIDEO_BITRATE}})`;
+            return `new MediaRecorder(${STREAM}, {mimeType: '${MIME_TYPE}', audioBitsPerSecond: ${AUDIO_BITRATE}, videoBitsPerSecond: ${VIDEO_BITRATE}})`;
         }
 
         javascriptGenerator.forBlock['media_recorder_funcs'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -338,7 +338,7 @@ export namespace Medias {
             if (!TARGET || !FUNC) {
                 throw new Error(block.id);
             }
-            return `${TARGET}.${FUNC}();`;
+            return `${TARGET}.${FUNC}();\n`;
         }
 
         javascriptGenerator.forBlock['media_recorder_events'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

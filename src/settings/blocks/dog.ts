@@ -468,7 +468,7 @@ export namespace Dog {
             if (!args) {
                 throw new Error(block.id);
             }
-            return `Dog.cancelDesktopCapture(${args})`
+            return `Dog.cancelDesktopCapture(${args});\n`
         }
     }
 }

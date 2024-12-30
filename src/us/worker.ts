@@ -329,6 +329,7 @@ export class UserScriptWorker {
         const desktopMediaRequestId = message.data
         try {
             chrome.desktopCapture.cancelChooseDesktopMedia(desktopMediaRequestId)
+            console.log('cancelDesktopCapture',desktopMediaRequestId)
             return this.getChromeResponse(true, undefined)
         } catch (error: any) {
             return this.getChromeResponse(false, undefined, error.message)

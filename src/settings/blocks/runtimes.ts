@@ -284,7 +284,7 @@ export namespace Runtims {
             if (!VALUE) {
                 VALUE = 'Code Comment'
             }
-            return `/* ${VALUE} */\n${lines}\n`;
+            return `/* ${VALUE}--start */\n${lines}\n/* ${VALUE}--end */`;
         }
 
         javascriptGenerator.forBlock['serialize_data'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
