@@ -1,3 +1,4 @@
+import { ProjectService } from "@/service/projects-api"
 import { UserScriptWorker } from "@/us/worker"
 
 export class ChromeWorker {
@@ -140,5 +141,35 @@ export class ChromeWorker {
         } catch (error) {
             return ChromeWorker.getChromeResponse(true, false)
         }
+    }
+
+    async _runScript(message: ChromeMessage) {
+        const { id } = message.data
+        const scripts = await ProjectService.list()
+        const script = scripts.find(s => s.id === id)
+        if (!script) {
+            return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
+        }
+        const info = script.window
+        const win = await chrome.windows.create({
+            url: chrome.runtime.getURL('/scripts.html?id=' + id),
+            left: info?.left,
+            top: info?.top,
+            width: info?.width || 300,
+            height: info?.height || 450,
+            type: 'popup',
+        })
+
+        return ChromeWorker.getChromeResponse(true, win.id)
+    }
+
+    async _getScript(message: ChromeMessage) {
+        const { id } = message.data
+        const scripts = await ProjectService.list()
+        const script = scripts.find(s => s.id === id)
+        if (!script) {
+            return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
+        }
+        return ChromeWorker.getChromeResponse(true, script.code)
     }
 }

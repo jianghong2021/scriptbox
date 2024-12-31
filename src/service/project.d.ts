@@ -1,8 +1,19 @@
 type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
+type ScriptType = 'content' | 'window'
+
+interface ProjectItemWindow{
+    icon?: string
+    title?: string
+    left?: number
+    top?: number
+    width?: number
+    height?: number
+}
 
 interface ProjectItem {
     id: string
     name: string
+    type: ScriptType
     description: string
     matches: string[]
     code: string
@@ -22,4 +33,5 @@ interface ProjectItem {
     useGM?: boolean
     useDog: boolean
     templates: {[key: string]: string}
+    window?: ProjectItemWindow
 }

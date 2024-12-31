@@ -166,5 +166,44 @@
     },
     "need_dev_mode":{
         "message":"需要开启开发者模式"
+    },
+    "project_type":{
+        "message":"项目类型"
+    },
+    "project_type_content":{
+        "message":"内容脚本"
+    },
+    "project_type_window":{
+        "message":"独立窗口"
+    },
+    "project_window_icon":{
+        "message":"项目窗口图标(链接或base64)"
+    },
+    "script_window_icon":{
+        "message":"脚本窗口图标"
+    },
+    "script_window_name":{
+        "message":"脚本窗口名称"
+    },
+    "script_window_width":{
+        "message":"脚本窗口宽度"
+    },
+    "script_window_height":{
+        "message":"脚本窗口高度"
+    },
+    "script_window_left":{
+        "message":"脚本窗口左边距"
+    },
+    "script_window_top":{
+        "message":"脚本窗口上边距"
+    },
+    "run_success":{
+        "message":"运行成功"
+    },
+    "run_fail":{
+        "message":"运行失败"
+    },
+    "run":{
+        "message":"运行"
     }
 }

@@ -107,6 +107,9 @@ export class UserScriptWorker {
             const scriptsTemp = await chrome.userScripts.getScripts()
             const needUnregisterIds: string[] = []
             for (let i = 0; i < scripts.length; i++) {
+                if (scripts[i].type === 'window') {
+                    continue
+                }
                 const sid = String(scripts[i].id)
                 const inserted = scriptsTemp.find(i => i.id === sid)
                 if ((!scripts[i].code || !scripts[i].enabled) && inserted) {
@@ -331,7 +334,7 @@ export class UserScriptWorker {
         const desktopMediaRequestId = message.data
         try {
             chrome.desktopCapture.cancelChooseDesktopMedia(desktopMediaRequestId)
-            console.log('cancelDesktopCapture',desktopMediaRequestId)
+            console.log('cancelDesktopCapture', desktopMediaRequestId)
             return this.getChromeResponse(true, undefined)
         } catch (error: any) {
             return this.getChromeResponse(false, undefined, error.message)

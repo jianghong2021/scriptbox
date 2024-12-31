@@ -4,7 +4,7 @@ import { ViteComConfig } from './vite-com'
 export default defineConfig(() => {
   ViteComConfig.build = {
     lib: {
-      entry: 'src/cont/Script.ts',
+      entry: 'src/us/script.ts',
       formats: ['es'],
       fileName: () => `script.js`
     },

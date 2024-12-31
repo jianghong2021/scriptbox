@@ -23,16 +23,6 @@
       "128": "logo.png"
     }
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "*://*/*"
-      ],
-      "js": [
-        "content.js"
-      ]
-    }
-  ],
   "icons": {
     "48": "logo.png",
     "128": "logo.png"

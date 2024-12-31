@@ -155,6 +155,7 @@ export default function () {
             data = {
                 id: id,
                 name: "untitled",
+                type:'content',
                 description: "",
                 matches: ['*://*/*'],
                 code: TextEditorConfig.getEmptyTemplate(),
