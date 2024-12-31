@@ -115,7 +115,7 @@ export namespace Texts {
             ],
             'output': 'String',
             'style': 'text_blocks',
-            'helpUrl': '%{BKY_TEXT_CHARAT_HELPURL}',
+            'tooltip': '%{text_charAt_tips}',
             'inputsInline': true,
         },
         {
@@ -203,6 +203,97 @@ export namespace Texts {
             'output': 'String',
             'style': 'text_blocks',
             'inputsInline': true,
+        },
+        {
+            'key': 'text_code_from',
+            'message0': '%{from} %1 %{get} %{texts}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'Number',
+                }
+            ],
+            'output': 'String',
+            'style': 'text_blocks',
+            'inputsInline': true,
+            'tooltip': '%{text_code_from_tips}',
+        },
+        {
+            'key': 'text_code_to',
+            'message0': '%{from} %1 %{list_the} %2 %{list_th} %{to} %{text_ascii_code}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'INDEX',
+                    'check': 'Number',
+                }
+            ],
+            'output': 'Number',
+            'style': 'text_blocks',
+            'inputsInline': true,
+            'tooltip': '%{text_code_to_tips}',
+        },
+        {
+            "key": "text_encoder",
+            "message0": "%{text_encoder}",
+            "output": "text_encoder",
+            "inputsInline": true,
+            'style': 'text_blocks',
+            'tooltip': '%{text_encoder_tips}',
+        },
+        {
+            "key": "text_encoder_encode",
+            "message0": "%1 %{text_encoder_encode} %2",
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'TARGET',
+                    'check': 'text_encoder',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'String',
+                },
+            ],
+            "output": "uint8Array",
+            "inputsInline": true,
+            'style': 'text_blocks',
+            'tooltip': '%{text_encoder_tips}',
+        },
+        {
+            "key": "text_decoder",
+            "message0": "%{text_decoder}",
+            "output": "text_decoder",
+            "inputsInline": true,
+            'style': 'text_blocks',
+            'tooltip': '%{text_decoder_tips}',
+        },
+        {
+            "key": "text_decoder_decode",
+            "message0": "%1 %{text_decoder_decode} %2",
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'TARGET',
+                    'check': 'text_encoder',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'uint8Array',
+                },
+            ],
+            "output": "String",
+            "inputsInline": true,
+            'style': 'text_blocks',
+            'tooltip': '%{text_decoder_tips}',
         },
     ]
     export function init() {
@@ -352,5 +443,48 @@ export namespace Texts {
             throw new Error(block.id)
         };
         return `${VALUE}.substring(${START},${END})`;
+    }
+
+    javascriptGenerator.forBlock['text_code_from'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        if (!VALUE) {
+            throw new Error(block.id)
+        };
+        return `String.fromCharCode(${VALUE})`;
+    }
+
+    javascriptGenerator.forBlock['text_code_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const INDEX = getValue(block, generator, 'INDEX')
+        if (!VALUE || !INDEX) {
+            throw new Error(block.id)
+        };
+        return `${VALUE}.charCodeAt(${INDEX})`;
+    }
+
+    javascriptGenerator.forBlock['text_encoder'] = function () {
+        return `(new TextEncoder())`;
+    }
+
+    javascriptGenerator.forBlock['text_encoder_encode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const TARGET = getValue(block, generator, 'TARGET')
+        if (!VALUE || !TARGET) {
+            throw new Error(block.id)
+        };
+        return `${TARGET}.encode(${VALUE})`;
+    }
+
+    javascriptGenerator.forBlock['text_decoder'] = function () {
+        return `(new TextDecoder())`;
+    }
+
+    javascriptGenerator.forBlock['text_decoder_decode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        const VALUE = getValue(block, generator, 'VALUE')
+        const TARGET = getValue(block, generator, 'TARGET')
+        if (!VALUE || !TARGET) {
+            throw new Error(block.id)
+        };
+        return `${TARGET}.decode(${VALUE})`;
     }
 }

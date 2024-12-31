@@ -443,5 +443,16 @@
     "get_user_media_streamId": "流ID",
     "style_size": "元素尺寸",
     "element_canvas": "畫布",
-    "search_params_get": "獲取URL搜索參數"
+    "search_params_get": "獲取URL搜索參數",
+    "text_encoder": "文本編碼器",
+    "text_encoder_tips": "用於將文本轉換為位元組流",
+    "text_encoder_encode": "編碼",
+    "text_decoder": "文本解碼器",
+    "text_decoder_tips": "用於將位元組流轉換為文本",
+    "text_decoder_decode": "解碼",
+    "text_ascii_code": "ASCII",
+    "text_code_from_tips": "從 ASCII 編碼獲取字符",
+    "text_code_to_tips": "從字符獲取 ASCII 編碼",
+    "text_charAt_tips": "從字串中獲取指定位置的字符",
+    "element_type_tips": "常用的元素類型"
 }

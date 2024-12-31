@@ -260,6 +260,7 @@ export namespace Dom {
                 }
             ],
             "output": "element_type",
+            'tooltip': "%{element_type_tips}",
             "colour": 100
         },
         {
@@ -283,7 +284,7 @@ export namespace Dom {
                 {
                     "type": "input_value",
                     "name": "value",
-                    "check": "element_type"
+                    "check": ["element_type", "String"]
                 }
             ],
             "output": "element",

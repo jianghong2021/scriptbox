@@ -443,5 +443,16 @@
     "get_user_media_streamId": "Stream ID",
     "style_size": "Element Size",
     "element_canvas": "Canvas",
-    "search_params_get": "Get URL Search Parameters"
+    "search_params_get": "Get URL Search Parameters",
+    "text_encoder": "Text encoder",
+    "text_encoder_tips": "Used to convert text into byte stream",
+    "text_encoder_encode": "Encode",
+    "text_decoder": "Text decoder",
+    "text_decoder_tips": "Used to convert byte stream into text",
+    "text_decoder_decode": "Decode",
+    "text_ascii_code": "ASCII",
+    "text_code_from_tips": "Get characters from ASCII encoding",
+    "text_code_to_tips": "Get ASCII encoding from characters",
+    "text_charAt_tips": "Get the character at the specified position in the string",
+    "element_type_tips": "Common element types"
 }

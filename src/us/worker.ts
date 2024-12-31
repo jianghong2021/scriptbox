@@ -57,11 +57,13 @@ export class UserScriptWorker {
      */
     private async getCode(script: ProjectItem) {
         const info = {
-            version: chrome.runtime.getManifest().version,
+            version: script.version,
             uuid: script.id,
             description: script.description,
             name: script.name,
             matches: script.matches,
+            author: script.author,
+            dogVersion: chrome.runtime.getManifest().version
         }
         const module: string[] = []
 
@@ -69,7 +71,7 @@ export class UserScriptWorker {
             const dog = ComUtils.getResourceUrl('/scripts/dog.js')
             const dogCode = await fetch(dog).then(res => res.text())
             module.push(dogCode.replace('\n', ''))
-            module.push('Dog.init()')
+            module.push('Dog.init();')
             // 添加模板
             const tmps = this.getTemplates(script.templates)
             if (tmps.length > 0) {
@@ -77,7 +79,7 @@ export class UserScriptWorker {
             }
 
             if (script.showRunLogo) {
-                module.push(`Dog.showRunLogo()`)
+                module.push(`Dog.showRunLogo();`)
             }
         }
 
@@ -85,7 +87,7 @@ export class UserScriptWorker {
             const gm = ComUtils.getResourceUrl('/scripts/gm.js')
             const gmCode = await fetch(gm).then(res => res.text())
             module.push(gmCode)
-            module.push(`GM.info = ${JSON.stringify(info)}`)
+            module.push(`GM.info = ${JSON.stringify(info)};`)
         }
 
         return `${module.join(';')}\n${script.code}\n typeof main === 'function' && main();`
