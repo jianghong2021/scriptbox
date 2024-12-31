@@ -78,7 +78,7 @@ export class UserScriptWorker {
                 module.push(tmps.join(';'))
             }
 
-            if (script.showRunLogo) {
+            if (script.showRunLogo && script.runAt !== 'document_start') {
                 module.push(`Dog.showRunLogo();`)
             }
         }

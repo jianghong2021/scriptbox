@@ -256,10 +256,10 @@ export default function () {
                                 {key => <td class="py-2">
                                     <Switch fallback={getValue(item, key)}>
                                         <Match when={key == 'installTime'}>
-                                            {ComUtils.formatDate(getValue(item, key), false, true)}
+                                            {ComUtils.formatDate(getValue(item, key), false)}
                                         </Match>
                                         <Match when={key == 'updateTime'}>
-                                            {ComUtils.formatDate(getValue(item, key), false, true)}
+                                            {ComUtils.formatDate(getValue(item, key), false)}
                                         </Match>
                                         <Match when={key == 'matches'}>
                                             <pre>

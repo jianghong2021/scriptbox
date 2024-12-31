@@ -454,5 +454,7 @@
     "text_code_from_tips": "Get characters from ASCII encoding",
     "text_code_to_tips": "Get ASCII encoding from characters",
     "text_charAt_tips": "Get the character at the specified position in the string",
-    "element_type_tips": "Common element types"
+    "element_type_tips": "Common element types",
+    "colour_rgba": "rgba color",
+    "colour_hsla": "hsla color"
 }

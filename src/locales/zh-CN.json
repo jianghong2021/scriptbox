@@ -454,5 +454,7 @@
     "text_code_from_tips":"从ascii编码获取字符",
     "text_code_to_tips":"从字符获取ascii编码",
     "text_charAt_tips":"从字符串中获取指定位置的字符",
-    "element_type_tips":"常用的元素类型"
+    "element_type_tips":"常用的元素类型",
+    "colour_rgba":"rgba颜色",
+    "colour_hsla":"hsla颜色"
 }

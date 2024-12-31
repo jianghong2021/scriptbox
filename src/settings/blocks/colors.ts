@@ -1,6 +1,7 @@
-import { javascriptGenerator } from "blockly/javascript";
+import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 
 export namespace Colors {
     const blocks = [
@@ -28,6 +29,64 @@ export namespace Colors {
             "output": "Colour",
             "style": "colour_blocks",
             "tooltip": "%{BKY_COLOUR_RANDOM_TOOLTIP}"
+        },
+        {
+            "key": "colour_rgba",
+            "message0": "R:%1 G:%2 B:%3 A:%4",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "R",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "G",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "B",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "A",
+                    'value': 0,
+                }
+            ],
+            "output": "Colour",
+            "style": "colour_blocks",
+            "tooltip": "%{colour_rgba}"
+        },
+        {
+            "key": "colour_hsla",
+            "message0": "H:%1 S:%2 L:%3 A:%4",
+            "args0": [
+                {
+                    "type": "field_number",
+                    "name": "H",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "S",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "L",
+                    'value': 0,
+                },
+                {
+                    "type": "field_number",
+                    "name": "A",
+                    'value': 0,
+                }
+            ],
+            "output": "Colour",
+            "style": "colour_blocks",
+            "tooltip": "%{colour_hsla}"
         }
     ]
     
@@ -63,9 +122,26 @@ export namespace Colors {
         javascriptGenerator.forBlock['colour_picker'] = function (block: Blockly.Block) {
             return block.getFieldValue('COLOUR');
         }
+
         javascriptGenerator.forBlock['colour_random'] = function () {
             const num = Math.floor(Math.random() * 0x1000000);
-            return '#' + ('00000' + num.toString(16)).substr(-6);
+            return '#' + ('00000' + num.toString(16)).substring(-6);
+        }
+
+        javascriptGenerator.forBlock['colour_rgba'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const R = getValue(block, generator, 'R')
+            const G = getValue(block, generator, 'G')
+            const B = getValue(block, generator, 'B')
+            const A = getValue(block, generator, 'A')
+            return `'rgba(${R},${G},${B},${A})'`;
+        }
+
+        javascriptGenerator.forBlock['colour_hsla'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const H = getValue(block, generator, 'H')
+            const S = getValue(block, generator, 'S')
+            const L = getValue(block, generator, 'L')
+            const A = getValue(block, generator, 'A')
+            return `'hsla(${H},${S},${L},${A})'`;
         }
     }
 }
