@@ -55,7 +55,7 @@ export class UserScriptWorker {
      * @param script 
      * @returns 
      */
-    private async getCode(script: ProjectItem) {
+    async getCode(script: ProjectItem) {
         const info = {
             version: script.version,
             uuid: script.id,

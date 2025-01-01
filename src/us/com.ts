@@ -1,19 +1,77 @@
 
 export function callChromeMethod<T>(method: string, arg: any): Promise<T> {
     return new Promise((resolve, reject) => {
-        if (!chrome.runtime) {
-            reject('chrome: runtime not found')
-        }
-        chrome.runtime.sendMessage({ type: method, data: arg }, (result: ChromeResponse) => {
-            if (!result) {
-                reject('chrome: unknown error,method:' + method)
-            }
-            if (result?.state) {
-                resolve(result?.data)
-            } else {
-                reject(result?.message)
-            }
+        let timer: any
+        if (typeof chrome.runtime === 'undefined' || typeof chrome.runtime.sendMessage === 'undefined') {
+            const msgHandler = (event: MessageEvent) => {
+                console.log('box onMessage', event.data)
+                if (!event.data) {
+                    return
+                }
+                const { type, data, message, state } = event.data
 
+                if (event.source === window) {
+                    return
+                }
+
+                if (type === method) {
+                    window.removeEventListener('message', msgHandler)
+                    clearTimeout(timer)
+                    if (state) {
+                        resolve(data)
+                    } else {
+                        reject(message)
+                    }
+                }
+            }
+            clearTimeout(timer)
+            timer = setTimeout(() => {
+                window.removeEventListener('message', msgHandler)
+                reject('timeout')
+            }, 15 * 1000)
+            const topWin = window.parent.window
+            window.addEventListener('message', msgHandler)
+            topWin.postMessage({ type: method, data: arg }, '*')
+        } else {
+            chrome.runtime.sendMessage({ type: method, data: arg }, (result: ChromeResponse) => {
+                if (!result) {
+                    reject('chrome: unknown error,method:' + method)
+                }
+                if (result?.state) {
+                    resolve(result?.data)
+                } else {
+                    reject(result?.message)
+                }
+
+            })
+        }
+
+    })
+}
+
+export function initSandBoxEvents() {
+    window.addEventListener('message', async (event: MessageEvent) => {
+        if (!event.data) {
+            return
+        }
+        const { type, data } = event.data
+        if (event.source === window || !event.source) {
+            return
+        }
+        const sandBox = event.source as Window
+        callChromeMethod(type, data).then((res: any) => {
+            sandBox.postMessage({
+                type,
+                state: true,
+                data: res
+            }, '*')
+        }).catch((err: any) => {
+            sandBox.postMessage({
+                type,
+                state: false,
+                data: undefined,
+                message: String(err)
+            }, '*')
         })
     })
 }

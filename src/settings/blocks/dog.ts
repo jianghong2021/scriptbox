@@ -47,6 +47,30 @@ export namespace Dog {
             "colour": 360
         },
         {
+            "key": "net_request_result",
+            "message0": "%{from} %1 %{get} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "result",
+                    "check": "Object"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "key",
+                    "options": [
+                        ["%{net_request_result_readyState}", "readyState"],
+                        ["%{net_request_result_status}", "status"],
+                        ["%{net_request_result_statusText}", "statusText"],
+                        ["%{net_request_result_content}", "content"],
+                        ["%{net_request_result_responseText}", "responseText"],
+                    ]
+                },
+            ],
+            "output": ["String", "Number"],
+            "colour": 360
+        },
+        {
             "key": "hex_to_rgb",
             "message0": "%{hex_to_rgb} %1",
             "args0": [
@@ -340,6 +364,15 @@ export namespace Dog {
                 throw new Error(block.id);
             }
             return `Dog.httpRequest({url:${url},  method: '${method}', body: ${body || undefined},responseType:'${responseType}' })`;
+        }
+
+        javascriptGenerator.forBlock['net_request_result'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const result = getValue(block, generator, 'result');
+            const key = getValue(block, generator, 'key');
+            if (!result || !key) {
+                throw new Error(block.id);
+            }
+            return `${result}.${key}`
         }
 
         javascriptGenerator.forBlock['hex_to_rgb'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

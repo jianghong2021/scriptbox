@@ -456,5 +456,10 @@
     "text_charAt_tips": "Get the character at the specified position in the string",
     "element_type_tips": "Common element types",
     "colour_rgba": "rgba color",
-    "colour_hsla": "hsla color"
+    "colour_hsla": "hsla color",
+    "net_request_result_readyState":"Ready State",
+    "net_request_result_status":"Status",
+    "net_request_result_statusText":"Status Information",
+    "net_request_result_content":"Response Content",
+    "net_request_result_responseText":"Response Text"
 }

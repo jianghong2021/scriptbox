@@ -5,6 +5,7 @@ interface ChromeMessage {
 
 interface ChromeResponse {
     state: boolean
+    type?: string
     message?: string
     data: any
 }

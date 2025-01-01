@@ -146,7 +146,7 @@
     "trait": {
         "message": "Trait"
     },
-    "layer":{
+    "layer": {
         "message": "Layer"
     },
     "advanced": {
@@ -155,16 +155,61 @@
     "refresh": {
         "message": "Refresh"
     },
-    "refresh_success":{
-        "message":"Refresh successful"
+    "refresh_success": {
+        "message": "Refresh successful"
     },
-    "refresh_fail":{
-        "message":"Refresh failed"
+    "refresh_fail": {
+        "message": "Refresh failed"
     },
     "editing": {
         "message": "Editing"
     },
-    "need_dev_mode":{
-        "message":"Need to open developer mode"
+    "need_dev_mode": {
+        "message": "Need to open developer mode"
+    },
+    "project_type": {
+        "message": "Project Type"
+    },
+    "project_type_content": {
+        "message": "Content Script"
+    },
+    "project_type_window": {
+        "message": "Standalone Window"
+    },
+    "project_window": {
+        "message": "Project Window"
+    },
+    "project_window_icon": {
+        "message": "Project Window Icon (URL or Base64)"
+    },
+    "script_window_icon": {
+        "message": "Script Window Icon"
+    },
+    "script_window_name": {
+        "message": "Script Window Name"
+    },
+    "script_window_width": {
+        "message": "Script Window Width"
+    },
+    "script_window_height": {
+        "message": "Script Window Height"
+    },
+    "script_window_left": {
+        "message": "Script Window Left Margin"
+    },
+    "script_window_top": {
+        "message": "Script Window Top Margin"
+    },
+    "run_success": {
+        "message": "Run Successful"
+    },
+    "run_fail": {
+        "message": "Run Failed"
+    },
+    "run": {
+        "message": "Run"
+    },
+    "how_to_use":{
+        "message":"How to use?"
     }
 }

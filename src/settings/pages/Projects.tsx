@@ -24,7 +24,7 @@ const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
-const ProjectTypes:ScriptType[] = ['content', 'window']
+const ProjectTypes: ScriptType[] = ['content', 'window']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
@@ -53,11 +53,10 @@ export default function () {
 
     const [windowInfo, setWindowInfo] = createSignal<ProjectItemWindow>({
         icon: '',
-        title: '',
-        left: 0,
-        top: 0,
-        width: 0,
-        height: 0
+        left: undefined,
+        top: undefined,
+        width: undefined,
+        height: undefined
     })
 
     const navigate = useNavigate()
@@ -109,6 +108,9 @@ export default function () {
     const editPopup = (item: ProjectItem) => {
         setForm({ ...item })
         setPopup(true)
+        if (item.window) {
+            setWindowInfo(item.window)
+        }
     }
 
     const deleteData = async () => {
@@ -156,8 +158,10 @@ export default function () {
             return
         }
 
-        if(data.type === 'window'){
+        if (data.type === 'window') {
             data.window = windowInfo()
+        } else {
+            data.window = undefined
         }
 
         try {
@@ -322,9 +326,11 @@ export default function () {
                                     <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
-                                    <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
-                                        <img class="w-5 h-5" src={runIcon} alt="run" />
-                                    </button>
+                                    <Show when={item.type === 'window'}>
+                                        <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
+                                            <img class="w-5 h-5" src={runIcon} alt="run" />
+                                        </button>
+                                    </Show>
                                     <button title={ComUtils.tr('download')} onclick={() => downloadItem(item)}>
                                         <img class="w-5 h-5" src={downloadIcon} alt="downloadIcon" />
                                     </button>
@@ -356,12 +362,49 @@ export default function () {
                         <For each={ProjectTypes}>
                             {
                                 val => <option value={val}>
-                                    {ComUtils.tr(val)}
+                                    {ComUtils.tr('project_type_' + val)}
                                 </option>
                             }
                         </For>
                     </select>
                 </div>
+                <details>
+                    <summary class="text-[#999] select-none cursor-pointer">
+                        {ComUtils.tr('project_window')}
+                    </summary>
+                    <div class="flex flex-col gap-3">
+                        <div>
+                            <p class="text-[#999]">
+                                {ComUtils.tr('project_window_icon')}
+                            </p>
+                            <input class="w-full" type="text" value={windowInfo().icon || ''} onchange={(e) => setWindowFormValue('icon', e.target.value)} />
+                        </div>
+                        <div>
+                            <p class="text-[#999]">
+                                {ComUtils.tr('script_window_left')}
+                            </p>
+                            <input class="w-full" type="number" value={windowInfo().left || ''} onchange={(e) => setWindowFormValue('left', e.target.value)} />
+                        </div>
+                        <div>
+                            <p class="text-[#999]">
+                                {ComUtils.tr('script_window_top')}
+                            </p>
+                            <input class="w-full" type="number" value={windowInfo().top || ''} onchange={(e) => setWindowFormValue('top', e.target.value)} />
+                        </div>
+                        <div>
+                            <p class="text-[#999]">
+                                {ComUtils.tr('script_window_width')}
+                            </p>
+                            <input class="w-full" type="number" value={windowInfo().width || ''} onchange={(e) => setWindowFormValue('width', e.target.value)} />
+                        </div>
+                        <div>
+                            <p class="text-[#999]">
+                                {ComUtils.tr('script_window_height')}
+                            </p>
+                            <input class="w-full" type="number" value={windowInfo().height || ''} onchange={(e) => setWindowFormValue('height', e.target.value)} />
+                        </div>
+                    </div>
+                </details>
                 <div>
                     <p class="text-[#999]">
                         {ComUtils.tr('matches')}
@@ -418,49 +461,7 @@ export default function () {
                         </For>
                     </select>
                 </div>
-                <details>
-                    <summary class="text-[#999] select-none cursor-pointer">
-                        {ComUtils.tr('project_window')}
-                    </summary>
-                    <div class="flex flex-col gap-3">
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_icon')}
-                            </p>
-                            <input class="w-full" type="text" value={windowInfo().icon} onchange={(e) => setWindowFormValue('icon', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_title')}
-                            </p>
-                            <input class="w-full" type="text" value={windowInfo().title} onchange={(e) => setWindowFormValue('title', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_left')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().left} onchange={(e) => setWindowFormValue('left', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_top')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().top} onchange={(e) => setWindowFormValue('top', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_width')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().width} onchange={(e) => setWindowFormValue('width', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_height')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().height} onchange={(e) => setWindowFormValue('height', e.target.value)} />
-                        </div>
-                    </div>
-                </details>
+
             </div>
         </Popup>
         <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>

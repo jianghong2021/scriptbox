@@ -34,8 +34,10 @@ export default function () {
                 </Show>
             </p>
         </div>
-        <div>
-
+        <div class="flex justify-end items-center gap-4">
+            <a class="text-[#42A5F5] underline" href="https://github.com/jianghong2021/script-dog-demo-" target="_blank" rel="noopener noreferrer">
+                {ComUtils.tr('how_to_use')}
+            </a>
         </div>
     </nav>
 }

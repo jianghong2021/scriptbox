@@ -20,9 +20,14 @@ export class ChromeWorker {
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
-                func.call(this, message, sender.tab?.id).then(sendResponse)
+                func.call(this, message, sender.tab).then(sendResponse)
             } else {
-                sendResponse('unknown message type')
+                const userFunc: any = Reflect.get(this.userWorker, `_${message.type}`)
+                if (userFunc && typeof userFunc === 'function') {
+                    userFunc.call(this.userWorker, message, sender.tab).then(sendResponse)
+                } else {
+                    sendResponse('unknown message type')
+                }
             }
 
             return true
@@ -153,10 +158,10 @@ export class ChromeWorker {
         const info = script.window
         const win = await chrome.windows.create({
             url: chrome.runtime.getURL('/scripts.html?id=' + id),
-            left: info?.left,
-            top: info?.top,
-            width: info?.width || 300,
-            height: info?.height || 450,
+            left: Number(info?.left || 0) || undefined,
+            top: Number(info?.top || 0) || undefined,
+            width: Number(info?.width || 300),
+            height: Number(info?.height || 450),
             type: 'popup',
         })
 
@@ -170,6 +175,11 @@ export class ChromeWorker {
         if (!script) {
             return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
         }
-        return ChromeWorker.getChromeResponse(true, script.code)
+        const code = await this.userWorker.getCode(script)
+        return ChromeWorker.getChromeResponse(true, {
+            info: script.window,
+            title: script.name,
+            code
+        })
     }
 }

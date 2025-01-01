@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Content-Language" content="en">
+    <title>userScripts sandbox</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const handler = ({ data }) => {
+            if (data.type === 'create-script') {
+                window.removeEventListener('message', handler)
+                const script = document.createElement('script')
+                script.innerHTML = data.data
+                document.body.appendChild(script)
+            }
+        }
+        window.addEventListener('message', handler)
+    </script>
+</body>
+</html>

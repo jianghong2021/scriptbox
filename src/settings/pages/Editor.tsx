@@ -31,6 +31,7 @@ const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
 const textIcon = ComUtils.getResourceUrl('/icons/obj.svg')
 const saveIcon = ComUtils.getResourceUrl('/icons/save.svg')
 const saveAsIcon = ComUtils.getResourceUrl('/icons/save-as.svg')
+const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 export default function () {
     let box: any
     let workspace: Blockly.WorkspaceSvg | EditorView
@@ -155,7 +156,7 @@ export default function () {
             data = {
                 id: id,
                 name: "untitled",
-                type:'content',
+                type: 'content',
                 description: "",
                 matches: ['*://*/*'],
                 code: TextEditorConfig.getEmptyTemplate(),
@@ -209,6 +210,17 @@ export default function () {
         })
     }
 
+    const runScript = (item?: ProjectItem) => {
+        if (!item) {
+            return
+        }
+        ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
+            MessageBox.success(ComUtils.tr('run_success'))
+        }).catch(() => {
+            MessageBox.error(ComUtils.tr('run_fail'))
+        })
+    }
+
     createEffect(() => {
         setTitle(source()?.name || 'untitled')
     })
@@ -240,9 +252,16 @@ export default function () {
     })
     return <div class='w-full h-full relative overflow-hidden'>
         <div class="toolbar absolute z-[999] top-0 right-0 flex items-center justify-end gap-2 p-2">
-            <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
-                <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
-            </button>
+            <Show when={source() && source()?.type === 'content'}>
+                <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
+                    <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
+                </button>
+            </Show>
+            <Show when={source() && source()?.type === 'window'}>
+                <button title={ComUtils.tr('run')} onclick={() => runScript(source())}>
+                    <img class="w-5 h-5" src={runIcon} alt="run" />
+                </button>
+            </Show>
             <Show when={editorType() === EditorType.Blockly}>
                 <button title={ComUtils.tr('import')} onclick={importCode}>
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />

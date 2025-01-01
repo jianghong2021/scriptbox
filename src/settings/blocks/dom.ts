@@ -210,9 +210,7 @@ export namespace Dom {
                 {
                     "type": "input_value",
                     "name": "attribute",
-                    "check": [
-                        "element_attribute"
-                    ]
+                    "check": ["element_attribute", "String"]
                 },
                 {
                     "type": "input_value",
@@ -222,6 +220,26 @@ export namespace Dom {
             "colour": 100,
             "nextStatement": null,
             "previousStatement": null,
+            "inputsInline": true,
+            "attributes": ""
+        },
+        {
+            "key": "get_element_attribute",
+            "message0": "%{from} %1 %{get} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "element",
+                    "check": "element"
+                },
+                {
+                    "type": "input_value",
+                    "name": "attribute",
+                    "check": ["element_attribute", "String"]
+                },
+            ],
+            "colour": 100,
+            "output": null,
             "inputsInline": true,
             "attributes": ""
         },
@@ -936,6 +954,15 @@ export namespace Dom {
                 return `${element}.${attribute} = ${parseFloat(value || '0')};\n`
             }
             return `${element}.${attribute} = ${value};\n`
+        }
+        javascriptGenerator.forBlock['get_element_attribute'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const element = generator.statementToCode(block, 'element').trim();
+            const attribute = generator.statementToCode(block, 'attribute').trim();
+            if (!element || !attribute) {
+                throw new Error(block.id);
+            }
+           
+            return `${element}.${attribute}`;
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
             const val = block.getFieldValue('value');

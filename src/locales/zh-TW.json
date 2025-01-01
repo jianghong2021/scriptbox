@@ -456,5 +456,10 @@
     "text_charAt_tips": "從字串中獲取指定位置的字符",
     "element_type_tips": "常用的元素類型",
     "colour_rgba": "rgba颜色",
-    "colour_hsla": "hsla颜色"
+    "colour_hsla": "hsla颜色",
+    "net_request_result_readyState":"狀態",
+    "net_request_result_status":"狀態碼",
+    "net_request_result_statusText":"狀態信息",
+    "net_request_result_content":"响应内容",
+    "net_request_result_responseText":"响应文本"
 }

@@ -176,6 +176,9 @@
     "project_type_window":{
         "message":"独立窗口"
     },
+    "project_window":{
+        "message":"项目窗口"
+    },
     "project_window_icon":{
         "message":"项目窗口图标(链接或base64)"
     },
@@ -205,5 +208,8 @@
     },
     "run":{
         "message":"运行"
+    },
+    "how_to_use":{
+        "message":"如何使用？"
     }
 }
