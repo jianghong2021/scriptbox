@@ -735,8 +735,45 @@ export namespace Dom {
             "colour": 100
         },
         {
+            "key": "element_event_object",
+            "message0": "%{from} %{element_event_object} %1 %{get} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "key",
+                    "options": [
+                        ["%{element_event_target}", "target"],
+                        ["%{element_event_currentTarget}", "currentTarget"],
+                        ["%{element_event_type}", "type"],
+                        ["%{element_event_button}", "button"],
+                        ["%{element_event_preventDefault}", "preventDefault"],
+                        ["%{element_event_stopPropagation}", "stopPropagation"],
+                        ["%{element_event_clientX}", "clientX"],
+                        ["%{element_event_clientY}", "clientY"],
+                        ["%{element_event_movementX}", "movementX"],
+                        ["%{element_event_movementY}", "movementY"],
+                        ["%{element_event_offsetX}", "offsetX"],
+                        ["%{element_event_offsetY}", "offsetY"],
+                        ["%{element_event_pageX}", "pageX"],
+                        ["%{element_event_pageY}", "pageY"],
+                        ["%{element_event_screenX}", "screenX"],
+                        ["%{element_event_screenY}", "screenY"],
+                        ["%{element_event_x}", "x"],
+                        ["%{element_event_y}", "y"]
+                    ]
+                }
+            ],
+            "output": "Object",
+            "colour": 100
+        },
+        {
             "key": "get_computed_style",
-            "message0": "%{get_computed_style} %1 ",
+            "message0": "%1 %{get_computed_style}",
             "args0": [
                 {
                     "type": "input_value",
@@ -745,6 +782,44 @@ export namespace Dom {
                 }
             ],
             "output": "Object",
+            "colour": 100
+        },
+        {
+            "key": "get_bounding_rect",
+            "message0": "%1 %{get_bounding_rect}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                }
+            ],
+            "output": "bounding_rect",
+            "colour": 100
+        },
+        {
+            "key": "bounding_rect",
+            "message0": "%{from} %{bounding_rect} %1 %{get} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "element"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "key",
+                    "options": [
+                        ["%{get_bounding_rect_left}", "left"],
+                        ["%{get_bounding_rect_top}", "top"],
+                        ["%{get_bounding_rect_right}", "right"],
+                        ["%{get_bounding_rect_bottom}", "bottom"],
+                        ["%{get_bounding_rect_width}", "width"],
+                        ["%{get_bounding_rect_height}", "height"]
+                    ]
+                }
+            ],
+            "output": "bounding_rect",
             "colour": 100
         },
         {
@@ -905,13 +980,14 @@ export namespace Dom {
         javascriptGenerator.forBlock['element_style'] = function (block: Blockly.Block) {
             return block.getFieldValue('value');
         }
-        javascriptGenerator.forBlock['element_attribute'] = function (block: Blockly.Block) {
-            const val = block.getFieldValue('value');
+        javascriptGenerator.forBlock['element_attribute'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const val = getValue(block, generator, 'value')||'';
             return val
         }
         javascriptGenerator.forBlock['attribute_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const attribute = generator.statementToCode(block, 'attribute').trim();
-            const val = generator.valueToCode(block, 'value', 0).trim();
+            const attribute = getValue(block, generator, 'attribute');
+            const val = getValue(block, generator, 'value');
+            if (!attribute || !val) throw new Error(block.id);
             return `"[${attribute}=${val}]"`
         }
         javascriptGenerator.forBlock['get_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -937,11 +1013,10 @@ export namespace Dom {
             return `document.querySelectorAll(${val?.trim()})`;
         }
         javascriptGenerator.forBlock['set_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'element').trim();
-            const attribute = generator.statementToCode(block, 'attribute').trim();
-            let value = getValue(block, generator, 'value');
+            const element = getValue(block, generator, 'element');
+            const attribute = getValue(block, generator, 'attribute');
+            const value = getValue(block, generator, 'value');
             if (attribute === 'style') {
-                value = generator.statementToCode(block, 'value').trim();
                 return `Object.assign(${element}.style,${value});\n`
             }
             if (!element || !attribute) {
@@ -956,12 +1031,12 @@ export namespace Dom {
             return `${element}.${attribute} = ${value};\n`
         }
         javascriptGenerator.forBlock['get_element_attribute'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'element').trim();
-            const attribute = generator.statementToCode(block, 'attribute').trim();
+            const element = getValue(block, generator, 'element');
+            const attribute = getValue(block, generator, 'attribute');
             if (!element || !attribute) {
                 throw new Error(block.id);
             }
-           
+
             return `${element}.${attribute}`;
         }
         javascriptGenerator.forBlock['element_type'] = function (block: Blockly.Block) {
@@ -970,7 +1045,7 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['remove_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'value').trim();
+            const element = getValue(block, generator, 'element');
             if (!element) {
                 throw new Error(block.id);
             }
@@ -978,7 +1053,7 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['new_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'value').trim();
+            const element = getValue(block, generator, 'value');
             if (!element) {
                 throw new Error(block.id);
             }
@@ -995,8 +1070,8 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['insert_element'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const father = generator.statementToCode(block, 'father').trim().trim();
-            const child = generator.statementToCode(block, 'child').trim().trim();
+            const father = getValue(block, generator, 'father');
+            const child = getValue(block, generator, 'child');
             if (!father || !child) {
                 throw new Error(block.id);
             }
@@ -1004,56 +1079,56 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['dom_size'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
-            const unit = block.getFieldValue('unit');
+            const value = getValue(block, javascriptGenerator, 'value');
+            const unit = getValue(block, javascriptGenerator, 'unit');
             return `${value}${unit}`
         }
 
         javascriptGenerator.forBlock['element_border'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const color = generator.statementToCode(block, 'color').trim();
-            const top = generator.statementToCode(block, 'top').trim();
-            const bottom = generator.statementToCode(block, 'bottom').trim();
-            const left = generator.statementToCode(block, 'left').trim();
-            const right = generator.statementToCode(block, 'right').trim();
+            const color = getValue(block, generator, 'color')
+            const top = getValue(block, generator, 'top');
+            const bottom = getValue(block, generator, 'bottom');
+            const left = getValue(block, generator, 'left');
+            const right = getValue(block, generator, 'right');
             return `{borderColor: '${color}', borderWidth: '${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_radius'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const top = generator.statementToCode(block, 'top').trim();
-            const bottom = generator.statementToCode(block, 'bottom').trim();
-            const left = generator.statementToCode(block, 'left').trim();
-            const right = generator.statementToCode(block, 'right').trim();
+            const top = getValue(block, generator, 'top');
+            const bottom = getValue(block, generator, 'bottom');
+            const left = getValue(block, generator, 'left');
+            const right = getValue(block, generator, 'right');
             return `{borderRadius:'${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_color'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const color = generator.statementToCode(block, 'color').trim();
-            const background = generator.statementToCode(block, 'background').trim();
+            const color = getValue(block, generator, 'color');
+            const background = getValue(block, generator, 'background');
             return `{background: '${background}', color: '${color}'}`
         }
 
         javascriptGenerator.forBlock['element_padding'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const top = generator.statementToCode(block, 'top').trim();
-            const bottom = generator.statementToCode(block, 'bottom').trim();
-            const left = generator.statementToCode(block, 'left').trim();
-            const right = generator.statementToCode(block, 'right').trim();
+            const top = getValue(block, generator, 'top');
+            const bottom = getValue(block, generator, 'bottom');
+            const left = getValue(block, generator, 'left');
+            const right = getValue(block, generator, 'right');
             return `{padding:'${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_margin'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const top = generator.statementToCode(block, 'top').trim();
-            const bottom = generator.statementToCode(block, 'bottom').trim();
-            const left = generator.statementToCode(block, 'left').trim();
-            const right = generator.statementToCode(block, 'right').trim();
+            const top = getValue(block, generator, 'top');
+            const bottom = getValue(block, generator, 'bottom');
+            const left = getValue(block, generator, 'left');
+            const right = getValue(block, generator, 'right');
             return `{margin:'${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_position'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const type = block.getFieldValue('type');
-            const top = generator.statementToCode(block, 'top').trim();
-            const bottom = generator.statementToCode(block, 'bottom').trim();
-            const left = generator.statementToCode(block, 'left').trim();
-            const right = generator.statementToCode(block, 'right').trim();
+            const type = getValue(block, generator, 'type');
+            const top = getValue(block, generator, 'top');
+            const bottom = getValue(block, generator, 'bottom');
+            const left = getValue(block, generator, 'left');
+            const right = getValue(block, generator, 'right');
             return `{position:'${type}', top:'${top}', bottom:'${bottom}', left:'${left}', right:'${right}'}`
         }
 
@@ -1063,11 +1138,11 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['element_display_flex'] = function (block: Blockly.Block) {
-            const justify_items = block.getFieldValue('justify_items');
-            const align_items = block.getFieldValue('align_items');
-            const justify_content = block.getFieldValue('justify_content');
-            const align_content = block.getFieldValue('align_content');
-            const flex_direction = block.getFieldValue('flex_direction');
+            const justify_items = getValue(block, javascriptGenerator, 'justify_items');
+            const align_items = getValue(block, javascriptGenerator, 'align_items');
+            const justify_content = getValue(block, javascriptGenerator, 'justify_content');
+            const align_content = getValue(block, javascriptGenerator, 'align_content');
+            const flex_direction = getValue(block, javascriptGenerator, 'flex_direction');
             return `{justifyItems:'${justify_items}', alignItems:'${align_items}', justifyContent:'${justify_content}', alignContent:'${align_content}', flexDirection:'${flex_direction}'}`
         }
 
@@ -1077,18 +1152,18 @@ export namespace Dom {
         }
 
         javascriptGenerator.forBlock['element_call'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'element').trim();
-            const name = block.getFieldValue('name');
-            const args = generator.statementToCode(block, 'args').trim();
+            const element = getValue(block, generator, 'element');
+            const name = getValue(block, generator, 'name');
+            const args = getValue(block, generator, 'args');
             if (!element) {
                 throw new Error(block.id);
             }
-            return `${element}.${name}(...${args||'[]'})`
+            return `${element}.${name}(...${args || '[]'})`
         }
 
         javascriptGenerator.forBlock['element_event'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const element = generator.statementToCode(block, 'element').trim();
-            const event = block.getFieldValue('event');
+            const element = getValue(block, generator, 'element');
+            const event = getValue(block, generator, 'event');
             const args = getValue(block, generator, 'args');
             if (!element) {
                 throw new Error(block.id);
@@ -1101,38 +1176,68 @@ export namespace Dom {
             }
             return `${element}.addEventListener('${event}', async (${args}) => {\n${lines}\n});\n`
         }
-        javascriptGenerator.forBlock['get_computed_style'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+
+        javascriptGenerator.forBlock['element_event_object'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            const key = getValue(block, generator, 'key');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `${value}.${key}`
+        }
+
+        javascriptGenerator.forBlock['get_computed_style'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
             return `getComputedStyle(${value})`
         }
 
-        javascriptGenerator.forBlock['style_opacity'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['get_bounding_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `${value}.getBoundingClientRect()`
+        }
+
+        javascriptGenerator.forBlock['bounding_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
+            const key = getValue(block, generator, 'key');
+            if (!value) {
+                throw new Error(block.id);
+            }
+            return `${value}.${key}`
+        }
+
+        javascriptGenerator.forBlock['style_opacity'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{opacity:'${value}'}`
         }
 
-        javascriptGenerator.forBlock['style_visibility'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['style_visibility'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{visibility:'${value}'}`
         }
 
-        javascriptGenerator.forBlock['style_z_index'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['style_z_index'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{zIndex:'${value}'}`
         }
 
-        javascriptGenerator.forBlock['style_overflow'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['style_overflow'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{overflow:'${value}'}`
         }
 
-        javascriptGenerator.forBlock['style_filter'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['style_filter'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{filter:'${value}'}`
         }
 
-        javascriptGenerator.forBlock['backdrop_filter'] = function (block: Blockly.Block) {
-            const value = block.getFieldValue('value');
+        javascriptGenerator.forBlock['backdrop_filter'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const value = getValue(block, generator, 'value');
             return `{backdropFilter:'${value}'}`
         }
 

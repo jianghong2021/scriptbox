@@ -191,7 +191,47 @@ export namespace WebCanvas {
         },
         {
             "key": "ctx_rect",
-            "message0": "%1 %{ctx_rect} x %2 y %3 %{width} %4 %{height} %5",
+            "message0": "%1 %{ctx_rect} x %2 y %3 %{width} %4 %{height} %5 %{ctx_radii} %6",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "width",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "height",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "radius",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
+            "key": "ctx_clear_rect",
+            "message0": "%1 %{ctx_clear_rect} x %2 y %3 %{width} %4 %{height} %5",
             "args0": [
                 {
                     "type": "input_value",
@@ -259,6 +299,104 @@ export namespace WebCanvas {
                     "check": "Number"
                 }
 
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
+            "key": "ctx_restore",
+            "message0": "%1 %{ctx_restore}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_save",
+            "message0": "%1 %{ctx_save}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "colour": 190
+        },
+        {
+            "key": "ctx_rotate",
+            "message0": "%1 %{ctx_rotate} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "value",
+                    "check": "Number"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
+            "key": "ctx_scale",
+            "message0": "%1 %{ctx_scale} x %2 y %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                }
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
+            "key": "ctx_translate",
+            "message0": "%1 %{ctx_translate} x %2 y %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                }
             ],
             "nextStatement": null,
             "previousStatement": null,
@@ -520,7 +658,65 @@ export namespace WebCanvas {
             return `${ctx}.arc(${x}, ${y}, ${radius}, ${startAngle}, ${endAngle});`;
         }
 
+        javascriptGenerator.forBlock['ctx_restore'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.restore();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_save'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.save();`;
+        }
+
+        javascriptGenerator.forBlock['ctx_rotate'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const value = getValue(block, generator, 'value');
+            if (!ctx) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.rotate(${value});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_scale'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            if (!ctx||!x||!y) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.scale(${x}, ${y});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_translate'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            if (!ctx||!x||!y) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.translate(${x}, ${y});`;
+        }
+
         javascriptGenerator.forBlock['ctx_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            const width = getValue(block, generator, 'width');
+            const height = getValue(block, generator, 'height');
+            const radiius = getValue(block, generator, 'radius');
+            if (!ctx || x === undefined || y === undefined || width === undefined || height === undefined) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.roundRect(${x}, ${y}, ${width}, ${height}, ${radiius});`;
+        }
+
+        javascriptGenerator.forBlock['ctx_clear_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');
             const y = getValue(block, generator, 'y');
@@ -529,7 +725,7 @@ export namespace WebCanvas {
             if (!ctx || x === undefined || y === undefined || width === undefined || height === undefined) {
                 throw new Error(block.id);
             }
-            return `${ctx}.rect(${x}, ${y}, ${width}, ${height});`;
+            return `${ctx}.clearRect(${x}, ${y}, ${width}, ${height});`;
         }
 
         javascriptGenerator.forBlock['ctx_begin_path'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
