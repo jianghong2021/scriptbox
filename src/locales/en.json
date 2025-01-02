@@ -495,5 +495,18 @@
     "ctx_rotate": "Rotate",
     "ctx_scale": "Scale",
     "ctx_translate": "Translate",
-    "ctx_radii": "Radius"
+    "ctx_radii": "Radius",
+    "event_load": "Load",
+    "event_error": "Error",
+    "event_contextmenu": "Context menu",
+    "event_drop": "Drop",
+    "event_dragover": "Drag over",
+    "event_dragstart": "Drag start",
+    "event_dragend": "Drag end",
+    "event_dragenter": "Drag enter",
+    "event_dragleave": "Drag leave",
+    "event_drag": "Drag",
+    "element_event_dataTransfer_files": "List of dropped files",
+    "element_draggable": "Draggable",
+    "element_contenteditable": "Editable"
 }

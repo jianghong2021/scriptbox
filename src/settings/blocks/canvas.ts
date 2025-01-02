@@ -579,7 +579,7 @@ export namespace WebCanvas {
             const y = getValue(block, generator, 'y');
             const width = getValue(block, generator, 'width');
             const height = getValue(block, generator, 'height');
-            if (!img || x === undefined || y === undefined || width === undefined || height === undefined) {
+            if (!img || !x || !y || !width || !height) {
                 throw new Error(block.id);
             }
             return `${ctx}.drawImage(${img}, ${x}, ${y}, ${width}, ${height});\n`;
@@ -596,7 +596,7 @@ export namespace WebCanvas {
             const y = getValue(block, generator, 'y');
             const width = getValue(block, generator, 'width');
             const height = getValue(block, generator, 'height');
-            if (!img || x === undefined || y === undefined || width === undefined || height === undefined || sx === undefined || sy === undefined || swidth === undefined || sheight === undefined) {
+            if (!img || !sx || !sy || !swidth || !sheight || !x || !y || !width || !height) {
                 throw new Error(block.id);
             }
             return `${ctx}.drawImage(${img}, ${sx}, ${sy}, ${swidth}, ${sheight}, ${x}, ${y}, ${width}, ${height});\n`;
@@ -614,10 +614,10 @@ export namespace WebCanvas {
             const ctx = getValue(block, generator, 'ctx');
             const width = getValue(block, generator, 'width');
             const color = getValue(block, generator, 'color');
-            if (!ctx || width === undefined || color === undefined) {
+            if (!ctx || !width || !color) {
                 throw new Error(block.id);
             }
-            return `${ctx}.strokeStyle = '${color}'; ${ctx}.lineWidth = ${width};`;
+            return `${ctx}.strokeStyle = '${color}';\n ${ctx}.lineWidth = ${width};\n`;
         }
 
         javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -625,7 +625,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.stroke();`;
+            return `${ctx}.stroke();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_fill'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -633,7 +633,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.fill();`;
+            return `${ctx}.fill();\n`;
         }
 
         javascriptGenerator.forBlock['set_fill_style'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -642,7 +642,7 @@ export namespace WebCanvas {
             if (!ctx || !color) {
                 throw new Error(block.id);
             }
-            return `${ctx}.fillStyle = '${color}';`;
+            return `${ctx}.fillStyle = '${color}';\n`;
         }
 
         javascriptGenerator.forBlock['ctx_arc'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -655,7 +655,7 @@ export namespace WebCanvas {
             if (!ctx || !x || !y || !radius || !startAngle || !endAngle) {
                 throw new Error(block.id);
             }
-            return `${ctx}.arc(${x}, ${y}, ${radius}, ${startAngle}, ${endAngle});`;
+            return `${ctx}.arc(${x}, ${y}, ${radius}, ${startAngle}, ${endAngle});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_restore'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -663,7 +663,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.restore();`;
+            return `${ctx}.restore();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_save'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -671,7 +671,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.save();`;
+            return `${ctx}.save();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_rotate'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -680,27 +680,27 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.rotate(${value});`;
+            return `${ctx}.rotate(${value});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_scale'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');
             const y = getValue(block, generator, 'y');
-            if (!ctx||!x||!y) {
+            if (!ctx || !x || !y) {
                 throw new Error(block.id);
             }
-            return `${ctx}.scale(${x}, ${y});`;
+            return `${ctx}.scale(${x}, ${y});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_translate'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');
             const y = getValue(block, generator, 'y');
-            if (!ctx||!x||!y) {
+            if (!ctx || !x || !y) {
                 throw new Error(block.id);
             }
-            return `${ctx}.translate(${x}, ${y});`;
+            return `${ctx}.translate(${x}, ${y});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -713,7 +713,7 @@ export namespace WebCanvas {
             if (!ctx || x === undefined || y === undefined || width === undefined || height === undefined) {
                 throw new Error(block.id);
             }
-            return `${ctx}.roundRect(${x}, ${y}, ${width}, ${height}, ${radiius});`;
+            return `${ctx}.roundRect(${x}, ${y}, ${width}, ${height}, ${radiius});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_clear_rect'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -722,10 +722,10 @@ export namespace WebCanvas {
             const y = getValue(block, generator, 'y');
             const width = getValue(block, generator, 'width');
             const height = getValue(block, generator, 'height');
-            if (!ctx || x === undefined || y === undefined || width === undefined || height === undefined) {
+            if (!ctx || !x || !y || !width || !height) {
                 throw new Error(block.id);
             }
-            return `${ctx}.clearRect(${x}, ${y}, ${width}, ${height});`;
+            return `${ctx}.clearRect(${x}, ${y}, ${width}, ${height});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_begin_path'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -733,7 +733,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.beginPath();`;
+            return `${ctx}.beginPath();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_close_path'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -741,7 +741,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.closePath();`;
+            return `${ctx}.closePath();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_move_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -749,7 +749,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.moveTo();`;
+            return `${ctx}.moveTo();\n`;
         }
 
         javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -757,7 +757,7 @@ export namespace WebCanvas {
             if (!ctx) {
                 throw new Error(block.id);
             }
-            return `${ctx}.lineTo();`;
+            return `${ctx}.lineTo();\n`;
         }
 
         javascriptGenerator.forBlock['to_img_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -767,7 +767,7 @@ export namespace WebCanvas {
             if (!canvs || type === undefined || tp === undefined) {
                 throw new Error(block.id);
             }
-            return `${canvs}.toDataURL('${type}', ${tp});`;
+            return `${canvs}.toDataURL('${type}', ${tp});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -777,7 +777,17 @@ export namespace WebCanvas {
                 const line = generator.blockToCode(body)
                 lines = (typeof line === 'string' ? line : line.join(''))
             }
-            return `requestAnimationFrame(() => {${lines}});`;
+            return `requestAnimationFrame(() => {${lines}});\n`;
+        }
+
+        javascriptGenerator.forBlock['request_animation_frame'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const body = block.getInputTargetBlock('body0');
+            let lines = ''
+            if (body) {
+                const line = generator.blockToCode(body)
+                lines = (typeof line === 'string' ? line : line.join('\n'))
+            }
+            return `requestAnimationFrame(() => {${lines}});\n`;
         }
     }
 }

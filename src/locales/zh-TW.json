@@ -495,5 +495,18 @@
     "ctx_rotate": "旋轉",
     "ctx_scale": "縮放",
     "ctx_translate": "平移",
-    "ctx_radii": "圓角"
+    "ctx_radii": "圓角",
+    "event_load": "載入",
+    "event_error": "錯誤",
+    "event_contextmenu": "上下文功能表",
+    "event_drop": "被放置",
+    "event_dragover": "拖動至目標內",
+    "event_dragstart": "拖動開始",
+    "event_dragend": "拖動結束",
+    "event_dragenter": "拖動剛進入目標",
+    "event_dragleave": "拖動離開目標",
+    "event_drag": "拖動",
+    "element_event_dataTransfer_files": "放置文件列表",
+    "element_draggable": "可拖動",
+    "element_contenteditable": "可編輯"
 }

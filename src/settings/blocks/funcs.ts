@@ -207,7 +207,7 @@ export namespace Funcs {
             if(block.outputConnection?.targetBlock()) {
                 return `${func.replace(/['"]/g, '')}(...${args || '[]'})`;
             }
-            return `${func.replace(/['"]/g, '')}(...${args || '[]'});`;
+            return `${func.replace(/['"]/g, '')}(...${args || '[]'});\n`;
         }
     }
 }

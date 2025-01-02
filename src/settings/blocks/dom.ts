@@ -12,82 +12,28 @@ export namespace Dom {
                     "type": "field_dropdown",
                     "name": "value",
                     "options": [
-                        [
-                            "ID",
-                            "id"
-                        ],
-                        [
-                            "%{element_class}",
-                            "class"
-                        ],
-                        [
-                            "%{element_title}",
-                            "title"
-                        ],
-                        [
-                            "%{element_name}",
-                            "name"
-                        ],
-                        [
-                            "%{element_html}",
-                            "innerHTML"
-                        ],
-                        [
-                            "%{element_text}",
-                            "innerText"
-                        ],
-                        [
-                            "%{element_style}",
-                            "style"
-                        ],
-                        [
-                            "%{element_src}",
-                            "src"
-                        ],
-                        [
-                            "%{element_src_object}",
-                            "srcObject"
-                        ],
-                        [
-                            "%{element_href}",
-                            "href"
-                        ],
-                        [
-                            "%{element_width}",
-                            "width"
-                        ],
-                        [
-                            "%{element_height}",
-                            "height"
-                        ],
-                        [
-                            "%{element_disabled}",
-                            "disabled"
-                        ],
-                        [
-                            "%{element_value}",
-                            "value"
-                        ],
-                        [
-                            "%{element_checked}",
-                            "checked"
-                        ],
-                        [
-                            "%{element_autoplay}",
-                            "autoplay"
-                        ],
-                        [
-                            "%{element_controls}",
-                            "controls"
-                        ],
-                        [
-                            "%{element_loop}",
-                            "loop"
-                        ],
-                        [
-                            "%{element_muted}",
-                            "muted"
-                        ]
+                        ["ID", "id"],
+                        ["%{element_class}", "class"],
+                        ["%{element_title}", "title"],
+                        ["%{element_name}", "name"],
+                        ["%{element_html}", "innerHTML"],
+                        ["%{element_text}", "innerText"],
+                        ["%{element_style}", "style"],
+                        ["%{element_hidden}", "hidden"],
+                        ["%{element_src}", "src"],
+                        ["%{element_src_object}", "srcObject"],
+                        ["%element_draggable", "draggable"],
+                        ["%element_contenteditable", "contenteditable"],
+                        ["%{element_href}", "href"],
+                        ["%{element_width}", "width"],
+                        ["%{element_height}", "height"],
+                        ["%{element_disabled}", "disabled"],
+                        ["%{element_value}", "value"],
+                        ["%{element_checked}", "checked"],
+                        ["%{element_autoplay}", "autoplay"],
+                        ["%{element_controls}", "controls"],
+                        ["%{element_loop}", "loop"],
+                        ["%{element_muted}", "muted"]
                     ]
                 }
             ],
@@ -698,6 +644,8 @@ export namespace Dom {
                     "type": "field_dropdown",
                     "name": "event",
                     "options": [
+                        ["%{event_load}", "load"],
+                        ["%{event_error}", "error"],
                         ["%{event_change}", "change"],
                         ["%{event_input}", "input"],
                         ["%{event_focus}", "focus"],
@@ -714,7 +662,15 @@ export namespace Dom {
                         ["%{mouse_move}", "mousemove"],
                         ["%{event_contextmenu}", "contextmenu"],
                         ["%{event_dblclick}", "dblclick"],
-                        ["%{event_loadedmetadata}", "loadedmetadata"]
+                        ["%{event_loadedmetadata}", "loadedmetadata"],
+                        ["%{event_wheel}", "wheel"],
+                        ["%{event_drop}", "drop"],
+                        ["%{event_dragover}", "dragover"],
+                        ["%{event_dragenter}", "dragenter"],
+                        ["%{event_dragleave}", "dragleave"],
+                        ["%{event_dragend}", "dragend"],
+                        ["%{event_dragstart}", "dragstart"],
+                        ["%{event_drag}", "drag"],
                     ]
                 },
                 {
@@ -764,11 +720,12 @@ export namespace Dom {
                         ["%{element_event_screenX}", "screenX"],
                         ["%{element_event_screenY}", "screenY"],
                         ["%{element_event_x}", "x"],
-                        ["%{element_event_y}", "y"]
+                        ["%{element_event_y}", "y"],
+                        ["%{element_event_dataTransfer_files}", "dataTransfer.files"],
                     ]
                 }
             ],
-            "output": "Object",
+            "output": ["Object", "String", "Number","Boolean"],
             "colour": 100
         },
         {
@@ -981,7 +938,7 @@ export namespace Dom {
             return block.getFieldValue('value');
         }
         javascriptGenerator.forBlock['element_attribute'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const val = getValue(block, generator, 'value')||'';
+            const val = getValue(block, generator, 'value') || '';
             return val
         }
         javascriptGenerator.forBlock['attribute_selector'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
