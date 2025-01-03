@@ -214,7 +214,9 @@ export default function () {
         if (!item) {
             return
         }
-        ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
+        saveCode().then(()=>{
+            return ComUtils.callChromeMethod('runScript', { id: item.id })
+        }).then(() => {
             MessageBox.success(ComUtils.tr('run_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('run_fail'))

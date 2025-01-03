@@ -5,10 +5,10 @@ export const menus = [
         title:ComUtils.tr('home'),
         path: '/'
     },
-    // {
-    //     title:ComUtils.tr('scripts'),
-    //     path: '/scripts'
-    // },
+    {
+        title:ComUtils.tr('options'),
+        path: '/options'
+    },
     {
         title:ComUtils.tr('editor'),
         path: '/editor'

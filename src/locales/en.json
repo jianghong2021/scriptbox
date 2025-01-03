@@ -508,5 +508,10 @@
     "event_drag": "Drag",
     "element_event_dataTransfer_files": "List of dropped files",
     "element_draggable": "Draggable",
-    "element_contenteditable": "Editable"
+    "element_contenteditable": "Editable",
+    "get_element_tips": "Get element by selector",
+    "element_object_tips": "Page element structure object, including child elements",
+    "element_title_tips": "Get page title or set title",
+    "element_body_tips": "Get page body element, usually insert new element into body",
+    "get_element_all_tips": "Get all elements by selector"
 }

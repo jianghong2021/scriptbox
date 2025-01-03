@@ -211,5 +211,8 @@
     },
     "how_to_use":{
         "message":"如何使用？"
+    },
+    "options":{
+        "message":"选项"
     }
 }

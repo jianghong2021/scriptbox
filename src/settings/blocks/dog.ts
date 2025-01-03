@@ -263,68 +263,68 @@ export namespace Dog {
             "output": "Promise",
             "colour": 360
         },
-        {
-            "key": "desktop_capture",
-            "message0": "%{desktop_capture} \n %{desktop_capture_screen} %1 %{desktop_capture_window} %2 %{desktop_capture_tab} %3 %{desktop_capture_audio} %4",
-            "args0": [
-                {
-                    "type": "field_checkbox",
-                    "name": "screen",
-                    "checked": true
-                },
-                {
-                    "type": "field_checkbox",
-                    "name": "window",
-                    "checked": false
-                },
-                {
-                    "type": "field_checkbox",
-                    "name": "tab",
-                    "checked": false
-                },
-                {
-                    "type": "field_checkbox",
-                    "name": "audio",
-                    "checked": false
-                },
-            ],
-            "output": "Promise",
-            "colour": 360
-        }, {
-            "key": "desktop_capture_result",
-            "message0": "%{from} %1 %{get} %2",
-            "args0": [
-                {
-                    "type": "input_value",
-                    "name": "result",
-                    "check": "Object"
-                },
-                {
-                    "type": "field_dropdown",
-                    "name": "key",
-                    "options": [
-                        ["%{desktop_capture_result_streamId}", "streamId"],
-                        ["%{desktop_capture_result_requestId}", "desktopMediaRequestId"],
-                    ]
-                },
-            ],
-            "output": ["String", "Number"],
-            "colour": 360
-        },
-        {
-            "key": "cancel_desktop_capture",
-            "message0": "%{cancel_desktop_capture} %1",
-            "args0": [
-                {
-                    "type": "input_value",
-                    "name": "args",
-                    "check": "Number"
-                }
-            ],
-            "nextStatement": null,
-            "previousStatement": null,
-            "colour": 360
-        },
+        // {
+        //     "key": "desktop_capture",
+        //     "message0": "%{desktop_capture} \n %{desktop_capture_screen} %1 %{desktop_capture_window} %2 %{desktop_capture_tab} %3 %{desktop_capture_audio} %4",
+        //     "args0": [
+        //         {
+        //             "type": "field_checkbox",
+        //             "name": "screen",
+        //             "checked": true
+        //         },
+        //         {
+        //             "type": "field_checkbox",
+        //             "name": "window",
+        //             "checked": false
+        //         },
+        //         {
+        //             "type": "field_checkbox",
+        //             "name": "tab",
+        //             "checked": false
+        //         },
+        //         {
+        //             "type": "field_checkbox",
+        //             "name": "audio",
+        //             "checked": false
+        //         },
+        //     ],
+        //     "output": "Promise",
+        //     "colour": 360
+        // }, {
+        //     "key": "desktop_capture_result",
+        //     "message0": "%{from} %1 %{get} %2",
+        //     "args0": [
+        //         {
+        //             "type": "input_value",
+        //             "name": "result",
+        //             "check": "Object"
+        //         },
+        //         {
+        //             "type": "field_dropdown",
+        //             "name": "key",
+        //             "options": [
+        //                 ["%{desktop_capture_result_streamId}", "streamId"],
+        //                 ["%{desktop_capture_result_requestId}", "desktopMediaRequestId"],
+        //             ]
+        //         },
+        //     ],
+        //     "output": ["String", "Number"],
+        //     "colour": 360
+        // },
+        // {
+        //     "key": "cancel_desktop_capture",
+        //     "message0": "%{cancel_desktop_capture} %1",
+        //     "args0": [
+        //         {
+        //             "type": "input_value",
+        //             "name": "args",
+        //             "check": "Number"
+        //         }
+        //     ],
+        //     "nextStatement": null,
+        //     "previousStatement": null,
+        //     "colour": 360
+        // },
     ]
 
     export function init() {

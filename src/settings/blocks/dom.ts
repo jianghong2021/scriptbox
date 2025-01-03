@@ -71,6 +71,7 @@ export namespace Dom {
                 }
             ],
             "output": "element",
+            "tooltip": "%{get_element_tips}",
             "colour": 100
         },
         {
@@ -117,19 +118,22 @@ export namespace Dom {
             "key": "element_object",
             "message0": "%{element_object}",
             "output": "Object",
-            "colour": 100
+            "colour": 100,
+            "tooltip": "%{element_object_tips}",
         },
         {
             "key": "element_title",
             "message0": "%{element_page_title}",
             "output": "String",
-            "colour": 100
+            "colour": 100,
+            "tooltip": "%{element_title_tips}",
         },
         {
             "key": "element_body",
             "message0": "%{element_body}",
             "output": "element",
-            "colour": 100
+            "colour": 100,
+            "tooltip": "%{element_body_tips}",
         },
         {
             "key": "get_element_all",
@@ -142,6 +146,7 @@ export namespace Dom {
                 }
             ],
             "output": "Array",
+            "tooltip": "%{get_element_all_tips}",
             "colour": 100
         },
         {

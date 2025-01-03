@@ -12,6 +12,10 @@ export const routes: RouteDefinition[] = [
         component: lazy(() => import("../settings/pages/Scripts")),
     },
     {
+        path: "/options",
+        component: lazy(() => import("../settings/pages/Options")),
+    },
+    {
         path: "/editor",
         component: lazy(() => import("../settings/pages/Editor")),
     },
