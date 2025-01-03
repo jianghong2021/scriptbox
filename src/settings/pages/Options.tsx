@@ -1,52 +1,167 @@
+import { OptionsApi } from "@/service/options-api"
 import { ProjectService } from "@/service/projects-api"
 import { Backups } from "@/utils/backups"
 import { ComUtils } from "@/utils/Com"
-import { createSignal, For, onMount } from "solid-js"
+import { createSignal, For, onMount, Show } from "solid-js"
+import MyButton from "../com/MyButton"
+import { MessageBox } from "@/utils/messagebox"
+import { BACKUP_NAME } from "@/utils/backups/conf"
+import { BrowserUtils } from "@/us/browser"
 
 export default function () {
-    const backups = ["dropbox", "local"]
+    const backups: BackupsType[] = ["local", "dropbox",]
     const [form, setForm] = createSignal<OptionsInfo>({
         backups: {
             enable: false,
-            type: "dropbox"
+            type: "local" as BackupsType
         }
     })
+    const [manualBackupLoading, setManualBackupLoading] = createSignal(false)
+    const [cloudRestoreLoading, setCloudRestoreLoading] = createSignal(false)
+    const [backupsAuth, setBackupsAuth] = createSignal(false)
     const setFormValue = (k: string, val: any) => {
-        const obj = { ...form() }
-        Reflect.set(obj, k, val)
+        let obj = { ...form() }
+        let keys = k.split('.')
+        if (keys.length > 1) {
+            const target = Reflect.get(obj, keys[0])
+            Reflect.set(target, keys[1], val)
+        } else {
+            Reflect.set(obj, k, val)
+        }
         setForm(obj)
+        OptionsApi.save(obj)
     }
 
-    const auth = async () => {
+    const authBackups = async () => {
         Backups.auth()
     }
 
-    const loadData = async ()=>{
-        // Backups.load()
-        const ar = await ProjectService.list()
-        Backups.save(ar)
+    const manualBackup = async () => {
+        if (manualBackupLoading()) {
+            return
+        }
+        setManualBackupLoading(true)
+        try {
+            await Backups.save()
+            MessageBox.success(ComUtils.tr('backup_success'))
+        } catch (error) {
+            MessageBox.error(ComUtils.tr('backup_fail'))
+            console.log(error)
+        }
+        setManualBackupLoading(false)
+    }
+
+    const cloudRestore = async () => {
+        if (cloudRestoreLoading()) {
+            return
+        }
+        setCloudRestoreLoading(true)
+        try {
+            const res = await Backups.load()
+            if (!res) {
+                MessageBox.error(ComUtils.tr('restore_fail_empty'))
+                setCloudRestoreLoading(false)
+                return
+            }
+            setForm({ ...res.conf })
+            await ProjectService.saveAll(res.projects)
+            await OptionsApi.save(res.conf)
+            MessageBox.success(ComUtils.tr('restore_success'))
+        } catch (error) {
+            MessageBox.error(ComUtils.tr('restore_fail'))
+            console.log(error)
+        }
+        setCloudRestoreLoading(false)
+    }
+
+    const loadData = async () => {
+        const backupsAuthRes = await Backups.isAuth()
+        setBackupsAuth(backupsAuthRes)
+
+        const conf = await OptionsApi.getConfig()
+        if (conf) {
+            setForm(conf)
+        }
+    }
+
+    const localBackups = async () => {
+        if (manualBackupLoading()) {
+            return
+        }
+        setManualBackupLoading(true)
+        try {
+            const blob = await Backups.packBackup()
+            ComUtils.downloadFile(URL.createObjectURL(blob), ComUtils.tr('app_name') + '-' + BACKUP_NAME)
+            MessageBox.success(ComUtils.tr('backup_success'))
+        } catch (error) {
+            console.log(error)
+            MessageBox.error(ComUtils.tr('backup_fail'))
+        }
+        setManualBackupLoading(false)
+    }
+
+    const localRestore = async () => {
+        if (cloudRestoreLoading()) {
+            return
+        }
+        setCloudRestoreLoading(true)
+        try {
+            const file = await BrowserUtils.openFile() as File
+            if (!file) {
+                return
+            }
+            const res = await Backups.unpackBackup(file)
+            setForm({ ...res.conf })
+            await ProjectService.saveAll(res.projects)
+            await OptionsApi.save(res.conf)
+            MessageBox.success(ComUtils.tr('restore_success'))
+        } catch (error) {
+            MessageBox.error(ComUtils.tr('restore_fail'))
+        }
+        setCloudRestoreLoading(false)
     }
 
     onMount(() => {
         loadData()
     })
-    return <div class="px-5 py-5 max-w-4xl mx-auto">
-        <div>
-            <h4 class="flex items-center justify-between gap-2">
+
+    const LocalBackup = <div class="flex items-center gap-4">
+        <MyButton text={ComUtils.tr('local_backups')} loading={manualBackupLoading} onclick={localBackups} />
+        <MyButton text={ComUtils.tr('local_restore')} loading={cloudRestoreLoading} onclick={localRestore} />
+    </div>
+
+    return <div class="flex flex-col gap-6 px-5 py-5 max-w-5xl mx-auto">
+        <div class=" bg-[#222222] border border-[#3a3a3a] rounded p-4">
+            <h4 class="flex items-center justify-between gap-2 mb-5">
                 <span>
-                    backups
+                    {ComUtils.tr('backups')}
                 </span>
                 <select value={form().backups.type} onchange={(e) => setFormValue('backups.type', e.target.value as any)}>
                     <For each={backups}>
                         {
                             val => <option value={val}>
-                                {ComUtils.tr(val)}
+                                {ComUtils.tr('backup_' + val)}
                             </option>
                         }
                     </For>
                 </select>
             </h4>
-            <button onclick={auth}>auth</button>
+            <Show when={form().backups.type !== 'local'} fallback={LocalBackup}>
+                <Show when={!backupsAuth()} fallback={<button class="btn" onclick={authBackups}>{ComUtils.tr('auth')}</button>}>
+                    <div class="flex flex-col gap-3 items-start">
+                        <label class="text-[#999] align-middle">
+                            <input type="checkbox" checked={form().backups.enable} onchange={(e) => setFormValue('backups.enable', e.target.checked)} />
+                            <span class=" ml-1">
+                                {ComUtils.tr('auto_backup')}
+                            </span>
+                        </label>
+                        <div class="flex items-center gap-4">
+                            <MyButton text={ComUtils.tr('manual_backup')} loading={manualBackupLoading} onclick={manualBackup} />
+                            <MyButton text={ComUtils.tr('cloud_restore')} loading={cloudRestoreLoading} onclick={cloudRestore} />
+                        </div>
+                    </div>
+                </Show>
+            </Show>
         </div>
     </div>
 }

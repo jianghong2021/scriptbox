@@ -211,5 +211,50 @@
     },
     "how_to_use":{
         "message":"How to use?"
-    }
+    },
+    "options": {
+        "message": "Options"
+    },
+    "auth": {
+        "message": "Authorization"
+    },
+    "manual_backup": {
+        "message": "Manual backup"
+    },
+    "cloud_restore": {
+        "message": "Cloud restore"
+    },
+    "backups": {
+        "message": "Backups"
+    },
+    "backup_fail": {
+        "message": "Backup failed"
+    },
+    "backup_success": {
+        "message": "Backup succeeded"
+    },
+    "restore_fail_empty": {
+        "message": "Backup data is empty"
+    },
+    "restore_success": {
+        "message": "Restore succeeded"
+    },
+    "restore_fail": {
+        "message": "Restore failed"
+    },
+    "local_backups": {
+        "message": "Local backups"
+    },
+    "local_restore": {
+        "message": "Local restore"
+    },
+    "auto_backup": {
+        "message": "Auto backup"
+    },
+    "backup_local": {
+        "message": "Backup locally"
+    },
+    "backup_dropbox": {
+        "message": "Backup on Dropbox"
+    } 
 }

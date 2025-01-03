@@ -155,64 +155,106 @@
     "refresh": {
         "message": "刷新"
     },
-    "refresh_success":{
-        "message":"刷新成功"
+    "refresh_success": {
+        "message": "刷新成功"
     },
-    "refresh_fail":{
-        "message":"刷新失败"
+    "refresh_fail": {
+        "message": "刷新失败"
     },
     "editing": {
         "message": "正在编辑"
     },
-    "need_dev_mode":{
-        "message":"需要开启开发者模式"
+    "need_dev_mode": {
+        "message": "需要开启开发者模式"
     },
-    "project_type":{
-        "message":"项目类型"
+    "project_type": {
+        "message": "项目类型"
     },
-    "project_type_content":{
-        "message":"内容脚本"
+    "project_type_content": {
+        "message": "内容脚本"
     },
-    "project_type_window":{
-        "message":"独立窗口"
+    "project_type_window": {
+        "message": "独立窗口"
     },
-    "project_window":{
-        "message":"项目窗口"
+    "project_window": {
+        "message": "项目窗口"
     },
-    "project_window_icon":{
-        "message":"项目窗口图标(链接或base64)"
+    "project_window_icon": {
+        "message": "项目窗口图标(链接或base64)"
     },
-    "script_window_icon":{
-        "message":"脚本窗口图标"
+    "script_window_icon": {
+        "message": "脚本窗口图标"
     },
-    "script_window_name":{
-        "message":"脚本窗口名称"
+    "script_window_name": {
+        "message": "脚本窗口名称"
     },
-    "script_window_width":{
-        "message":"脚本窗口宽度"
+    "script_window_width": {
+        "message": "脚本窗口宽度"
     },
-    "script_window_height":{
-        "message":"脚本窗口高度"
+    "script_window_height": {
+        "message": "脚本窗口高度"
     },
-    "script_window_left":{
-        "message":"脚本窗口左边距"
+    "script_window_left": {
+        "message": "脚本窗口左边距"
     },
-    "script_window_top":{
-        "message":"脚本窗口上边距"
+    "script_window_top": {
+        "message": "脚本窗口上边距"
     },
-    "run_success":{
-        "message":"运行成功"
+    "run_success": {
+        "message": "运行成功"
     },
-    "run_fail":{
-        "message":"运行失败"
+    "run_fail": {
+        "message": "运行失败"
     },
-    "run":{
-        "message":"运行"
+    "run": {
+        "message": "运行"
     },
-    "how_to_use":{
-        "message":"如何使用？"
+    "how_to_use": {
+        "message": "如何使用？"
     },
-    "options":{
-        "message":"选项"
+    "options": {
+        "message": "选项"
+    },
+    "auth": {
+        "message": "授权"
+    },
+    "manual_backup": {
+        "message": "手动备份"
+    },
+    "cloud_restore": {
+        "message": "云端恢复"
+    },
+    "backups": {
+        "message": "备份"
+    },
+    "backup_fail": {
+        "message": "备份失败"
+    },
+    "backup_success": {
+        "message": "备份成功"
+    },
+    "restore_fail_empty": {
+        "message": "备份数据为空"
+    },
+    "restore_success": {
+        "message": "恢复成功"
+    },
+    "restore_fail": {
+        "message": "恢复失败"
+    },
+    "local_backups": {
+        "message": "本地备份"
+    },
+    "local_restore": {
+        "message": "本地恢复"
+    },
+    "auto_backup": {
+        "message": "自动备份"
+    },
+    "backup_local": {
+        "message": "本地备份"
+    },
+    "backup_dropbox": {
+        "message": "dropbox备份"
     }
 }

@@ -45,11 +45,20 @@ svg[display="none"]{
     padding: 0.25rem 0.5rem;
 }
 
+.btn-disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
 select,input,textarea{
     color: #fff;
     padding: 0.25rem 0.5rem;
     outline: none;
     background-color: #000;
+}
+
+label{
+    user-select: none;
 }
 
 .table thead{

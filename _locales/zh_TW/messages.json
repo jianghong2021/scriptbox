@@ -211,5 +211,50 @@
     },
     "how_to_use":{
         "message":"如何使用？"
-    }
+    },
+    "options": {
+        "message": "選項"
+    },
+    "auth": {
+        "message": "授權"
+    },
+    "manual_backup": {
+        "message": "手動備份"
+    },
+    "cloud_restore": {
+        "message": "雲端恢復"
+    },
+    "backups": {
+        "message": "備份"
+    },
+    "backup_fail": {
+        "message": "備份失敗"
+    },
+    "backup_success": {
+        "message": "備份成功"
+    },
+    "restore_fail_empty": {
+        "message": "備份資料為空"
+    },
+    "restore_success": {
+        "message": "恢復成功"
+    },
+    "restore_fail": {
+        "message": "恢復失敗"
+    },
+    "local_backups": {
+        "message": "本地備份"
+    },
+    "local_restore": {
+        "message": "本地恢復"
+    },
+    "auto_backup": {
+        "message": "自動備份"
+    },
+    "backup_local": {
+        "message": "本地備份"
+    },
+    "backup_dropbox": {
+        "message": "Dropbox備份"
+    } 
 }

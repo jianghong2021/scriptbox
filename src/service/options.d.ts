@@ -1,6 +1,6 @@
-type BackupsType = 'dropbox'
+type BackupsType = 'dropbox' | 'local'
 interface OptionsInfo {
-    backups:{
+    backups: {
         enable: boolean
         type: BackupsType
     }
