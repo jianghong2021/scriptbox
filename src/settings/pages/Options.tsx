@@ -147,7 +147,7 @@ export default function () {
                 </select>
             </h4>
             <Show when={form().backups.type !== 'local'} fallback={LocalBackup}>
-                <Show when={!backupsAuth()} fallback={<button class="btn" onclick={authBackups}>{ComUtils.tr('auth')}</button>}>
+                <Show when={backupsAuth()} fallback={<button class="btn" onclick={authBackups}>{ComUtils.tr('auth')}</button>}>
                     <div class="flex flex-col gap-3 items-start">
                         <label class="text-[#999] align-middle">
                             <input type="checkbox" checked={form().backups.enable} onchange={(e) => setFormValue('backups.enable', e.target.checked)} />
