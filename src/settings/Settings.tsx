@@ -3,9 +3,10 @@ import { routes } from "../router/settings";
 import Layout from "./com/Layout";
 import '@/assets/css/settings.css'
 import { ComUtils } from "@/utils/Com";
-import { DropboxUtils } from "@/utils/backups/dropbox";
+import { Backups } from "@/utils/backups";
+
 export default function () {
-    DropboxUtils.init()
+    Backups.init('dropbox')
     ComUtils.callChromeMethod('setSettingTab',{})
     return <MemoryRouter root={Layout}>
         {routes}

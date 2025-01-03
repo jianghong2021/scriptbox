@@ -1,4 +1,5 @@
-import { DropboxUtils } from "@/utils/backups/dropbox"
+import { ProjectService } from "@/service/projects-api"
+import { Backups } from "@/utils/backups"
 import { ComUtils } from "@/utils/Com"
 import { createSignal, For, onMount } from "solid-js"
 
@@ -17,11 +18,13 @@ export default function () {
     }
 
     const auth = async () => {
-        DropboxUtils.auth()
+        Backups.auth()
     }
 
     const loadData = async ()=>{
-        DropboxUtils.getFiles()
+        // Backups.load()
+        const ar = await ProjectService.list()
+        Backups.save(ar)
     }
 
     onMount(() => {
