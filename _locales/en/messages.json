@@ -256,5 +256,8 @@
     },
     "backup_dropbox": {
         "message": "Backup on Dropbox"
-    } 
+    },
+    "auto_backup_last_time": {
+        "message": "Last backup time"
+    }
 }

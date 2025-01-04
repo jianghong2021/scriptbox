@@ -40,9 +40,38 @@ export class ChromeWorker {
                 ChromeWorker.settingTabID = 0
             }
         })
+
+        this.registerContentScript()
+        
     }
 
+    async registerContentScript() {
+        const scripts = await chrome.scripting.getRegisteredContentScripts()
 
+        const globalScript = scripts.find(script => script.id === "global")
+        if (globalScript) {
+            chrome.scripting.updateContentScripts([
+                {
+                    matches: ['*://*/*'],
+                    js: ['global.js'],
+                    runAt: 'document_start',
+                    world: 'MAIN',
+                    id: "global"
+                }
+            ])
+        }else{
+            chrome.scripting.registerContentScripts([
+                {
+                    matches: ['*://*/*'],
+                    js: ['global.js'],
+                    runAt: 'document_start',
+                    world: 'MAIN',
+                    id: "global"
+                }
+            ])
+        }
+        
+    }
 
     async openSettings() {
         chrome.tabs.query({}, async function (tabs) {

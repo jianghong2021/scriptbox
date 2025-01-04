@@ -256,5 +256,8 @@
     },
     "backup_dropbox": {
         "message": "Dropbox備份"
-    } 
+    },
+    "auto_backup_last_time": {
+        "message": "上次備份時間"
+    }
 }

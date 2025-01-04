@@ -1,7 +1,8 @@
 type BackupsType = 'dropbox' | 'local'
 interface OptionsInfo {
     backups: {
-        enable: boolean
+        auto: boolean
         type: BackupsType
+        autoTime: number
     }
 }

@@ -3,10 +3,13 @@ import { DropboxUtils } from "./dropbox";
 import { ProjectService } from "@/service/projects-api";
 import { OptionsApi } from "@/service/options-api";
 import { BACKUP_CONFIG_NAME, BACKUP_PROJECTS_NAME } from "./conf";
+import { CacheUtils } from "../cache";
 
+const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
     export const state = {
-        type: 'dropbox' as BackupsType
+        type: 'dropbox' as BackupsType,
+        lastBackupTime: Number(localStorage.getItem(AUTO_BACKUP_TIME_KEY) || 0)
     }
     let driver: BackupDriver | undefined
     export async function init(t: BackupsType) {
@@ -19,6 +22,24 @@ export namespace Backups {
                 break;
         }
         await driver?.init()
+        autoBackup()
+    }
+
+    async function autoBackup() {
+        const conf = await OptionsApi.getConfig()
+        if (!conf) {
+            return
+        }
+        if (!conf.backups.auto || !driver) {
+            return
+        }
+        const now = Date.now()
+        const autoTime = conf?.backups.autoTime || 1000 * 60 * 1
+        if (now - state.lastBackupTime < autoTime) {
+            return
+        }
+        state.lastBackupTime = now
+        await save()
     }
 
     export async function isAuth() {
@@ -28,8 +49,49 @@ export namespace Backups {
         return driver?.isAuth()
     }
 
-    export async function auth() {
-        return await driver?.auth()
+    export function auth() {
+        return new Promise((resolve, reject) => {
+            if (!driver) {
+                reject('driver is undefined')
+                return
+            }
+            let timer: any
+            let win: Window | null
+            const handler = (e: MessageEvent) => {
+                const { type, hash } = e.data
+                console.log(e.data)
+                if (type == 'backupAuth' && hash && driver) {
+                    clearTimeout(timer)
+                    window.removeEventListener('message', handler)
+                    win?.close()
+                    const params = new URLSearchParams(hash)
+                    const access_token = params.get('access_token')
+                    if (access_token) {
+                        const expires_in = params.get('expires_in')
+                        CacheUtils.set(driver.getCacheKey(), access_token, Date.now() + 1000 * Number(expires_in || 0))
+                        resolve(access_token)
+                    } else {
+                        reject('auth error')
+                    }
+                }
+            }
+            window.addEventListener('message', handler)
+            timer = setTimeout(() => {
+                window.removeEventListener('message', handler)
+                reject('auth timeout')
+            }, 1000 * 60)
+
+            driver.auth().then(url => {
+                win = window.open(url, '_blank')
+                if (!win) {
+                    reject('auth error')
+                    return
+                }
+                win.onload = () => {
+                    win?.postMessage({ type: 'backupAuth' }, '*')
+                }
+            }).catch(reject)
+        })
     }
 
     export async function save() {
@@ -53,6 +115,8 @@ export namespace Backups {
         zip.file(BACKUP_CONFIG_NAME, confBlob)
         const blob = await zip.generateAsync({ type: "blob" })
         await driver?.save(blob)
+
+        localStorage.setItem(AUTO_BACKUP_TIME_KEY, String(Date.now()))
     }
 
     export async function packBackup() {
@@ -107,6 +171,8 @@ export namespace Backups {
                 projects = JSON.parse(await file.async('string'))
             }
         }
+        await ProjectService.saveAll(projects)
+        await OptionsApi.save(conf)
         return { projects, conf }
     }
 }

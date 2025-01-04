@@ -1,6 +1,6 @@
 import { Dropbox, DropboxAuth, files } from "dropbox";
 import { CacheUtils } from "../cache";
-import { ACCESS_TOKEN_CAHCHE_KEY, BACKUP_NAME } from "./conf";
+import { ACCESS_TOKEN_CAHCHE_KEY, AUTH_DIRECT_URL, BACKUP_NAME } from "./conf";
 
 export class DropboxUtils implements BackupDriver {
     public authUtils = new DropboxAuth({
@@ -19,20 +19,11 @@ export class DropboxUtils implements BackupDriver {
     }
 
     public async init() {
-        const params = new URLSearchParams(location.href.split('#')[1])
-        const access_token = params.get('access_token')
-        if (access_token) {
-            const expires_in = params.get('expires_in')
-            CacheUtils.set(this.getCacheKey(), access_token, Date.now() + 1000 * Number(expires_in || 0))
-        }
+        
     }
-    public async auth() {
-        try {
-            const res = await this.authUtils.getAuthenticationUrl(location.href, 'code', 'token', 'legacy')
-            location.href = res.toString()
-        } catch (error) {
-            console.log(error)
-        }
+    public async auth(): Promise<string> {
+        const res = await this.authUtils.getAuthenticationUrl(AUTH_DIRECT_URL, 'code', 'token', 'legacy')
+        return res.toString()
     }
 
     public async load(): Promise<BackupFile | undefined> {
@@ -65,7 +56,7 @@ export class DropboxUtils implements BackupDriver {
         const accessToken = await CacheUtils.get(this.getCacheKey())
         const dbx = new Dropbox({ accessToken })
         await dbx.filesDeleteV2({
-            path:'/' + BACKUP_NAME
+            path: '/' + BACKUP_NAME
         })
     }
 

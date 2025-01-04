@@ -12,13 +12,15 @@ export default function () {
     const backups: BackupsType[] = ["local", "dropbox",]
     const [form, setForm] = createSignal<OptionsInfo>({
         backups: {
-            enable: false,
+            auto: false,
+            autoTime: 1000 * 60 * 1,
             type: "local" as BackupsType
         }
     })
     const [manualBackupLoading, setManualBackupLoading] = createSignal(false)
     const [cloudRestoreLoading, setCloudRestoreLoading] = createSignal(false)
     const [backupsAuth, setBackupsAuth] = createSignal(false)
+    const [backupsAuthLoading, setBackupsAuthLoading] = createSignal(false)
     const setFormValue = (k: string, val: any) => {
         let obj = { ...form() }
         let keys = k.split('.')
@@ -33,7 +35,18 @@ export default function () {
     }
 
     const authBackups = async () => {
-        Backups.auth()
+        if (backupsAuthLoading()) {
+            return
+        }
+        setBackupsAuthLoading(true)
+        Backups.auth().then(() => {
+            setBackupsAuthLoading(false)
+            setBackupsAuth(true)
+        }).catch((err) => {
+            setBackupsAuthLoading(false)
+            console.log(err)
+            MessageBox.error(ComUtils.tr('auth_fail'))
+        })
     }
 
     const manualBackup = async () => {
@@ -64,8 +77,6 @@ export default function () {
                 return
             }
             setForm({ ...res.conf })
-            await ProjectService.saveAll(res.projects)
-            await OptionsApi.save(res.conf)
             MessageBox.success(ComUtils.tr('restore_success'))
         } catch (error) {
             MessageBox.error(ComUtils.tr('restore_fail'))
@@ -147,13 +158,24 @@ export default function () {
                 </select>
             </h4>
             <Show when={form().backups.type !== 'local'} fallback={LocalBackup}>
-                <Show when={backupsAuth()} fallback={<button class="btn" onclick={authBackups}>{ComUtils.tr('auth')}</button>}>
+                <Show when={backupsAuth()} fallback={
+                    <MyButton class="btn" text={ComUtils.tr('auth')} loading={backupsAuthLoading} onclick={authBackups} />
+                }>
                     <div class="flex flex-col gap-3 items-start">
                         <label class="text-[#999] align-middle">
-                            <input type="checkbox" checked={form().backups.enable} onchange={(e) => setFormValue('backups.enable', e.target.checked)} />
+                            <input type="checkbox" checked={form().backups.auto} onchange={(e) => setFormValue('backups.auto', e.target.checked)} />
                             <span class=" ml-1">
                                 {ComUtils.tr('auto_backup')}
                             </span>
+                            <Show when={form().backups.auto && Backups.state.lastBackupTime > 0}>
+                                <span class="ml-1 text-xs text-[#8a8a8a]">
+                                    {ComUtils.tr('auto_backup_last_time')}
+                                    &nbsp;
+                                    <i>
+                                        {ComUtils.formatDate(Backups.state.lastBackupTime)}
+                                    </i>
+                                </span>
+                            </Show>
                         </label>
                         <div class="flex items-center gap-4">
                             <MyButton text={ComUtils.tr('manual_backup')} loading={manualBackupLoading} onclick={manualBackup} />

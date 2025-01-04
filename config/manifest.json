@@ -9,7 +9,8 @@
     "userScripts",
     "storage",
     "tabs",
-    "notifications"
+    "notifications",
+    "scripting"
   ],
   "default_locale": "en",
   "options_page": "settings/index.html",
