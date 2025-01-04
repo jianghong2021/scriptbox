@@ -9,7 +9,7 @@ const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
     export const state = {
         type: 'dropbox' as BackupsType,
-        lastBackupTime: Number(localStorage.getItem(AUTO_BACKUP_TIME_KEY) || 0)
+        lastBackupTime: 0
     }
     let driver: BackupDriver | undefined
     export async function init(t: BackupsType) {
@@ -21,6 +21,7 @@ export namespace Backups {
             default:
                 break;
         }
+        state.lastBackupTime = Number(CacheUtils.get(AUTO_BACKUP_TIME_KEY)||0)
         await driver?.init()
         autoBackup()
     }
@@ -116,7 +117,7 @@ export namespace Backups {
         const blob = await zip.generateAsync({ type: "blob" })
         await driver?.save(blob)
 
-        localStorage.setItem(AUTO_BACKUP_TIME_KEY, String(Date.now()))
+        CacheUtils.set(AUTO_BACKUP_TIME_KEY, String(Date.now()))
     }
 
     export async function packBackup() {
