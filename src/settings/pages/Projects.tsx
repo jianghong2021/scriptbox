@@ -22,7 +22,7 @@ const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
 const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
-const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
+const Fields = ['name', 'matches', 'type', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel']
@@ -255,8 +255,8 @@ export default function () {
             return;
         }
         ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
-            if(item.type==='sidePanel'){
-                ComUtils.callChromeMethod('openSidePanel',undefined)
+            if (item.type === 'sidePanel') {
+                ComUtils.callChromeMethod('openSidePanel', undefined)
             }
             MessageBox.success(ComUtils.tr('run_success'))
         }).catch(() => {
@@ -313,6 +313,9 @@ export default function () {
                                         </Match>
                                         <Match when={key == 'size'}>
                                             {ComUtils.formatBytes(getValue(item, key))}
+                                        </Match>
+                                        <Match when={key == 'type'}>
+                                            {ComUtils.tr('project_type_' + getValue(item, key))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
                                             <img class="w-4 h-4 inline-block" src={getEnabledIcon(item)} alt="enabled" />

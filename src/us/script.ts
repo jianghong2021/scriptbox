@@ -4,32 +4,53 @@ interface ScriptInfo {
     title: string
     code: string
 }
-initSandBoxEvents()
+const iframe = document.querySelector('iframe') as HTMLIFrameElement
+const id = new URLSearchParams(location.search).get('id')
 async function main() {
-    const id = new URLSearchParams(location.search).get('id')
+
     if (!id) {
         console.log('no id')
         return
     }
-    const script = await callChromeMethod<ScriptInfo>('getScript', { id })
-    document.title = script.title
-    if(script.info || script.info){
-        const icon = document.createElement('link')
-        icon.rel = 'shortcut icon'
-        icon.type = 'image/x-icon'
-        icon.href = script.info.icon
-        document.head.appendChild(icon)
-    }
-    const iframe = document.querySelector('iframe') as HTMLIFrameElement
+    initSandBoxEvents()
+    initEvents()
+
+
     if (!iframe) {
         console.log('no iframe')
         return
     }
 
     iframe.onload = () => {
-        iframe.contentWindow?.postMessage({ type: 'create-script', data: script.code }, '*')
+        loadScript()
     }
 
+}
+
+async function loadScript() {
+    const script = await callChromeMethod<ScriptInfo>('getScript', { id })
+    document.title = script.title
+    if (script.info || script.info) {
+        const icoLink = document.querySelector('link[rel="shortcut icon"]') as HTMLLinkElement
+        if (icoLink) {
+            icoLink.href = script.info.icon
+        } else {
+            const icon = document.createElement('link')
+            icon.rel = 'shortcut icon'
+            icon.type = 'image/x-icon'
+            document.head.appendChild(icon)
+        }
+    }
+    iframe.contentWindow?.postMessage({ type: 'reload-script', data: script.code }, '*')
+}
+
+async function initEvents() {
+    chrome.runtime.onMessage.addListener((message) => {
+        const { type } = message
+        if (type === 'side-panel-reload-script') {
+            loadScript()
+        }
+    })
 }
 
 main().catch(console.error)

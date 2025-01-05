@@ -22,6 +22,8 @@ export class ChromeWorker {
                 chrome.sidePanel.open({
                     windowId: sender.tab?.windowId
                 })
+                chrome.runtime.sendMessage({ type: 'side-panel-reload-script' })
+                .catch(console.log)
                 console.log('open side panel')
                 sendResponse(ChromeWorker.getChromeResponse(true, undefined))
                 return true
