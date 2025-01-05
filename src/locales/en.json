@@ -205,7 +205,7 @@
     "func_return": "Function Return",
     "func_await": "Await Async Function",
     "func_call": "Call Function",
-    "utils": "Tools",
+    "browser": "Browser",
     "await_time": "Wait Time",
     "milliseconds": "Milliseconds",
     "set_cache": "Set Cache",
@@ -513,5 +513,10 @@
     "element_object_tips": "Page element structure object, including child elements",
     "element_title_tips": "Get page title or set title",
     "element_body_tips": "Get page body element, usually insert new element into body",
-    "get_element_all_tips": "Get all elements by selector"
+    "get_element_all_tips": "Get all elements by selector",
+    "request_animation_frame_tips": "Request an animation frame",
+    "load_image": "Load image",
+    "load_image_tips": "Load image from link (including base64)",
+    "inner_width": "Viewport width",
+    "inner_height": "Viewport height"
 }

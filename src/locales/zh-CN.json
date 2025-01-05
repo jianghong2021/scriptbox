@@ -205,7 +205,7 @@
     "func_return": "函数返回",
     "func_await": "等待异步函数完成",
     "func_call": "调用函数",
-    "utils": "工具",
+    "browser": "浏览器",
     "await_time": "等待时间",
     "milliseconds": "毫秒",
     "set_cache": "设置缓存",
@@ -513,5 +513,10 @@
     "element_object_tips": "页面元素结构对象，包含子元素等信息",
     "element_title_tips": "获取页面标题或设置标题",
     "element_body_tips": "获取页面body元素, 通常会将新元素插入到body中",
-    "get_element_all_tips": "按选择器条件获取页面所有元素列表"
+    "get_element_all_tips": "按选择器条件获取页面所有元素列表",
+    "request_animation_frame_tips": "请求执行一次动画帧",
+    "load_image": "加载图片",
+    "load_image_tips": "从链接(包含base64)加载图片",
+    "inner_width": "窗口宽度",
+    "inner_height": "窗口高度"
 }

@@ -2,7 +2,7 @@ import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
 import { getValue } from "./com";
-export namespace Utils {
+export namespace Browser {
     const blocks = [
         {
             "key": "await_time",
@@ -314,6 +314,18 @@ export namespace Utils {
             "inputsInline": true,
             "colour": 200
         },
+        {
+            "key": "inner_width",
+            "message0": "%{inner_width}",
+            "output": "Number",
+            "colour": 200
+        },
+        {
+            "key": "inner_height",
+            "message0": "%{inner_height}",
+            "output": "Number",
+            "colour": 200
+        },
     ]
     export function init() {
         initGenerator()
@@ -329,7 +341,7 @@ export namespace Utils {
     export function getTools() {
         const netBlocks = {
             kind: 'category',
-            name: Blockly.Msg['utils'],
+            name: Blockly.Msg['browser'],
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {
@@ -500,6 +512,14 @@ export namespace Utils {
                 throw new Error(block.id);
             }
             return `(new URL(${URL}).searchParams.get(${KEY}))`;
+        }
+
+        javascriptGenerator.forBlock['inner_width'] = function () {
+            return 'window.innerWidth';
+        }
+
+        javascriptGenerator.forBlock['inner_height'] = function () {
+            return 'window.innerHeight';
         }
     }
 }

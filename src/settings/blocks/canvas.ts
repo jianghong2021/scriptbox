@@ -522,6 +522,7 @@ export namespace WebCanvas {
             ],
             "nextStatement": null,
             "previousStatement": null,
+            "tooltip": '%{request_animation_frame_tips}',
             "colour": 360
         },
     ]

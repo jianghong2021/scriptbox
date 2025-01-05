@@ -5,7 +5,7 @@ import { Colors } from './colors';
 import { Dom } from './dom';
 import { Lists } from './lists';
 import { Funcs } from './funcs';
-import { Utils } from './utils';
+import { Browser } from './browser';
 import { WebCanvas } from './canvas';
 import { Variables } from './variables';
 import { Loops } from './loops';
@@ -28,7 +28,7 @@ export namespace CustomBlocks {
         Colors.init()
         Dog.init()
         Funcs.init()
-        Utils.init()
+        Browser.init()
         Medias.init()
         WebCanvas.init()
         registerFieldColour()
@@ -44,7 +44,7 @@ export namespace CustomBlocks {
             Texts.getTools(),
             Runtims.getTools(),
             Colors.getTools(),
-            Utils.getTools(),
+            Browser.getTools(),
             Variables.getTools(),
             Dom.getTools(),
             WebCanvas.getTools(),

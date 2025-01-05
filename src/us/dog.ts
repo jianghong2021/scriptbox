@@ -136,6 +136,10 @@ export function cancelDesktopCapture(desktopMediaRequestId: number) {
     return callChromeMethod('cancelDesktopCapture', desktopMediaRequestId)
 }
 
+export function loadImage(url: string) {
+    return BrowserUtils.loadImage(url)
+}
+
 export const GlobalMap: { [key: string]: any } = {}
 
 export const EVENTS_PREFIX = 'script-dog-'

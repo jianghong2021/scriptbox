@@ -196,7 +196,7 @@ export default function () {
             data.size = encoder.encode(data.code + data.source).length
             setSource(data)
             await ProjectService.save(data)
-            Backups.autoBackup()
+            await Backups.autoBackup()
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)

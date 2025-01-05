@@ -205,7 +205,7 @@
     "func_return": "函數返回",
     "func_await": "等待異步函數完成",
     "func_call": "調用函數",
-    "utils": "工具",
+    "browser": "瀏覽器",
     "await_time": "等待時間",
     "milliseconds": "毫秒",
     "set_cache": "設置緩存",
@@ -513,5 +513,10 @@
     "element_object_tips": "頁面元素結構對象，包含子元素等信息",
     "element_title_tips": "獲取頁面標題或設置標題",
     "element_body_tips": "獲取頁面body元素，通常會將新元素插入到body中",
-    "get_element_all_tips": "按選擇器條件獲取當前頁面所有元素列表"
+    "get_element_all_tips": "按選擇器條件獲取當前頁面所有元素列表",
+    "request_animation_frame_tips": "請求執行一次動畫幀",
+    "load_image": "載入圖片",
+    "load_image_tips": "從連接(包含base64)載入圖片",
+    "inner_width": "窗口寬度",
+    "inner_height": "窗口高度"
 }

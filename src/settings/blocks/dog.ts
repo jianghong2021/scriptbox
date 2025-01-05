@@ -263,6 +263,20 @@ export namespace Dog {
             "output": "Promise",
             "colour": 360
         },
+        {
+            "key": "load_image",
+            "message0": "%{from} %1 %{load_image}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "url",
+                    "check": "String"
+                }
+            ],
+            "output": "Promise",
+            "tooltip": "%{load_image_tips}",
+            "colour": 360
+        },
         // {
         //     "key": "desktop_capture",
         //     "message0": "%{desktop_capture} \n %{desktop_capture_screen} %1 %{desktop_capture_window} %2 %{desktop_capture_tab} %3 %{desktop_capture_audio} %4",
@@ -464,6 +478,11 @@ export namespace Dog {
         javascriptGenerator.forBlock['open_file'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const args = getValue(block, generator, 'type');
             return `Dog.openFile(${args})`
+        }
+
+        javascriptGenerator.forBlock['load_image'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const url = getValue(block, generator, 'url');
+            return `Dog.loadImage(${url})`
         }
 
         javascriptGenerator.forBlock['desktop_capture'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

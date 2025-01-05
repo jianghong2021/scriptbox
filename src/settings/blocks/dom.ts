@@ -22,8 +22,8 @@ export namespace Dom {
                         ["%{element_hidden}", "hidden"],
                         ["%{element_src}", "src"],
                         ["%{element_src_object}", "srcObject"],
-                        ["%element_draggable", "draggable"],
-                        ["%element_contenteditable", "contenteditable"],
+                        ["%{element_draggable}", "draggable"],
+                        ["%{element_contenteditable}", "contenteditable"],
                         ["%{element_href}", "href"],
                         ["%{element_width}", "width"],
                         ["%{element_height}", "height"],
@@ -730,7 +730,7 @@ export namespace Dom {
                     ]
                 }
             ],
-            "output": ["Object", "String", "Number","Boolean"],
+            "output": ["Object", "String", "Number", "Boolean"],
             "colour": 100
         },
         {
@@ -1052,7 +1052,7 @@ export namespace Dom {
             const bottom = getValue(block, generator, 'bottom');
             const left = getValue(block, generator, 'left');
             const right = getValue(block, generator, 'right');
-            return `{borderColor: ${color}, borderWidth: '${top} ${right} ${bottom} ${left}'}`
+            return `{borderColor: ${color || 'none'}, borderWidth: '${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_radius'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -1066,7 +1066,7 @@ export namespace Dom {
         javascriptGenerator.forBlock['element_color'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const color = getValue(block, generator, 'color');
             const background = getValue(block, generator, 'background');
-            return `{background: ${background}, color: ${color}}`
+            return `{background: ${background || 'none'}, color: ${color || 'none'}}`
         }
 
         javascriptGenerator.forBlock['element_padding'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

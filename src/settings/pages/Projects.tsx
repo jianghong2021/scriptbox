@@ -168,7 +168,7 @@ export default function () {
         try {
             setProjects(ar)
             await ProjectService.saveAll(ar)
-            Backups.autoBackup()
+            await Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {

@@ -56,7 +56,38 @@ export namespace Colors {
                 }
             ],
             "output": "Colour",
+            "inputsInline": true,
             "style": "colour_blocks",
+            "tooltip": "%{colour_rgba}"
+        },
+        {
+            "key": "colour_rgba_variable",
+            "message0": "R:%1 G:%2 B:%3 A:%4",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "R",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "G",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "B",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "A",
+                    'check': 'Number',
+                }
+            ],
+            "output": "Colour",
+            "style": "colour_blocks",
+            "inputsInline": true,
             "tooltip": "%{colour_rgba}"
         },
         {
@@ -86,8 +117,39 @@ export namespace Colors {
             ],
             "output": "Colour",
             "style": "colour_blocks",
+            "inputsInline": true,
             "tooltip": "%{colour_hsla}"
-        }
+        },
+        {
+            "key": "colour_hsla_variable",
+            "message0": "H:%1 S:%2 L:%3 A:%4",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "H",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "S",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "L",
+                    'check': 'Number',
+                },
+                {
+                    "type": "input_value",
+                    "name": "A",
+                    'check': 'Number',
+                }
+            ],
+            "output": "Colour",
+            "inputsInline": true,
+            "style": "colour_blocks",
+            "tooltip": "%{colour_hsla}"
+        },
     ]
     
     export function init(){
@@ -125,10 +187,7 @@ export namespace Colors {
         }
 
         javascriptGenerator.forBlock['colour_random'] = function () {
-            const R = Math.floor(Math.random() * 256);
-            const G = Math.floor(Math.random() * 256);
-            const B = Math.floor(Math.random() * 256);
-            return `'rgb(${R},${G},${B})'`;
+            return "`rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)})`";
         }
 
         javascriptGenerator.forBlock['colour_rgba'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -139,7 +198,26 @@ export namespace Colors {
             return `'rgba(${R},${G},${B},${A})'`;
         }
 
+        javascriptGenerator.forBlock['colour_rgba_variable'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const R = getValue(block, generator, 'R')
+            const G = getValue(block, generator, 'G')
+            const B = getValue(block, generator, 'B')
+            const A = getValue(block, generator, 'A')
+            if(!R || !G || !B || !A){
+                throw new Error(block.id);
+            }
+            return `'rgba(${R},${G},${B},${A})'`;
+        }
+
         javascriptGenerator.forBlock['colour_hsla'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const H = getValue(block, generator, 'H')
+            const S = getValue(block, generator, 'S')
+            const L = getValue(block, generator, 'L')
+            const A = getValue(block, generator, 'A')
+            return `'hsla(${H}deg,${S}%,${L}%,${A})'`;
+        }
+
+        javascriptGenerator.forBlock['colour_hsla_variable'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const H = getValue(block, generator, 'H')
             const S = getValue(block, generator, 'S')
             const L = getValue(block, generator, 'L')
