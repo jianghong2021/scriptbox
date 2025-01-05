@@ -3,6 +3,7 @@ interface BackupFile {
     id: string;
 }
 interface BackupDriver {
+    name: string;
     init(): Promise<void>;
     auth(): Promise<string>;
     save(file: Blob): Promise<void>;

@@ -617,7 +617,7 @@ export namespace WebCanvas {
             if (!ctx || !width || !color) {
                 throw new Error(block.id);
             }
-            return `${ctx}.strokeStyle = '${color}';\n ${ctx}.lineWidth = ${width};\n`;
+            return `${ctx}.strokeStyle = "${color}";\n ${ctx}.lineWidth = ${width};\n`;
         }
 
         javascriptGenerator.forBlock['ctx_stroke'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -642,7 +642,7 @@ export namespace WebCanvas {
             if (!ctx || !color) {
                 throw new Error(block.id);
             }
-            return `${ctx}.fillStyle = '${color}';\n`;
+            return `${ctx}.fillStyle = "${color}";\n`;
         }
 
         javascriptGenerator.forBlock['ctx_arc'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

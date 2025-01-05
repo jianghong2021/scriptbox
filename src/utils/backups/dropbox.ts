@@ -9,6 +9,8 @@ export class DropboxUtils implements BackupDriver {
 
     public CACHE_KEY = 'dropbox-'
 
+    public name = 'Dropbox'
+
     public getCacheKey() {
         return this.CACHE_KEY + ACCESS_TOKEN_CAHCHE_KEY
     }

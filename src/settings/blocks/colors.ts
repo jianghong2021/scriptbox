@@ -124,8 +124,10 @@ export namespace Colors {
         }
 
         javascriptGenerator.forBlock['colour_random'] = function () {
-            const num = Math.floor(Math.random() * 0x1000000);
-            return '#' + ('00000' + num.toString(16)).substring(-6);
+            const R = Math.floor(Math.random() * 256);
+            const G = Math.floor(Math.random() * 256);
+            const B = Math.floor(Math.random() * 256);
+            return `'rgb(${R},${G},${B})'`;
         }
 
         javascriptGenerator.forBlock['colour_rgba'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -141,7 +143,7 @@ export namespace Colors {
             const S = getValue(block, generator, 'S')
             const L = getValue(block, generator, 'L')
             const A = getValue(block, generator, 'A')
-            return `'hsla(${H},${S},${L},${A})'`;
+            return `'hsla(${H}deg,${S}%,${L}%,${A})'`;
         }
     }
 }

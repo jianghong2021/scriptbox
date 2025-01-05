@@ -9,6 +9,7 @@ import { TextEditorConfig } from "../config/text-editor"
 import Templat from "../com/Templat"
 import { BrowserUtils } from "@/utils/browser"
 import { StrUtils } from "@/utils/str"
+import { Backups } from "@/utils/backups"
 
 const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
@@ -24,7 +25,7 @@ const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const Fields = ['name', 'matches', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
-const ProjectTypes: ScriptType[] = ['content', 'window']
+const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
@@ -167,6 +168,7 @@ export default function () {
         try {
             setProjects(ar)
             await ProjectService.saveAll(ar)
+            Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
@@ -185,6 +187,7 @@ export default function () {
         }
         setProjects(ar)
         await ProjectService.save(data)
+        Backups.autoBackup()
     }
 
     const showHtml = (item: ProjectItem) => {
@@ -248,7 +251,13 @@ export default function () {
     }
 
     const runScript = (item: ProjectItem) => {
+        if (item.type === 'content') {
+            return;
+        }
         ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
+            if(item.type==='sidePanel'){
+                ComUtils.callChromeMethod('openSidePanel',undefined)
+            }
             MessageBox.success(ComUtils.tr('run_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('run_fail'))
@@ -326,7 +335,7 @@ export default function () {
                                     <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
-                                    <Show when={item.type === 'window'}>
+                                    <Show when={item.type !== 'content'}>
                                         <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
                                             <img class="w-5 h-5" src={runIcon} alt="run" />
                                         </button>

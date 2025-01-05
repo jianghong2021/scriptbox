@@ -2,8 +2,10 @@ import JSZip from "jszip";
 import { DropboxUtils } from "./dropbox";
 import { ProjectService } from "@/service/projects-api";
 import { OptionsApi } from "@/service/options-api";
-import { BACKUP_CONFIG_NAME, BACKUP_PROJECTS_NAME } from "./conf";
+import { AUTH_DIRECT_TIMEOUT, BACKUP_CONFIG_NAME, BACKUP_PROJECTS_NAME } from "./conf";
 import { CacheUtils } from "../cache";
+import { MessageBox } from "../messagebox";
+import { ComUtils } from "../Com";
 
 const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
@@ -21,26 +23,35 @@ export namespace Backups {
             default:
                 break;
         }
-        state.lastBackupTime = Number(CacheUtils.get(AUTO_BACKUP_TIME_KEY)||0)
+        state.lastBackupTime = Number(await CacheUtils.get(AUTO_BACKUP_TIME_KEY) || 0) || 0
         await driver?.init()
-        autoBackup()
     }
 
-    async function autoBackup() {
-        const conf = await OptionsApi.getConfig()
-        if (!conf) {
-            return
+    export async function autoBackup() {
+        try {
+            const conf = await OptionsApi.getConfig()
+            if (!conf) {
+                return
+            }
+            if (!conf.backups.auto || !driver) {
+                return
+            }
+            if (!await isAuth()) {
+                MessageBox.info(ComUtils.tr('backup_need_auth: ') + driver.name)
+                return
+            }
+            const now = Date.now()
+            const autoTime = conf?.backups.autoTime || AUTH_DIRECT_TIMEOUT
+            if (now - state.lastBackupTime < autoTime) {
+                return
+            }
+            console.log('auto backup', state.lastBackupTime)
+            state.lastBackupTime = now
+            await save()
+        } catch (error) {
+            console.log(error)
+            MessageBox.error(ComUtils.tr('backup_fail'))
         }
-        if (!conf.backups.auto || !driver) {
-            return
-        }
-        const now = Date.now()
-        const autoTime = conf?.backups.autoTime || 1000 * 60 * 1
-        if (now - state.lastBackupTime < autoTime) {
-            return
-        }
-        state.lastBackupTime = now
-        await save()
     }
 
     export async function isAuth() {

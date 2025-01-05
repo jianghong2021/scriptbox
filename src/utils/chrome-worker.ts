@@ -18,6 +18,14 @@ export class ChromeWorker {
         });
 
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
+            if(message.type === 'openSidePanel' && sender.tab) {
+                chrome.sidePanel.open({
+                    windowId: sender.tab?.windowId
+                })
+                console.log('open side panel')
+                sendResponse(ChromeWorker.getChromeResponse(true, undefined))
+                return true
+            }
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
                 func.call(this, message, sender.tab).then(sendResponse)
@@ -26,23 +34,38 @@ export class ChromeWorker {
                 if (userFunc && typeof userFunc === 'function') {
                     userFunc.call(this.userWorker, message, sender.tab).then(sendResponse)
                 } else {
-                    sendResponse('unknown message type')
+                    sendResponse(ChromeWorker.getChromeResponse(false, undefined,`unknown message type: ${message.type}`))
                 }
             }
 
             return true
         })
 
-        chrome.action.onClicked.addListener(this.openSettings.bind(this))
+        //安装时
+        chrome.runtime.onInstalled.addListener(() => {
+            chrome.contextMenus.create({
+                id: 'openSettings',
+                title: chrome.i18n.getMessage('app_name'),
+                contexts: ['all']
+            });
+            this.openSettings()
+        });
 
+        //右键菜单
+        chrome.contextMenus.onClicked.addListener((info) => {
+            if (info.menuItemId === 'openSettings') {
+                this.openSettings()
+            }
+        });
+
+        //标签管理
+        chrome.action.onClicked.addListener(this.openSettings.bind(this))
         chrome.tabs.onRemoved.addListener(tabId => {
             if (tabId === ChromeWorker.settingTabID) {
                 ChromeWorker.settingTabID = 0
             }
         })
 
-        this.registerContentScript()
-        
     }
 
     async registerContentScript() {
@@ -59,7 +82,7 @@ export class ChromeWorker {
                     id: "global"
                 }
             ])
-        }else{
+        } else {
             chrome.scripting.registerContentScripts([
                 {
                     matches: ['*://*/*'],
@@ -70,7 +93,7 @@ export class ChromeWorker {
                 }
             ])
         }
-        
+
     }
 
     async openSettings() {
@@ -184,17 +207,28 @@ export class ChromeWorker {
         if (!script) {
             return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
         }
-        const info = script.window
-        const win = await chrome.windows.create({
-            url: chrome.runtime.getURL('/scripts.html?id=' + id),
-            left: Number(info?.left || 0) || undefined,
-            top: Number(info?.top || 0) || undefined,
-            width: Number(info?.width || 300),
-            height: Number(info?.height || 450),
-            type: 'popup',
-        })
+        try {
+            if (script.type === 'sidePanel') {
+                await chrome.sidePanel.setOptions({
+                    path: chrome.runtime.getURL('/scripts.html?id=' + script.id),
+                    enabled: true
+                })
+                return ChromeWorker.getChromeResponse(true, chrome.windows.WINDOW_ID_CURRENT)
+            }
+            const info = script.window
+            const win = await chrome.windows.create({
+                url: chrome.runtime.getURL('/scripts.html?id=' + id),
+                left: Number(info?.left || 0) || undefined,
+                top: Number(info?.top || 0) || undefined,
+                width: Number(info?.width || 300),
+                height: Number(info?.height || 450),
+                type: 'popup',
+            })
 
-        return ChromeWorker.getChromeResponse(true, win.id)
+            return ChromeWorker.getChromeResponse(true, win.id)
+        } catch (error) {
+            return ChromeWorker.getChromeResponse(false, undefined, 'run script error')
+        }
     }
 
     async _getScript(message: ChromeMessage) {

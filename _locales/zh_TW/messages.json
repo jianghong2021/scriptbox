@@ -259,5 +259,11 @@
     },
     "auto_backup_last_time": {
         "message": "上次備份時間"
+    },
+    "backup_need_auth": {
+        "message": "備份失敗，請先授權"
+    },
+    "project_type_sidePanel": {
+        "message": "側邊欄"
     }
 }

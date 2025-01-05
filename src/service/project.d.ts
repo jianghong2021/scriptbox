@@ -1,7 +1,7 @@
 type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
-type ScriptType = 'content' | 'window'
+type ScriptType = 'content' | 'window' | 'sidePanel'
 
-interface ProjectItemWindow{
+interface ProjectItemWindow {
     icon?: string
     title?: string
     left?: number
@@ -32,6 +32,6 @@ interface ProjectItem {
     showRunLogo?: boolean
     useGM?: boolean
     useDog: boolean
-    templates: {[key: string]: string}
+    templates: { [key: string]: string }
     window?: ProjectItemWindow
 }

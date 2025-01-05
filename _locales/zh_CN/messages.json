@@ -259,5 +259,11 @@
     },
     "auto_backup_last_time": {
         "message": "上次备份时间"
+    },
+    "backup_need_auth": {
+        "message": "备份失败，请先授权"
+    },
+    "project_type_sidePanel": {
+        "message": "侧边栏"
     }
 }

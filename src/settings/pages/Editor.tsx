@@ -19,6 +19,7 @@ import { BrowserUtils } from '@/utils/browser';
 import { ChromeClient } from '@/utils/chrome-client';
 import { setTitle } from "@/store/tabs";
 import '@/assets/css/editor.css'
+import { Backups } from '@/utils/backups';
 
 enum EditorType {
     Blockly,
@@ -194,7 +195,8 @@ export default function () {
             const encoder = new TextEncoder()
             data.size = encoder.encode(data.code + data.source).length
             setSource(data)
-            ProjectService.save(data)
+            await ProjectService.save(data)
+            Backups.autoBackup()
             MessageBox.success(ComUtils.tr('save_success'))
         } catch (error) {
             console.log(error)
@@ -214,8 +216,15 @@ export default function () {
         if (!item) {
             return
         }
-        saveCode().then(()=>{
-            return ComUtils.callChromeMethod('runScript', { id: item.id })
+        if (item.type === 'content') {
+            return;
+        }
+        saveCode().then(() => {
+            return ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
+                if (item.type === 'sidePanel') {
+                    ComUtils.callChromeMethod('openSidePanel', undefined)
+                }
+            })
         }).then(() => {
             MessageBox.success(ComUtils.tr('run_success'))
         }).catch(() => {
@@ -259,7 +268,7 @@ export default function () {
                     <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
                 </button>
             </Show>
-            <Show when={source() && source()?.type === 'window'}>
+            <Show when={source() && source()?.type !== 'content'}>
                 <button title={ComUtils.tr('run')} onclick={() => runScript(source())}>
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>

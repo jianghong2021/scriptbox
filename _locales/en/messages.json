@@ -259,5 +259,11 @@
     },
     "auto_backup_last_time": {
         "message": "Last backup time"
+    },
+    "backup_need_auth": {
+        "message": "Backup failed, please authorize first"
+    },
+    "project_type_sidePanel": {
+        "message": "Side Panel"
     }
 }
