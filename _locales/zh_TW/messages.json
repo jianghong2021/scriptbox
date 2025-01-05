@@ -265,5 +265,8 @@
     },
     "project_type_sidePanel": {
         "message": "側邊欄"
+    },
+    "create_project_tips":{
+        "message": "創建一個新項目"
     }
 }

@@ -909,6 +909,26 @@ export namespace Dom {
             "output": "style_z_index",
             "colour": 100
         },
+        {
+            "key": "element_font_size",
+            "message0": "%{element_font_size} %1 %{bold} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "size",
+                    "check": "dom_size"
+
+                },
+                {
+                    "type": "field_checkbox",
+                    "name": "bold",
+                    "checked": false
+                },
+            ],
+            "output": "style_font_size",
+            "inputsInline": true,
+            "colour": 100
+        },
     ]
 
     export function init() {
@@ -988,7 +1008,7 @@ export namespace Dom {
                 return `(${element}.shadowRoot||${element}).${attribute} = ${value};\n`
             }
             if (attribute === 'width' || attribute === 'height') {
-                return `${element}.${attribute} = ${parseFloat(value || '0')};\n`
+                return `${element}.${attribute} = ${parseFloat(value || '0') || value};\n`
             }
             return `${element}.${attribute} = ${value};\n`
         }
@@ -1052,7 +1072,7 @@ export namespace Dom {
             const bottom = getValue(block, generator, 'bottom');
             const left = getValue(block, generator, 'left');
             const right = getValue(block, generator, 'right');
-            return `{borderColor: ${color || 'none'}, borderWidth: '${top} ${right} ${bottom} ${left}'}`
+            return `{borderColor: ${color || '"none"'}, borderWidth: '${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_radius'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -1066,7 +1086,7 @@ export namespace Dom {
         javascriptGenerator.forBlock['element_color'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const color = getValue(block, generator, 'color');
             const background = getValue(block, generator, 'background');
-            return `{background: ${background || 'none'}, color: ${color || 'none'}}`
+            return `{background: ${background || '"none"'}, color: ${color || '"none"'}}`
         }
 
         javascriptGenerator.forBlock['element_padding'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -1218,7 +1238,19 @@ export namespace Dom {
         javascriptGenerator.forBlock['style_size'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const width = getValue(block, generator, 'width');
             const height = getValue(block, generator, 'height');
+            if (!width || !height) {
+                throw new Error(block.id);
+            }
             return `{width:'${width}', height:'${height}'}`
+        }
+
+        javascriptGenerator.forBlock['element_font_size'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const size = getValue(block, generator, 'size');
+            const bold = getValue(block, generator, 'bold');
+            if (!size) {
+                throw new Error(block.id);
+            }
+            return `{fontSize:'${size}', fontWeight:'${bold==='TRUE' ? 'bold' : 'normal'}'}`
         }
     }
 

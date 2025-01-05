@@ -518,5 +518,7 @@
     "load_image": "Load image",
     "load_image_tips": "Load image from link (including base64)",
     "inner_width": "Viewport width",
-    "inner_height": "Viewport height"
+    "inner_height": "Viewport height",
+    "bold": "Bold",
+    "create_project_tips": "Create a new project"
 }

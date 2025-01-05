@@ -272,7 +272,7 @@ export class UserScriptWorker {
     }
 
     async _openSettings() {
-        await this.bgWorker.openSettings()
+        await this.bgWorker._openSettings()
         return this.getChromeResponse(true, undefined)
     }
 

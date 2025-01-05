@@ -6,13 +6,13 @@
   "scripts": {
     "popup": "tsc -b && vite build -c=config/vite-popup.ts",
     "st-dev": "tsc -b && vite -c=config/vite-st.ts",
-    "settings": "tsc -b && vite build -c=config/vite-st.ts",
+    "st": "tsc -b && vite build -c=config/vite-st.ts",
     "gm": "tsc -b && vite build -c=config/vite-gm.ts",
     "bg": "tsc -b && vite build -c=config/vite-bg.ts",
     "dog": "tsc -b && vite build -c=config/vite-dog.ts",
     "us": "tsc -b && vite build -c=config/vite-script.ts",
     "global": "tsc -b && vite build -c=config/vite-global.ts",
-    "ext": "npm run settings && npm run bg && npm run global && npm run gm && npm run us && npm run dog && powershell ./scripts/pack.ps1"
+    "ext": "npm run st && npm run popup && npm run bg && npm run global && npm run gm && npm run us && npm run dog && powershell ./scripts/pack.ps1"
   },
   "dependencies": {
     "@blockly/field-colour": "^5.0.12",

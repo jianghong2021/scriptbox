@@ -4,6 +4,7 @@ import { UserScriptWorker } from "@/us/worker"
 export class ChromeWorker {
     static settingTabID = 0
     userWorker: UserScriptWorker
+    private lastWindowId = 0
     constructor() {
         this.initEvents()
         this.userWorker = UserScriptWorker.init(this)
@@ -18,13 +19,15 @@ export class ChromeWorker {
         });
 
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
-            if(message.type === 'openSidePanel' && sender.tab) {
+            if (sender.tab) {
+                this.lastWindowId = sender.tab.windowId
+            }
+            if (message.type === 'openSidePanel' && this.lastWindowId) {
                 chrome.sidePanel.open({
-                    windowId: sender.tab?.windowId
+                    windowId: this.lastWindowId
                 })
                 chrome.runtime.sendMessage({ type: 'side-panel-reload-script' })
-                .catch(console.log)
-                console.log('open side panel')
+                    .catch(console.log)
                 sendResponse(ChromeWorker.getChromeResponse(true, undefined))
                 return true
             }
@@ -36,7 +39,8 @@ export class ChromeWorker {
                 if (userFunc && typeof userFunc === 'function') {
                     userFunc.call(this.userWorker, message, sender.tab).then(sendResponse)
                 } else {
-                    sendResponse(ChromeWorker.getChromeResponse(false, undefined,`unknown message type: ${message.type}`))
+                    console.log(`unknown message type: ${message.type}`)
+                    sendResponse(ChromeWorker.getChromeResponse(false, undefined, `unknown message type: ${message.type}`))
                 }
             }
 
@@ -50,18 +54,16 @@ export class ChromeWorker {
                 title: chrome.i18n.getMessage('app_name'),
                 contexts: ['all']
             });
-            this.openSettings()
         });
 
         //右键菜单
         chrome.contextMenus.onClicked.addListener((info) => {
             if (info.menuItemId === 'openSettings') {
-                this.openSettings()
+                this._openSettings()
             }
         });
 
         //标签管理
-        chrome.action.onClicked.addListener(this.openSettings.bind(this))
         chrome.tabs.onRemoved.addListener(tabId => {
             if (tabId === ChromeWorker.settingTabID) {
                 ChromeWorker.settingTabID = 0
@@ -98,7 +100,15 @@ export class ChromeWorker {
 
     }
 
-    async openSettings() {
+    async _initPopup(){
+        const curWin = await chrome.windows.getCurrent()
+        if(curWin.id){
+            this.lastWindowId = curWin.id
+        }
+        return ChromeWorker.getChromeResponse(true, undefined)
+    }
+
+    async _openSettings() {
         chrome.tabs.query({}, async function (tabs) {
             const targetUrl = chrome.runtime.getURL('/settings/index.html')
             let stTab: chrome.tabs.Tab | undefined
@@ -124,11 +134,12 @@ export class ChromeWorker {
             }
 
         });
+        return ChromeWorker.getChromeResponse(true, undefined)
     }
 
-    async _setSettingTab(_msg: ChromeMessage, tabId?: number) {
+    async _setSettingTab(_msg: ChromeMessage, tab?: chrome.tabs.Tab) {
         if (ChromeWorker.settingTabID === 0) {
-            ChromeWorker.settingTabID = tabId || 0
+            ChromeWorker.settingTabID = tab?.id || 0
         }
         return ChromeWorker.getChromeResponse(true, undefined)
     }

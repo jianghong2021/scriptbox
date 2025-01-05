@@ -518,5 +518,7 @@
     "load_image": "加载图片",
     "load_image_tips": "从链接(包含base64)加载图片",
     "inner_width": "窗口宽度",
-    "inner_height": "窗口高度"
+    "inner_height": "窗口高度",
+    "bold": "加粗",
+    "create_project_tips": "创建一个新项目"
 }

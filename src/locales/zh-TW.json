@@ -518,5 +518,7 @@
     "load_image": "載入圖片",
     "load_image_tips": "從連接(包含base64)載入圖片",
     "inner_width": "窗口寬度",
-    "inner_height": "窗口高度"
+    "inner_height": "窗口高度",
+    "bold": "粗體",
+    "create_project_tips": "創建一個新專案"
 }

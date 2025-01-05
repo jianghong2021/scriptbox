@@ -22,7 +22,7 @@ const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
 const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
-const Fields = ['name', 'matches', 'type', 'installTime', 'updateTime', 'author', 'size', 'version', 'enabled', 'opreation']
+const Fields = ['name', 'type', 'matches', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel']
@@ -46,7 +46,6 @@ export default function () {
         enabled: true,
         source: "",
         runAt: 'document_idle',
-        showRunLogo: true,
         useGM: false,
         useDog: true,
         templates: {}
@@ -315,10 +314,12 @@ export default function () {
                                             {ComUtils.formatBytes(getValue(item, key))}
                                         </Match>
                                         <Match when={key == 'type'}>
-                                            {ComUtils.tr('project_type_' + getValue(item, key))}
+                                            {ComUtils.tr('project_type_' + (getValue(item, key) || 'content'))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
-                                            <img class="w-4 h-4 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+                                            <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content'} fallback={<span>-</span>}>
+                                                <img class="w-4 h-4 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+                                            </Show>
                                         </Match>
                                     </Switch>
 
@@ -338,7 +339,7 @@ export default function () {
                                     <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
-                                    <Show when={item.type !== 'content'}>
+                                    <Show when={item.type && item.type !== 'content'}>
                                         <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
                                             <img class="w-5 h-5" src={runIcon} alt="run" />
                                         </button>
@@ -354,9 +355,11 @@ export default function () {
             </tbody>
         </table>
         <Show when={projects().length === 0}>
-            <p class=" text-center text-gray-600 mt-8 text-xl">
-                {ComUtils.tr('no_data')}
-            </p>
+            <div class=" text-center mt-8 text-x">
+                <button class="inline-block text-[#497ded] font-bold" onclick={newPopup}>
+                    {ComUtils.tr('create_project_tips')}
+                </button>
+            </div>
         </Show>
         <Popup title={getEditPopupTitle()} show={popup} close={closePopup} ok={saveData}>
             <div class="flex flex-col gap-2">
@@ -380,54 +383,79 @@ export default function () {
                         </For>
                     </select>
                 </div>
-                <details>
-                    <summary class="text-[#999] select-none cursor-pointer">
-                        {ComUtils.tr('project_window')}
-                    </summary>
-                    <div class="flex flex-col gap-3">
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('project_window_icon')}
-                            </p>
-                            <input class="w-full" type="text" value={windowInfo().icon || ''} onchange={(e) => setWindowFormValue('icon', e.target.value)} />
+                <Show when={form().type === 'window'}>
+                    <details>
+                        <summary class="text-[#999] select-none cursor-pointer">
+                            {ComUtils.tr('project_window')}
+                        </summary>
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('project_window_icon')}
+                                </p>
+                                <input class="w-full" type="text" value={windowInfo().icon || ''} onchange={(e) => setWindowFormValue('icon', e.target.value)} />
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('script_window_left')}
+                                </p>
+                                <input class="w-full" type="number" value={windowInfo().left || ''} onchange={(e) => setWindowFormValue('left', e.target.value)} />
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('script_window_top')}
+                                </p>
+                                <input class="w-full" type="number" value={windowInfo().top || ''} onchange={(e) => setWindowFormValue('top', e.target.value)} />
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('script_window_width')}
+                                </p>
+                                <input class="w-full" type="number" value={windowInfo().width || ''} onchange={(e) => setWindowFormValue('width', e.target.value)} />
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('script_window_height')}
+                                </p>
+                                <input class="w-full" type="number" value={windowInfo().height || ''} onchange={(e) => setWindowFormValue('height', e.target.value)} />
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('script_window_left')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().left || ''} onchange={(e) => setWindowFormValue('left', e.target.value)} />
+                    </details>
+                </Show>
+                <Show when={form().type === 'content'}>
+                    <details>
+                        <summary class="text-[#999] select-none cursor-pointer">
+                            {ComUtils.tr('project_type_content')}
+                        </summary>
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('matches')}
+                                </p>
+                                <textarea class="w-full" rows={3} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('runAt')}
+                                </p>
+                                <select class="w-full" value={form().runAt} onchange={(e) => setFormValue('runAt', e.target.value as any)}>
+                                    <For each={RunAts}>
+                                        {
+                                            val => <option value={val}>
+                                                {ComUtils.tr(val)}
+                                            </option>
+                                        }
+                                    </For>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('script_window_top')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().top || ''} onchange={(e) => setWindowFormValue('top', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('script_window_width')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().width || ''} onchange={(e) => setWindowFormValue('width', e.target.value)} />
-                        </div>
-                        <div>
-                            <p class="text-[#999]">
-                                {ComUtils.tr('script_window_height')}
-                            </p>
-                            <input class="w-full" type="number" value={windowInfo().height || ''} onchange={(e) => setWindowFormValue('height', e.target.value)} />
-                        </div>
-                    </div>
-                </details>
-                <div>
-                    <p class="text-[#999]">
-                        {ComUtils.tr('matches')}
-                    </p>
-                    <textarea class="w-full" rows={4} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
-                </div>
+                    </details>
+                </Show>
                 <div>
                     <p class="text-[#999]">
                         {ComUtils.tr('project_description')}
                     </p>
-                    <textarea class="w-full" rows={4} value={form().description || '-'} onchange={(e) => setFormValue('description', e.target.value)} />
+                    <textarea class="w-full" rows={2} value={form().description || '-'} onchange={(e) => setFormValue('description', e.target.value)} />
                 </div>
                 <div>
                     <p class="text-[#999]">
@@ -435,18 +463,14 @@ export default function () {
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
                 </div>
-                <label class="text-[#999] align-middle">
-                    <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
-                    <span class=" ml-1">
-                        {ComUtils.tr('enabled')}
-                    </span>
-                </label>
-                <label class="text-[#999] align-middle">
-                    <input type="checkbox" checked={form().showRunLogo} onchange={(e) => setFormValue('showRunLogo', e.target.checked)} />
-                    <span class=" ml-1">
-                        {ComUtils.tr('show_run_logo')}
-                    </span>
-                </label>
+                <Show when={form().type === 'content'}>
+                    <label class="text-[#999] align-middle">
+                        <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
+                        <span class=" ml-1">
+                            {ComUtils.tr('enabled')}
+                        </span>
+                    </label>
+                </Show>
                 <label class="text-[#999] align-middle">
                     <input type="checkbox" checked={form().useGM} onchange={(e) => setFormValue('useGM', e.target.checked)} />
                     <span class=" ml-1">
@@ -459,21 +483,6 @@ export default function () {
                         {ComUtils.tr('use_dog')}
                     </span>
                 </label>
-                <div>
-                    <p class="text-[#999]">
-                        {ComUtils.tr('runAt')}
-                    </p>
-                    <select class="w-full" value={form().runAt} onchange={(e) => setFormValue('runAt', e.target.value as any)}>
-                        <For each={RunAts}>
-                            {
-                                val => <option value={val}>
-                                    {ComUtils.tr(val)}
-                                </option>
-                            }
-                        </For>
-                    </select>
-                </div>
-
             </div>
         </Popup>
         <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>

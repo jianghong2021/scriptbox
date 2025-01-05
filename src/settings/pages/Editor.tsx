@@ -168,7 +168,6 @@ export default function () {
                 enabled: true,
                 useDog: true,
                 useGM: false,
-                showRunLogo: true,
                 runAt: 'document_idle',
                 templates: {}
             }
@@ -263,12 +262,12 @@ export default function () {
     })
     return <div class='w-full h-full relative overflow-hidden'>
         <div class="toolbar absolute z-[999] top-0 right-0 flex items-center justify-end gap-2 p-2">
-            <Show when={source() && source()?.type === 'content'}>
+            <Show when={source() && source()?.type && source()?.type === 'content'}>
                 <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
                     <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
                 </button>
             </Show>
-            <Show when={source() && source()?.type !== 'content'}>
+            <Show when={source() && source()?.type && source()?.type !== 'content'}>
                 <button title={ComUtils.tr('run')} onclick={() => runScript(source())}>
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>

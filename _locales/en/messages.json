@@ -265,5 +265,8 @@
     },
     "project_type_sidePanel": {
         "message": "Side Panel"
+    },
+    "create_project_tips":{
+        "message": "Create a new project"
     }
 }

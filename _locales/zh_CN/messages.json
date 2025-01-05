@@ -265,5 +265,11 @@
     },
     "project_type_sidePanel": {
         "message": "侧边栏"
+    },
+    "create_project_tips":{
+        "message": "创建一个新项目"
+    },
+    "manage_project": {
+        "message": "管理项目"
     }
 }
