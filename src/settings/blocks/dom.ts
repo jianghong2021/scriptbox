@@ -1052,7 +1052,7 @@ export namespace Dom {
             const bottom = getValue(block, generator, 'bottom');
             const left = getValue(block, generator, 'left');
             const right = getValue(block, generator, 'right');
-            return `{borderColor: '${color}', borderWidth: '${top} ${right} ${bottom} ${left}'}`
+            return `{borderColor: ${color}, borderWidth: '${top} ${right} ${bottom} ${left}'}`
         }
 
         javascriptGenerator.forBlock['element_radius'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -1066,7 +1066,7 @@ export namespace Dom {
         javascriptGenerator.forBlock['element_color'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const color = getValue(block, generator, 'color');
             const background = getValue(block, generator, 'background');
-            return `{background: '${background}', color: '${color}'}`
+            return `{background: ${background}, color: ${color}}`
         }
 
         javascriptGenerator.forBlock['element_padding'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
