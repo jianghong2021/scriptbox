@@ -120,7 +120,8 @@ export namespace Colors {
     
     function initGenerator(){
         javascriptGenerator.forBlock['colour_picker'] = function (block: Blockly.Block) {
-            return block.getFieldValue('COLOUR');
+            const val = block.getFieldValue('COLOUR');
+            return `'${val}'`;
         }
 
         javascriptGenerator.forBlock['colour_random'] = function () {
