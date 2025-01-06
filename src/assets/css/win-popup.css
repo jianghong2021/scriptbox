@@ -1,15 +1,8 @@
-
-.page::-webkit-scrollbar-track{
-    background-color: rgba(34, 37, 46, 1);
+body,.page {
+    overflow: hidden;
+    scrollbar-width: none; /* Firefox */
+    border: none; box-shadow: none;
 }
-
-.page::-webkit-scrollbar-thumb{
-    background-color: rgba(85, 97, 125, 1);
-    border-radius: 1rem;
-    width: 0.1rem;
-}
-
-.page::-webkit-scrollbar{
-    width: 0.1rem;
-    height: 0.1rem;
+body::-webkit-scrollbar,.page::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }

@@ -141,7 +141,7 @@ export default function () {
         <MyButton text={ComUtils.tr('local_restore')} loading={cloudRestoreLoading} onclick={localRestore} />
     </div>
 
-    return <div class="flex flex-col gap-6 px-5 py-5 max-w-5xl mx-auto">
+    return <div class="flex flex-col gap-6 px-6 py-5 mx-auto">
         <div class=" bg-[#222222] border border-[#3a3a3a] rounded p-4">
             <h4 class="flex items-center justify-between gap-2 mb-5">
                 <span>

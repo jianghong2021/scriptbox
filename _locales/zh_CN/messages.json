@@ -271,5 +271,8 @@
     },
     "manage_project": {
         "message": "管理项目"
+    },
+    "version_format_error":{
+        "message": "版本格式错误,应为x.x.x"
     }
 }

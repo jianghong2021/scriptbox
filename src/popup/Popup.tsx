@@ -36,13 +36,13 @@ export default function Popup() {
         loadData()
     })
 
-    return <div class="page p-4 w-[15rem] h-[20rem] overflow-hidden">
+    return <div class="page p-4 w-[15rem] max-h-[20rem] overflow-hidden">
         <Show when={errMsg()}>
             <h3 class=" text-center text-[#e63e32]">
                 {errMsg()}
             </h3>
         </Show>
-        <div class="flex flex-col h-[15rem] overflow-y-auto">
+        <div class="flex flex-col max-h-[15rem] overflow-y-auto">
             <For each={projects()}>
                 {
                     project => <button class="flex items-center gap-2 py-2 p-1 hover:bg-[#303030]" onclick={() => runScript(project)}>

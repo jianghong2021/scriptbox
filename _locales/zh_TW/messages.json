@@ -268,5 +268,11 @@
     },
     "create_project_tips":{
         "message": "創建一個新項目"
+    },
+    "manage_project": {
+        "message": "管理項目"
+    },
+    "version_format_error":{
+        "message": "版本格式錯誤,應為x.x.x"
     }
 }
