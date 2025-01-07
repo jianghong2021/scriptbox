@@ -107,7 +107,7 @@ export class UserScriptWorker {
             const scriptsTemp = await chrome.userScripts.getScripts()
             const needUnregisterIds: string[] = []
             for (let i = 0; i < scripts.length; i++) {
-                if (scripts[i].type === 'window') {
+                if (scripts[i].type !== 'content') {
                     continue
                 }
                 const sid = String(scripts[i].id)

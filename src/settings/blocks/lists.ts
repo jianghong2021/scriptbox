@@ -164,6 +164,8 @@ export namespace Lists {
                 },
             ],
             'output': 'Number',
+            "nextStatement": null,
+            "previousStatement": null,
             'style': 'list_blocks',
             'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
             'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',

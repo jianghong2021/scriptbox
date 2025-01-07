@@ -747,18 +747,22 @@ export namespace WebCanvas {
 
         javascriptGenerator.forBlock['ctx_move_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
-            if (!ctx) {
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            if (!ctx||!x||!y) {
                 throw new Error(block.id);
             }
-            return `${ctx}.moveTo();\n`;
+            return `${ctx}.moveTo(${x}, ${y});\n`;
         }
 
         javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const ctx = getValue(block, generator, 'ctx');
-            if (!ctx) {
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            if (!ctx||!x||!y) {
                 throw new Error(block.id);
             }
-            return `${ctx}.lineTo();\n`;
+            return `${ctx}.lineTo(${x}, ${y});\n`;
         }
 
         javascriptGenerator.forBlock['to_img_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -769,16 +773,6 @@ export namespace WebCanvas {
                 throw new Error(block.id);
             }
             return `${canvs}.toDataURL('${type}', ${tp});\n`;
-        }
-
-        javascriptGenerator.forBlock['ctx_line_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            let body = block.getInputTargetBlock('body0');
-            let lines = ''
-            if (body) {
-                const line = generator.blockToCode(body)
-                lines = (typeof line === 'string' ? line : line.join(''))
-            }
-            return `requestAnimationFrame(() => {${lines}});\n`;
         }
 
         javascriptGenerator.forBlock['request_animation_frame'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
