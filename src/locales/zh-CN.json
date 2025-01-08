@@ -522,5 +522,6 @@
     "bold": "加粗",
     "create_project_tips": "创建一个新项目",
     "element_event_key": "按键",
-    "element_event_code": "按键码"
+    "element_event_code": "按键码",
+    "text_equals": "等于"
 }

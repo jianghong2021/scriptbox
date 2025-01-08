@@ -37,7 +37,7 @@ export namespace Backups {
                 return
             }
             if (!await isAuth()) {
-                MessageBox.info(ComUtils.tr('backup_need_auth: ') + driver.name)
+                MessageBox.info(ComUtils.tr('backup_need_auth') +' '+ driver.name)
                 return
             }
             const now = Date.now()

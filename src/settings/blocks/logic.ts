@@ -236,7 +236,7 @@ export namespace Logic {
             if (!IF0) {
                 throw new Error(block.id);
             }
-            return `if (${IF0}) {\n${lines}\n}`;
+            return `if (${IF0}) {\n${lines}\n}\n`;
         }
 
         javascriptGenerator.forBlock['controls_ifelse'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

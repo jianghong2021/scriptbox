@@ -41,6 +41,24 @@ export namespace Texts {
             'style': 'text_blocks',
         },
         {
+            'key': 'text_equals',
+            'message0': '%1 %{text_equals} %2',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'A',
+                    'check': 'String',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'B',
+                    'check': 'String',
+                },
+            ],
+            'output': 'Boolean',
+            'style': 'text_blocks',
+        },
+        {
             'key': 'text_length',
             'message0': '%{BKY_TEXT_LENGTH_TITLE}',
             'args0': [
@@ -366,125 +384,133 @@ export namespace Texts {
             return `${VAR} += ${TEXT};`;
         }
 
-    }
-
-    javascriptGenerator.forBlock['text_length'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        if (!VALUE) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.length`;
-    }
-
-    javascriptGenerator.forBlock['text_isEmpty'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        if (!VALUE) {
-            throw new Error(block.id)
-        };
-        return `String(${VALUE}||'').trim().length === 0`;
-    }
-
-    javascriptGenerator.forBlock['text_indexOf'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const FIND = getValue(block, generator, 'FIND')
-        const END = getValue(block, generator, 'END')
-        if (!VALUE || !FIND || !END) {
-            throw new Error(block.id)
-        };
-        if (END === 'FIRST') {
-            return `${VALUE}.indexOf(${FIND})`;
-        } else {
-            return `${VALUE}.lastIndexOf(${FIND})`;
+        javascriptGenerator.forBlock['text_append'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const A = getValue(block, generator, 'A')
+            const B = getValue(block, generator, 'B')
+            if (!A || !B) {
+                throw new Error(block.id)
+            };
+            return `${A} === ${B};`;
         }
-    }
 
-    javascriptGenerator.forBlock['text_charAt'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const WHERE = getValue(block, generator, 'WHERE')
-        if (!VALUE || !WHERE) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.charAt(${WHERE})`;
-    }
+        javascriptGenerator.forBlock['text_length'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.length`;
+        }
 
-    javascriptGenerator.forBlock['text_includes'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const WHERE = getValue(block, generator, 'WHERE')
-        if (!VALUE || !WHERE) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.includes(${WHERE})`;
-    }
+        javascriptGenerator.forBlock['text_isEmpty'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            return `String(${VALUE}||'').trim().length === 0`;
+        }
 
-    javascriptGenerator.forBlock['text_replace'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const WHERE = getValue(block, generator, 'WHERE')
-        const VAR = getValue(block, generator, 'VAR') || ''
-        if (!VALUE || !WHERE) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.replace(${WHERE},${VAR})`;
-    }
+        javascriptGenerator.forBlock['text_indexOf'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const FIND = getValue(block, generator, 'FIND')
+            const END = getValue(block, generator, 'END')
+            if (!VALUE || !FIND || !END) {
+                throw new Error(block.id)
+            };
+            if (END === 'FIRST') {
+                return `${VALUE}.indexOf(${FIND})`;
+            } else {
+                return `${VALUE}.lastIndexOf(${FIND})`;
+            }
+        }
 
-    javascriptGenerator.forBlock['text_split'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const WHERE = getValue(block, generator, 'WHERE')
-        if (!VALUE || !WHERE) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.split(${WHERE})`;
-    }
+        javascriptGenerator.forBlock['text_charAt'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const WHERE = getValue(block, generator, 'WHERE')
+            if (!VALUE || !WHERE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.charAt(${WHERE})`;
+        }
 
-    javascriptGenerator.forBlock['text_substring'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const START = getValue(block, generator, 'START')
-        const END = getValue(block, generator, 'END') || ''
-        if (!VALUE || !START || !END) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.substring(${START},${END})`;
-    }
+        javascriptGenerator.forBlock['text_includes'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const WHERE = getValue(block, generator, 'WHERE')
+            if (!VALUE || !WHERE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.includes(${WHERE})`;
+        }
 
-    javascriptGenerator.forBlock['text_code_from'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        if (!VALUE) {
-            throw new Error(block.id)
-        };
-        return `String.fromCharCode(${VALUE})`;
-    }
+        javascriptGenerator.forBlock['text_replace'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const WHERE = getValue(block, generator, 'WHERE')
+            const VAR = getValue(block, generator, 'VAR') || ''
+            if (!VALUE || !WHERE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.replace(${WHERE},${VAR})`;
+        }
 
-    javascriptGenerator.forBlock['text_code_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const INDEX = getValue(block, generator, 'INDEX')
-        if (!VALUE || !INDEX) {
-            throw new Error(block.id)
-        };
-        return `${VALUE}.charCodeAt(${INDEX})`;
-    }
+        javascriptGenerator.forBlock['text_split'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const WHERE = getValue(block, generator, 'WHERE')
+            if (!VALUE || !WHERE) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.split(${WHERE})`;
+        }
 
-    javascriptGenerator.forBlock['text_encoder'] = function () {
-        return `(new TextEncoder())`;
-    }
+        javascriptGenerator.forBlock['text_substring'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const START = getValue(block, generator, 'START')
+            const END = getValue(block, generator, 'END') || ''
+            if (!VALUE || !START || !END) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.substring(${START},${END})`;
+        }
 
-    javascriptGenerator.forBlock['text_encoder_encode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const TARGET = getValue(block, generator, 'TARGET')
-        if (!VALUE || !TARGET) {
-            throw new Error(block.id)
-        };
-        return `${TARGET}.encode(${VALUE})`;
-    }
+        javascriptGenerator.forBlock['text_code_from'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            return `String.fromCharCode(${VALUE})`;
+        }
 
-    javascriptGenerator.forBlock['text_decoder'] = function () {
-        return `(new TextDecoder())`;
-    }
+        javascriptGenerator.forBlock['text_code_to'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const INDEX = getValue(block, generator, 'INDEX')
+            if (!VALUE || !INDEX) {
+                throw new Error(block.id)
+            };
+            return `${VALUE}.charCodeAt(${INDEX})`;
+        }
 
-    javascriptGenerator.forBlock['text_decoder_decode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-        const VALUE = getValue(block, generator, 'VALUE')
-        const TARGET = getValue(block, generator, 'TARGET')
-        if (!VALUE || !TARGET) {
-            throw new Error(block.id)
-        };
-        return `${TARGET}.decode(${VALUE})`;
+        javascriptGenerator.forBlock['text_encoder'] = function () {
+            return `(new TextEncoder())`;
+        }
+
+        javascriptGenerator.forBlock['text_encoder_encode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const TARGET = getValue(block, generator, 'TARGET')
+            if (!VALUE || !TARGET) {
+                throw new Error(block.id)
+            };
+            return `${TARGET}.encode(${VALUE})`;
+        }
+
+        javascriptGenerator.forBlock['text_decoder'] = function () {
+            return `(new TextDecoder())`;
+        }
+
+        javascriptGenerator.forBlock['text_decoder_decode'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const TARGET = getValue(block, generator, 'TARGET')
+            if (!VALUE || !TARGET) {
+                throw new Error(block.id)
+            };
+            return `${TARGET}.decode(${VALUE})`;
+        }
     }
 }

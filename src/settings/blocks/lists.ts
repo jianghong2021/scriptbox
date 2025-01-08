@@ -171,6 +171,26 @@ export namespace Lists {
             'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
         },
         {
+            'key': 'lists_get_item',
+            'message0': '%{from} %1 %{get} %{list_the} %2 %{list_th}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'LIST',
+                    'check': "Array",
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'INDEX',
+                    'check': "Number",
+                },
+            ],
+            'output': null,
+            'style': 'list_blocks',
+            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
+            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
+        },
+        {
             'key': 'lists_splice',
             'message0': '%{from} %1 %{lists_splice} %{list_the} %2 %{list_th}',
             'args0': [
@@ -185,7 +205,8 @@ export namespace Lists {
                     'check': "Number",
                 },
             ],
-            'output': 'Number',
+            "nextStatement": null,
+            "previousStatement": null,
             'style': 'list_blocks',
             'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
             'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
@@ -361,7 +382,10 @@ export namespace Lists {
             if (!LIST || !VALUE) {
                 throw new Error(block.id)
             };
-            return `${LIST}.push(${VALUE})`;
+            if(block.outputConnection?.targetBlock()) {
+                return `${LIST}.push(${VALUE})`;
+            }
+            return `${LIST}.push(${VALUE});\n`;
         }
 
         javascriptGenerator.forBlock['list_indexof'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -370,10 +394,19 @@ export namespace Lists {
             if (!LIST || !INDEX) {
                 throw new Error(block.id)
             };
-            return `${LIST}.splice(${INDEX}, 1)`;
+            return `${LIST}.splice(${INDEX}, 1);\n`;
         }
 
-        javascriptGenerator.forBlock['list_indexof'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        javascriptGenerator.forBlock['lists_get_item'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const LIST = getValue(block, generator, 'LIST')
+            const INDEX = getValue(block, generator, 'INDEX')
+            if (!LIST || !INDEX) {
+                throw new Error(block.id)
+            };
+            return `${LIST}[${INDEX}]`;
+        }
+
+        javascriptGenerator.forBlock['lists_splice'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const LIST = getValue(block, generator, 'LIST')
             const VALUE = getValue(block, generator, 'VALUE')
             if (!LIST || !VALUE) {

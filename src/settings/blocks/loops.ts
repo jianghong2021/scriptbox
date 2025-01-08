@@ -191,7 +191,7 @@ export namespace Loops {
             if (!TIMES) {
                 throw new Error(block.id);
             }
-            return `for (let ${FLOW_INDEX} = 0; ${FLOW_INDEX} < ${TIMES}; ${FLOW_INDEX}++) {\n${lines}\n}`;
+            return `for (let ${FLOW_INDEX} = 0; ${FLOW_INDEX} < ${TIMES}; ${FLOW_INDEX}++) {\n${lines}\n}\n`;
         }
 
         javascriptGenerator.forBlock['controls_repeat'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -205,7 +205,7 @@ export namespace Loops {
             if (!TIMES) {
                 throw new Error(block.id);
             }
-            return `for (let ${FLOW_INDEX} = 0; ${FLOW_INDEX} < ${TIMES}; ${FLOW_INDEX}++) {\n${lines}\n}`;
+            return `for (let ${FLOW_INDEX} = 0; ${FLOW_INDEX} < ${TIMES}; ${FLOW_INDEX}++) {\n${lines}\n}\n`;
         }
 
         javascriptGenerator.forBlock['controls_whileUntil'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -220,7 +220,7 @@ export namespace Loops {
             if (!BOOL) {
                 throw new Error(block.id);
             }
-            return `while (${MODE === 'WHILE' ? '' : '!'}${BOOL}) {\n${lines}\n}`;
+            return `while (${MODE === 'WHILE' ? '' : '!'}${BOOL}) {\n${lines}\n}\n`;
         }
 
         javascriptGenerator.forBlock['controls_forEach'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
@@ -235,7 +235,7 @@ export namespace Loops {
             if (!VAR || !LIST) {
                 throw new Error(block.id);
             }
-            return `for (const ${VAR} of ${LIST}) {\n${lines}\n}`;
+            return `for (const ${VAR} of ${LIST}) {\n${lines}\n}\n`;
         }
 
         javascriptGenerator.forBlock['controls_flow_statements'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
