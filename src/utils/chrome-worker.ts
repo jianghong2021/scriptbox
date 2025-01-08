@@ -27,7 +27,7 @@ export class ChromeWorker {
                     windowId: this.lastWindowId
                 })
                 chrome.runtime.sendMessage({ type: 'side-panel-reload-script' })
-                    .catch()
+                    .catch(()=>{})
                 sendResponse(ChromeWorker.getChromeResponse(true, undefined))
                 return true
             }
