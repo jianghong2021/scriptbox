@@ -520,5 +520,7 @@
     "inner_width": "窗口宽度",
     "inner_height": "窗口高度",
     "bold": "加粗",
-    "create_project_tips": "创建一个新项目"
+    "create_project_tips": "创建一个新项目",
+    "element_event_key": "按键",
+    "element_event_code": "按键码"
 }

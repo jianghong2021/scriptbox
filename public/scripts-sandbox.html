@@ -17,7 +17,6 @@
     <script>
         const handler = ({ data }) => {
             if (data.type === 'reload-script') {
-                console.log('reload-script')
                 document.body.innerHTML = ''
                 let script = document.getElementById('user-script')
                 if (script) {

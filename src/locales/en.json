@@ -520,5 +520,7 @@
     "inner_width": "Viewport width",
     "inner_height": "Viewport height",
     "bold": "Bold",
-    "create_project_tips": "Create a new project"
+    "create_project_tips": "Create a new project",
+    "element_event_key": "Key",
+    "element_event_code": "Code"
 }

@@ -712,6 +712,8 @@ export namespace Dom {
                         ["%{element_event_currentTarget}", "currentTarget"],
                         ["%{element_event_type}", "type"],
                         ["%{element_event_button}", "button"],
+                        ["%{element_event_key}", "key"],
+                        ["%{element_event_code}", "code"],
                         ["%{element_event_preventDefault}", "preventDefault"],
                         ["%{element_event_stopPropagation}", "stopPropagation"],
                         ["%{element_event_clientX}", "clientX"],
