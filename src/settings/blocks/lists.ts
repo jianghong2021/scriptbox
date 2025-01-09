@@ -101,7 +101,7 @@ export namespace Lists {
                     "check": "Array"
                 }
             ],
-            "output": "Array",
+            "output": "Number",
             "colour": 240
         },
         {
