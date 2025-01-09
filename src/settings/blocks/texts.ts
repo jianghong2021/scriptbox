@@ -23,7 +23,7 @@ export namespace Texts {
         },
         {
             'key': 'text_append',
-            'message0': '%{BKY_TEXT_APPEND_TITLE}',
+            'message0': '%1 + %2',
             'args0': [
                 {
                     'type': 'input_value',
@@ -33,11 +33,11 @@ export namespace Texts {
                 {
                     'type': 'input_value',
                     'name': 'TEXT',
-                    'check': ['String', 'Number'],
+                    'check': 'String',
                 },
             ],
-            'previousStatement': null,
-            'nextStatement': null,
+            'output': 'String',
+            "inputsInline": true,
             'style': 'text_blocks',
         },
         {
@@ -382,7 +382,7 @@ export namespace Texts {
             if (!VAR || !TEXT) {
                 throw new Error(block.id)
             };
-            return `${VAR} += ${TEXT};`;
+            return `${VAR} + ${TEXT}`;
         }
 
         javascriptGenerator.forBlock['text_equals'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
