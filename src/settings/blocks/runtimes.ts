@@ -26,6 +26,63 @@ export namespace Runtims {
             'colour': 45
         },
         {
+            "key": "to_type_value",
+            "message0": "%1 %{to} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                },
+                {
+                    'type': 'field_dropdown',
+                    'name': 'TYPE',
+                    'options': [
+                        ['%{text}', 'String'],
+                        ['%{number}', 'Number'],
+                        ['%{boolean}', 'Boolean'],
+                    ],
+                },
+            ],
+            "output": ["String", "Number", "Boolean"],
+            "colour": 200
+        },
+        {
+            "key": "is_type_value",
+            "message0": "%1 %{is} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                },
+                {
+                    'type': 'field_dropdown',
+                    'name': 'TYPE',
+                    'options': [
+                        ['%{text}', 'string'],
+                        ['%{number}', 'number'],
+                        ['%{boolean}', 'boolean'],
+                        ['%{object}', 'object'],
+                        ['%{undefined}', 'undefined'],
+                        ['%{function}', 'function'],
+                    ],
+                },
+            ],
+            "output": 'Boolean',
+            "colour": 200
+        },
+        {
+            "key": "value_is_empty",
+            "message0": "%1 %{value_is_empty}",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                }
+            ],
+            "output": 'Boolean',
+            "colour": 200
+        },
+        {
             "key": "serialize_data",
             "message0": "%{serialize_data} %1",
             "args0": [
@@ -192,7 +249,7 @@ export namespace Runtims {
                 {
                     "type": "input_value",
                     "name": "VALUE",
-                    "check": ['Array','Blob']
+                    "check": ['Array', 'Blob']
                 },
                 {
                     'type': 'field_dropdown',
@@ -284,7 +341,33 @@ export namespace Runtims {
             if (!VALUE) {
                 VALUE = 'Code Comment'
             }
-            return `/* ${VALUE}--start */\n${lines}\n/* ${VALUE}--end */`;
+            return `\n/* ${VALUE}--start */\n${lines}\n/* ${VALUE}--end */\n`;
+        }
+
+        javascriptGenerator.forBlock['to_type_value'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE');
+            const TYPE = getValue(block, generator, 'TYPE');
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `${TYPE}(${VALUE})`;
+        }
+
+        javascriptGenerator.forBlock['is_type_value'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE');
+            const TYPE = getValue(block, generator, 'TYPE');
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `typeof(${VALUE}) === '${TYPE}'`;
+        }
+
+        javascriptGenerator.forBlock['value_is_empty'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE');
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `(${VALUE} === ''||${VALUE} === undefined||${VALUE} === null||${VALUE} === []||${VALUE} === {})`;
         }
 
         javascriptGenerator.forBlock['serialize_data'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

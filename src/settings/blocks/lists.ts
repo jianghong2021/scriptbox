@@ -88,6 +88,7 @@ export namespace Lists {
                 }
             ],
             "output": "String",
+            "inputsInline": true,
             "colour": 240
         },
         {
@@ -146,12 +147,40 @@ export namespace Lists {
             ],
             'output': 'Number',
             'style': 'list_blocks',
-            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
-            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
+        },
+        {
+            'key': 'lists_pop',
+            'message0': '%{lists_pop} %1',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'Array',
+                },
+            ],
+            'output': null,
+            "nextStatement": null,
+            "previousStatement": null,
+            'style': 'list_blocks',
+        },
+        {
+            'key': 'lists_shift',
+            'message0': '%{lists_shift} %1',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                    'check': 'Array',
+                },
+            ],
+            'output': null,
+            "nextStatement": null,
+            "previousStatement": null,
+            'style': 'list_blocks',
         },
         {
             'key': 'lists_push',
-            'message0': '%{lists_push} %1 %{to} %2',
+            'message0': '%{add} %1 %{to} %2 %{lists_push}',
             'args0': [
                 {
                     'type': 'input_value',
@@ -164,11 +193,30 @@ export namespace Lists {
                 },
             ],
             'output': 'Number',
+            'inputsInline': true,
             "nextStatement": null,
             "previousStatement": null,
-            'style': 'list_blocks',
-            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
-            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
+            'style': 'list_blocks'
+        },
+        {
+            'key': 'lists_unshift',
+            'message0': '%{add} %1 %{to} %2 %{lists_unshift}',
+            'args0': [
+                {
+                    'type': 'input_value',
+                    'name': 'VALUE',
+                },
+                {
+                    'type': 'input_value',
+                    'name': 'LIST',
+                    'check': "Array",
+                },
+            ],
+            'inputsInline': true,
+            'output': 'Number',
+            "nextStatement": null,
+            "previousStatement": null,
+            'style': 'list_blocks'
         },
         {
             'key': 'lists_get_item',
@@ -187,8 +235,6 @@ export namespace Lists {
             ],
             'output': null,
             'style': 'list_blocks',
-            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
-            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
         },
         {
             'key': 'lists_splice',
@@ -208,8 +254,6 @@ export namespace Lists {
             "nextStatement": null,
             "previousStatement": null,
             'style': 'list_blocks',
-            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
-            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
         },
         {
             'key': 'list_indexof',
@@ -228,8 +272,6 @@ export namespace Lists {
             ],
             'output': 'Number',
             'style': 'list_blocks',
-            'tooltip': '%{BKY_LISTS_LENGTH_TOOLTIP}',
-            'helpUrl': '%{BKY_LISTS_LENGTH_HELPURL}',
         },
         {
             'key': 'math_on_list',
@@ -254,7 +296,6 @@ export namespace Lists {
             ],
             'output': ['Number', 'Array'],
             'style': 'list_blocks',
-            'helpUrl': '%{BKY_MATH_ONLIST_HELPURL}'
         },
     ]
     export function init() {
@@ -376,6 +417,28 @@ export namespace Lists {
             return `${VALUE}.length`;
         }
 
+        javascriptGenerator.forBlock['lists_pop'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            if(block.outputConnection?.targetBlock()) {
+                return `${VALUE}.pop();`;
+            }
+            return `${VALUE}.pop();\n`;
+        }
+
+        javascriptGenerator.forBlock['lists_shift'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!VALUE) {
+                throw new Error(block.id)
+            };
+            if(block.outputConnection?.targetBlock()) {
+                return `${VALUE}.shift();`;
+            }
+            return `${VALUE}.shift();\n`;
+        }
+
         javascriptGenerator.forBlock['lists_push'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const LIST = getValue(block, generator, 'LIST')
             const VALUE = getValue(block, generator, 'VALUE')
@@ -386,6 +449,18 @@ export namespace Lists {
                 return `${LIST}.push(${VALUE})`;
             }
             return `${LIST}.push(${VALUE});\n`;
+        }
+
+        javascriptGenerator.forBlock['lists_unshift'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const LIST = getValue(block, generator, 'LIST')
+            const VALUE = getValue(block, generator, 'VALUE')
+            if (!LIST || !VALUE) {
+                throw new Error(block.id)
+            };
+            if(block.outputConnection?.targetBlock()) {
+                return `${LIST}.unshift(${VALUE})`;
+            }
+            return `${LIST}.unshift(${VALUE});\n`;
         }
 
         javascriptGenerator.forBlock['list_indexof'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

@@ -274,5 +274,8 @@
     },
     "version_format_error":{
         "message": "Version format error, should be x.x.x"
+    },
+    "args_error":{
+        "message": "Arguments error"
     }
 }

@@ -326,8 +326,10 @@
     "get_object_keys": "獲取對象鍵",
     "func_is_global": "全域",
     "controls_flow_index": "循環索引",
-    "lists_push": "添加到末尾",
-    "lists_pop": "刪除末尾",
+    "lists_push": "最後一個",
+    "lists_unshift": "第一個",
+    "lists_shift":"獲取第一個，並從清單移出它",
+    "lists_pop": "獲取最後一個，並從清單移出它",
     "lists_splice": "刪除子項",
     "list_the": "第",
     "list_th": "個",
@@ -522,5 +524,13 @@
     "bold": "粗體",
     "create_project_tips": "創建一個新專案",
     "element_event_key": "按鍵",
-    "element_event_code": "按鍵碼"
+    "element_event_code": "按鍵碼",
+    "is": "是否為",
+    "value_is_empty": "值為空",
+    "text":"文本",
+    "number":"數字",
+    "boolean":"布爾",
+    "object":"對象",
+    "function":"函數",
+    "undefined":"未定義"
 }

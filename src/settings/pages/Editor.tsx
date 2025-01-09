@@ -180,7 +180,7 @@ export default function () {
             } catch (error: any) {
                 workspace.highlightBlock(error.message)
                 MessageBox.error(ComUtils.tr('args_error'))
-                console.error(error)
+                console.log(error)
                 return
             }
             const state = Blockly.serialization.workspaces.save(workspace)

@@ -42,7 +42,7 @@ export namespace Texts {
         },
         {
             'key': 'text_equals',
-            'message0': '%1 %{text_equals} %2',
+            'message0': '%1 = %2',
             'args0': [
                 {
                     'type': 'input_value',
@@ -55,6 +55,7 @@ export namespace Texts {
                     'check': 'String',
                 },
             ],
+            "inputsInline": true,
             'output': 'Boolean',
             'style': 'text_blocks',
         },
@@ -300,7 +301,7 @@ export namespace Texts {
                 {
                     'type': 'input_value',
                     'name': 'TARGET',
-                    'check': 'text_encoder',
+                    'check': 'text_decoder',
                 },
                 {
                     'type': 'input_value',
@@ -384,13 +385,13 @@ export namespace Texts {
             return `${VAR} += ${TEXT};`;
         }
 
-        javascriptGenerator.forBlock['text_append'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+        javascriptGenerator.forBlock['text_equals'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const A = getValue(block, generator, 'A')
             const B = getValue(block, generator, 'B')
             if (!A || !B) {
                 throw new Error(block.id)
             };
-            return `${A} === ${B};`;
+            return `${A} === ${B}`;
         }
 
         javascriptGenerator.forBlock['text_length'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

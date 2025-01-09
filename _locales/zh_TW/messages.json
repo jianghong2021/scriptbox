@@ -274,5 +274,8 @@
     },
     "version_format_error":{
         "message": "版本格式錯誤,應為x.x.x"
+    },
+    "args_error":{
+        "message": "參數錯誤"
     }
 }

@@ -326,8 +326,10 @@
     "get_object_keys": "Get object keys",
     "func_is_global": "Global",
     "controls_flow_index": "Loop Index",
-    "lists_push": "Add to End",
-    "lists_pop": "Remove from End",
+    "lists_push": "Last one",
+    "lists_unshift": "First one",
+    "lists_shift":"Get the first and remove it from the list",
+    "lists_pop": "Get the last and remove it from the list",
     "lists_splice": "Remove Subitem",
     "list_the": "The",
     "list_th": "th",
@@ -522,5 +524,13 @@
     "bold": "Bold",
     "create_project_tips": "Create a new project",
     "element_event_key": "Key",
-    "element_event_code": "Code"
+    "element_event_code": "Code",
+    "is": "is",
+    "value_is_empty": "is empty",
+    "text":"Text",
+    "number":"Number",
+    "boolean":"Boolean",
+    "object":"Object",
+    "function":"Function",
+    "undefined":"Undefined"
 }
