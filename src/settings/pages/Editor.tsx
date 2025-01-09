@@ -219,14 +219,14 @@ export default function () {
             return;
         }
         saveCode().then(() => {
-            return ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
-                if (item.type === 'sidePanel') {
-                    ComUtils.callChromeMethod('openSidePanel', undefined)
-                }
-            })
+            return ComUtils.callChromeMethod('runScript', { id: item.id })
         }).then(() => {
+            if (item.type === 'sidePanel') {
+                ComUtils.callChromeMethod('openSidePanel', undefined)
+            }
             MessageBox.success(ComUtils.tr('run_success'))
-        }).catch(() => {
+        }).catch((err) => {
+            console.log(err)
             MessageBox.error(ComUtils.tr('run_fail'))
         })
     }
