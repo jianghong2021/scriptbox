@@ -532,5 +532,6 @@
     "boolean":"布爾",
     "object":"對象",
     "function":"函數",
-    "undefined":"未定義"
+    "undefined":"未定義",
+    "event_dblclick": "雙擊"
 }

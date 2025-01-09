@@ -532,5 +532,6 @@
     "boolean":"布尔",
     "object":"对象",
     "function":"函数",
-    "undefined":"未定义"
+    "undefined":"未定义",
+    "event_dblclick": "双击"
 }

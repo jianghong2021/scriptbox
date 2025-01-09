@@ -532,5 +532,6 @@
     "boolean":"Boolean",
     "object":"Object",
     "function":"Function",
-    "undefined":"Undefined"
+    "undefined":"Undefined",
+    "event_dblclick": "Double click"
 }

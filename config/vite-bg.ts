@@ -12,7 +12,6 @@ export default defineConfig(({  }) => {
     },
     outDir: 'dist',
     copyPublicDir: true,
-    emptyOutDir: false
   }
   ViteComConfig.define = {
     APP_ENV: '"background"'

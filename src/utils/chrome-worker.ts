@@ -223,14 +223,14 @@ export class ChromeWorker {
         try {
             if (script.type === 'sidePanel') {
                 await chrome.sidePanel.setOptions({
-                    path: chrome.runtime.getURL('/scripts.html?id=' + script.id),
+                    path: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
                     enabled: true
                 })
-                return ChromeWorker.getChromeResponse(true, chrome.windows.WINDOW_ID_CURRENT)
+                return ChromeWorker.getChromeResponse(true, this.lastWindowId)
             }
             const info = script.window
             const win = await chrome.windows.create({
-                url: chrome.runtime.getURL('/scripts.html?id=' + id),
+                url: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
                 left: Number(info?.left || 0) || undefined,
                 top: Number(info?.top || 0) || undefined,
                 width: Number(info?.width || 300),
