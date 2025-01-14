@@ -164,6 +164,7 @@ export namespace Loops {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['loops'],
+            "colour": 120,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

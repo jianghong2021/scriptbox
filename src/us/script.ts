@@ -51,6 +51,11 @@ async function initEvents() {
             loadScript()
         }
     })
+
+    window.onbeforeunload = (event: Event) => {
+        event.preventDefault()
+        callChromeMethod('closeSidePanel', undefined)
+    }
 }
 
 main().catch(console.error)

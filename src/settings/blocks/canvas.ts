@@ -542,6 +542,7 @@ export namespace WebCanvas {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['canvas'],
+            "colour": 190,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

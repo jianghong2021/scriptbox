@@ -6,6 +6,7 @@ import { AUTH_DIRECT_TIMEOUT, BACKUP_CONFIG_NAME, BACKUP_PROJECTS_NAME } from ".
 import { CacheUtils } from "../cache";
 import { MessageBox } from "../messagebox";
 import { ComUtils } from "../Com";
+import { OneDriveUtils } from "./oneDrive";
 
 const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
@@ -14,13 +15,18 @@ export namespace Backups {
         lastBackupTime: 0
     }
     let driver: BackupDriver | undefined
-    export async function init(t: BackupsType) {
-        state.type = t
-        switch (t) {
+    export async function init() {
+        const conf = await OptionsApi.getConfig()
+        if (conf) {
+            state.type = conf.backups.type
+        }
+
+        switch (state.type) {
             case 'dropbox':
                 driver = new DropboxUtils()
                 break;
             default:
+                driver = new OneDriveUtils()
                 break;
         }
         state.lastBackupTime = Number(await CacheUtils.get(AUTO_BACKUP_TIME_KEY) || 0) || 0
@@ -37,7 +43,7 @@ export namespace Backups {
                 return
             }
             if (!await isAuth()) {
-                MessageBox.info(ComUtils.tr('backup_need_auth') +' '+ driver.name)
+                MessageBox.info(ComUtils.tr('backup_need_auth') + ' ' + driver.name)
                 return
             }
             const now = Date.now()
@@ -58,7 +64,7 @@ export namespace Backups {
         if (!driver) {
             throw new Error('driver is undefined')
         }
-        return driver?.isAuth()
+        return await driver.isAuth()
     }
 
     export function auth() {
@@ -69,20 +75,19 @@ export namespace Backups {
             }
             let timer: any
             let win: Window | null
-            const handler = (e: MessageEvent) => {
+            const handler = async (e: MessageEvent) => {
                 const { type, hash } = e.data
-                console.log(e.data)
                 if (type == 'backupAuth' && hash && driver) {
                     clearTimeout(timer)
                     window.removeEventListener('message', handler)
                     win?.close()
-                    const params = new URLSearchParams(hash)
-                    const access_token = params.get('access_token')
+                    const access_token = await driver.getToken(hash)
                     if (access_token) {
-                        const expires_in = params.get('expires_in')
-                        CacheUtils.set(driver.getCacheKey(), access_token, Date.now() + 1000 * Number(expires_in || 0))
+                        const expires_in = driver.getTokenExpires(hash)
+                        CacheUtils.set(driver.getCacheKey(), access_token, Date.now() + 1000 * Number(expires_in || 3600))
                         resolve(access_token)
                     } else {
+                        console.log(hash)
                         reject('auth error')
                     }
                 }

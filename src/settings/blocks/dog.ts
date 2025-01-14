@@ -356,6 +356,7 @@ export namespace Dog {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['dog'],
+            "colour": 360,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

@@ -9,7 +9,7 @@ import { BACKUP_NAME } from "@/utils/backups/conf"
 import { BrowserUtils } from "@/us/browser"
 
 export default function () {
-    const backups: BackupsType[] = ["local", "dropbox",]
+    const backups: BackupsType[] = ["local", "dropbox",'oneDrive']
     const [form, setForm] = createSignal<OptionsInfo>({
         backups: {
             auto: false,

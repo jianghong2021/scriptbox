@@ -258,4 +258,9 @@ export class ChromeWorker {
             code
         })
     }
+
+    async _closeSidePanel() {
+        await chrome.sidePanel.setOptions({ enabled: false })
+        return ChromeWorker.getChromeResponse(true, undefined)
+    }
 }

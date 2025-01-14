@@ -948,6 +948,7 @@ export namespace Dom {
         const domBlocks = {
             kind: 'category',
             name: Blockly.Msg['dom'],
+            "colour": 100,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

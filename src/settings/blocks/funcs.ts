@@ -128,6 +128,7 @@ export namespace Funcs {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['procedures'],
+            "colour": 260,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

@@ -328,6 +328,7 @@ export namespace Lists {
         const colorsBlocks = {
             kind: 'category',
             name: Blockly.Msg['lists'],
+            "colour": 260,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

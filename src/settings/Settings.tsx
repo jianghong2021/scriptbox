@@ -8,7 +8,7 @@ import { onMount } from "solid-js";
 
 export default function () {
     onMount(() => {
-        Backups.init('dropbox')
+        Backups.init()
         ComUtils.callChromeMethod('setSettingTab', {})
     })
     return <MemoryRouter root={Layout}>

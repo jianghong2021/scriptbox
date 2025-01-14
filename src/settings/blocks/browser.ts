@@ -342,6 +342,7 @@ export namespace Browser {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['browser'],
+            "colour": 200,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

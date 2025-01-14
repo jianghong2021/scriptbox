@@ -317,6 +317,7 @@ export namespace Runtims {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['runtimes'],
+            'colour': 45,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

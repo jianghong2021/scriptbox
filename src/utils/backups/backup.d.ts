@@ -11,4 +11,6 @@ interface BackupDriver {
     isAuth(): Promise<boolean>;
     delete(): Promise<void>;
     getCacheKey(): string;
+    getToken(hash: string): Promise<string | undefined | null>;
+    getTokenExpires(hash: string): string | undefined | null;
 }

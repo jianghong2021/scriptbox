@@ -39,6 +39,7 @@ export namespace Numbers {
                         ['%{BKY_MATH_MULTIPLICATION_SYMBOL}', '*'],
                         ['%{BKY_MATH_DIVISION_SYMBOL}', '/'],
                         ['%{BKY_MATH_POWER_SYMBOL}', '**'],
+                        ['%', '%'],
                     ],
                 },
                 {
@@ -244,6 +245,7 @@ export namespace Numbers {
         const colorsBlocks = {
             kind: 'category',
             name: Blockly.Msg['numbers'],
+            'colour': 230,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

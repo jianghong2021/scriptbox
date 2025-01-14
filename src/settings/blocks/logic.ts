@@ -211,6 +211,7 @@ export namespace Logic {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['logic'],
+            "colour": 210,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

@@ -9,10 +9,9 @@ export namespace Variables {
             "message0": "%{variables} %1",
             "args0": [
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "name",
-                    "check": "String",
-                    "text": "var1"
+                    "variable": "var1"
                 },
             ],
             "output": null,
@@ -23,10 +22,9 @@ export namespace Variables {
             "message0": "%{new_variables} %1",
             "args0": [
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "name",
-                    "check": "String",
-                    "text": "var1"
+                    "variable": "var1"
                 },
             ],
             "nextStatement": null,
@@ -38,10 +36,9 @@ export namespace Variables {
             "message0": "%{new_variables_assign} %1 %2",
             "args0": [
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "name",
-                    "check": "String",
-                    "text": "var1"
+                    "variable": "var1"
                 },
                 {
                     "type": "input_value",
@@ -61,9 +58,9 @@ export namespace Variables {
                     "name": "value"
                 },
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "name",
-                    "text": "var1"
+                    "variable": "var1"
                 },
             ],
             "nextStatement": null,
@@ -88,7 +85,7 @@ export namespace Variables {
         initGenerator()
         Tanslate.tr(blocks).forEach((item: any) => {
             Blockly.Blocks[item.key] = {
-                init: function (this: any) {
+                init: function (this: Blockly.Block) {
                     this.jsonInit(item);
                 }
             }
@@ -99,6 +96,7 @@ export namespace Variables {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['variables'],
+            "colour": 310,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {
@@ -112,15 +110,19 @@ export namespace Variables {
     }
 
     function initGenerator() {
-        javascriptGenerator.forBlock['variables'] = function (block: Blockly.Block) {
-            const name = block.getFieldValue('name');
+        javascriptGenerator.finish = (code:string) => {
+            return code
+        };
+
+        javascriptGenerator.forBlock['variables'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const name = getValue(block, generator, 'name')
             if (!name) {
                 throw new Error(block.id);
             }
             return `${name}`;
         }
-        javascriptGenerator.forBlock['new_variables'] = function (block: Blockly.Block) {
-            const name = block.getFieldValue('name');
+        javascriptGenerator.forBlock['new_variables'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const name = getValue(block, generator, 'name')
             if (!name) {
                 throw new Error(block.id);
             }
@@ -132,7 +134,7 @@ export namespace Variables {
         }
 
         javascriptGenerator.forBlock['new_variables_assign'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const name = block.getFieldValue('name');
+            const name = getValue(block, generator, 'name')
             const value = getValue(block, generator, 'value')?.trim();
             if (!name) {
                 throw new Error(block.id);
@@ -145,8 +147,8 @@ export namespace Variables {
         }
 
         javascriptGenerator.forBlock['set_variables'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
-            const name = block.getFieldValue('name');
-            const value = getValue(block, generator, 'value')?.trim();
+            const name = getValue(block, generator, 'name')
+            const value = getValue(block, generator, 'value')
             if (!name) {
                 throw new Error(block.id);
             }

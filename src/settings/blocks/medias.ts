@@ -254,6 +254,7 @@ export namespace Medias {
         const netBlocks = {
             kind: 'category',
             name: Blockly.Msg['medias'],
+            'colour': 290,
             contents: [] as any[]
         }
         blocks.forEach((item: any) => {

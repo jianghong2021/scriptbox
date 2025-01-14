@@ -3,6 +3,14 @@ import { CacheUtils } from "../cache";
 import { ACCESS_TOKEN_CAHCHE_KEY, AUTH_DIRECT_URL, BACKUP_NAME } from "./conf";
 
 export class DropboxUtils implements BackupDriver {
+    async getToken(hash: string) {
+        const params = new URLSearchParams(hash)
+        return params.get('access_token')
+    }
+    getTokenExpires(hash: string) {
+        const params = new URLSearchParams(hash)
+        return params.get('expires_in')
+    }
     public authUtils = new DropboxAuth({
         clientId: 'txi5og1owpaocma',
     })
