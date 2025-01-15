@@ -8,7 +8,7 @@ const clientId = '77a52b9b-3b31-496e-aacc-307b60395beb'
 const API_SCOPE = ['Files.Read', 'Files.ReadWrite', 'Files.Read.All']
 export class OneDriveUtils implements BackupDriver {
 
-    name = 'oneDrive';
+    name = 'onedrive';
     app?: msal.IPublicClientApplication
     public CACHE_KEY = 'oneDrive-'
     public getCacheKey() {

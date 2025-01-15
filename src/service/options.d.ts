@@ -1,4 +1,4 @@
-type BackupsType = 'dropbox' | 'local' | 'onedrive'
+type BackupsType = 'dropbox' | 'local' | 'onedrive' | 'googledrive'
 interface OptionsInfo {
     backups: {
         auto: boolean

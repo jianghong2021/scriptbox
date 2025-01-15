@@ -7,6 +7,7 @@ import { CacheUtils } from "../cache";
 import { MessageBox } from "../messagebox";
 import { ComUtils } from "../Com";
 import { OneDriveUtils } from "./oneDrive";
+import { GoogleDriveUtils } from "./googleDrive";
 
 const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
@@ -25,8 +26,11 @@ export namespace Backups {
             case 'dropbox':
                 driver = new DropboxUtils()
                 break;
-            default:
+            case 'onedrive':
                 driver = new OneDriveUtils()
+                break;
+            default:
+                driver = new GoogleDriveUtils()
                 break;
         }
         state.lastBackupTime = Number(await CacheUtils.get(AUTO_BACKUP_TIME_KEY) || 0) || 0
@@ -90,7 +94,7 @@ export namespace Backups {
                     win?.close()
                     const code = await driver.getToken(hash)
                     if (code) {
-                        const token = await driver.getTokenWithCode(code,hash)
+                        const token = await driver.getTokenWithCode(code, hash)
                         console.log(token)
                         return
                     }
@@ -137,7 +141,7 @@ export namespace Backups {
         if (!driver) {
             throw new Error('driver is undefined')
         }
-        
+
         const zip = new JSZip();
         //项目
         const projects = await ProjectService.list()
