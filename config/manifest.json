@@ -10,7 +10,8 @@
     "storage",
     "notifications",
     "contextMenus",
-    "sidePanel"
+    "sidePanel",
+    "identity"
   ],
   "default_locale": "en",
   "options_page": "settings/index.html",

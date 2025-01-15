@@ -277,5 +277,17 @@
     },
     "args_error":{
         "message": "Arguments error"
+    },
+    "backup_onedrive": {
+        "message": "Backup on OneDrive"
+    },
+    "backup_googledrive": {
+        "message": "Backup on GoogleDrive"
+    },
+    "cancel_auth":{
+        "message": "Cancel authorization"
+    },
+    "cancel_auth_fail":{
+        "message": "Cancel authorization failed"
     }
 }

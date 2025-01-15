@@ -9,7 +9,7 @@ import { BACKUP_NAME } from "@/utils/backups/conf"
 import { BrowserUtils } from "@/us/browser"
 
 export default function () {
-    const backups: BackupsType[] = ["local", "dropbox",'oneDrive']
+    const backups: BackupsType[] = ["local", "dropbox", 'onedrive']
     const [form, setForm] = createSignal<OptionsInfo>({
         backups: {
             auto: false,
@@ -21,6 +21,8 @@ export default function () {
     const [cloudRestoreLoading, setCloudRestoreLoading] = createSignal(false)
     const [backupsAuth, setBackupsAuth] = createSignal(false)
     const [backupsAuthLoading, setBackupsAuthLoading] = createSignal(false)
+    const [cancelAuthLoading, setCancelAuthLoading] = createSignal(false)
+
     const setFormValue = (k: string, val: any) => {
         let obj = { ...form() }
         let keys = k.split('.')
@@ -47,6 +49,18 @@ export default function () {
             console.log(err)
             MessageBox.error(ComUtils.tr('auth_fail'))
         })
+    }
+
+    const cancelAuth = async () => {
+        try {
+            setCancelAuthLoading(true)
+            await Backups.cancelAuth()
+            setBackupsAuth(false)
+        } catch (error) {
+            setCancelAuthLoading(false)
+            MessageBox.error(ComUtils.tr('cancel_auth_fail'))
+            console.log(error)
+        }
     }
 
     const manualBackup = async () => {
@@ -159,7 +173,9 @@ export default function () {
             </h4>
             <Show when={form().backups.type !== 'local'} fallback={LocalBackup}>
                 <Show when={backupsAuth()} fallback={
-                    <MyButton class="btn" text={ComUtils.tr('auth')} loading={backupsAuthLoading} onclick={authBackups} />
+                    <>
+                        <MyButton class="btn" text={ComUtils.tr('auth')} loading={backupsAuthLoading} onclick={authBackups} />
+                    </>
                 }>
                     <div class="flex flex-col gap-3 items-start">
                         <label class="text-[#999] align-middle">
@@ -178,6 +194,7 @@ export default function () {
                             </Show>
                         </label>
                         <div class="flex items-center gap-4">
+                            <MyButton text={ComUtils.tr('cancel_auth')} loading={cancelAuthLoading} onclick={cancelAuth} />
                             <MyButton text={ComUtils.tr('manual_backup')} loading={manualBackupLoading} onclick={manualBackup} />
                             <MyButton text={ComUtils.tr('cloud_restore')} loading={cloudRestoreLoading} onclick={cloudRestore} />
                         </div>

@@ -277,5 +277,17 @@
     },
     "args_error":{
         "message": "參數錯誤"
+    },
+    "backup_onedrive": {
+        "message": "OneDrive備份"
+    },
+    "backup_googledrive": {
+        "message": "GoogleDrive備份"
+    },
+    "cancel_auth":{
+        "message": "取消授權"
+    },
+    "cancel_auth_fail":{
+        "message": "取消授權失敗"
     }
 }

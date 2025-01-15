@@ -33,6 +33,13 @@ export namespace Backups {
         await driver?.init()
     }
 
+    export async function cancelAuth() {
+        if (!driver) {
+            throw new Error('driver is undefined')
+        }
+        await driver.cancelAuth()
+    }
+
     export async function autoBackup() {
         try {
             const conf = await OptionsApi.getConfig()
@@ -76,11 +83,17 @@ export namespace Backups {
             let timer: any
             let win: Window | null
             const handler = async (e: MessageEvent) => {
-                const { type, hash } = e.data
+                const { type, hash, token, expires } = e.data
                 if (type == 'backupAuth' && hash && driver) {
                     clearTimeout(timer)
                     window.removeEventListener('message', handler)
                     win?.close()
+                    const code = await driver.getToken(hash)
+                    if (code) {
+                        const token = await driver.getTokenWithCode(code,hash)
+                        console.log(token)
+                        return
+                    }
                     const access_token = await driver.getToken(hash)
                     if (access_token) {
                         const expires_in = driver.getTokenExpires(hash)
@@ -90,6 +103,12 @@ export namespace Backups {
                         console.log(hash)
                         reject('auth error')
                     }
+                } else if (type == 'backupAuthOk' && driver && token) {
+                    clearTimeout(timer)
+                    window.removeEventListener('message', handler)
+                    win?.close()
+                    CacheUtils.set(driver.getCacheKey(), token, Date.now() + 1000 * Number(expires || 3600))
+                    resolve(token)
                 }
             }
             window.addEventListener('message', handler)
@@ -99,6 +118,9 @@ export namespace Backups {
             }, 1000 * 60)
 
             driver.auth().then(url => {
+                if (!url.trim()) {
+                    return
+                }
                 win = window.open(url, '_blank')
                 if (!win) {
                     reject('auth error')
@@ -115,10 +137,7 @@ export namespace Backups {
         if (!driver) {
             throw new Error('driver is undefined')
         }
-        const info = await driver?.load()
-        if (info) {
-            await driver?.delete()
-        }
+        
         const zip = new JSZip();
         //项目
         const projects = await ProjectService.list()
