@@ -104,7 +104,7 @@ export default function () {
         setIsImporting(false)
         setPopup(false)
         if (installUrl()) {
-            location.href = location.href.split('?')[0]
+            window.close()
         }
     }
 
