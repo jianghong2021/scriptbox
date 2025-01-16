@@ -82,7 +82,7 @@ export class ChromeWorker {
 
     async _openSettings(query?: string) {
         chrome.tabs.query({}, async function (tabs) {
-            const targetUrl = chrome.runtime.getURL('/settings/index.html' + (query || ''))
+            const targetUrl = chrome.runtime.getURL('/settings/index.html' + (typeof query === 'string' ? query : ''))
             let stTab: chrome.tabs.Tab | undefined
             for (const tab of tabs) {
                 if (!tab.id) {
