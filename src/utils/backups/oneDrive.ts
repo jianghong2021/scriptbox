@@ -22,7 +22,7 @@ export class OneDriveUtils implements BackupDriver {
             auth: {
                 clientId,
                 authority: `https://login.microsoftonline.com/consumers`,
-                redirectUri: this.getRedirectUri()
+                redirectUri: this.getRedirectUri(),
             }
         })
         this.app?.initialize()
@@ -97,6 +97,7 @@ export class OneDriveUtils implements BackupDriver {
             this.app.acquireTokenRedirect({
                 scopes: API_SCOPE,
                 redirectUri: this.getRedirectUri(),
+                prompt: 'select_account',
                 onRedirectNavigate: (url) => {
                     resolve(url);
                     return false;

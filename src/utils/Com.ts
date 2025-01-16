@@ -1,6 +1,23 @@
 import JSZip from "jszip";
 export const LANGUAGES = ['en','zh_CN','zh_TW'];
 export namespace ComUtils {
+    export function queryToString(query: any) {
+        if (!query) {
+            return ''
+        }
+        if (typeof query !== 'object') {
+            return ''
+        }
+        return Object.keys(query).map(key => {
+            if (query[key] === null || query[key] === '' || query[key] === undefined || query[key] === 'undefined') {
+                return ''
+            }
+            if (typeof query[key] === 'object' && query[key]?.length) {
+                return `${key}=${JSON.stringify(query[key])}`
+            }
+            return `${key}=${query[key]}`
+        }).filter(item => item.trim() !== '').join('&')
+    }
     export function getResourceUrl(url: string) {
         if(!chrome.runtime || !chrome.runtime.getURL) {
             return '/settings'+url

@@ -92,7 +92,7 @@ export namespace Backups {
                     clearTimeout(timer)
                     window.removeEventListener('message', handler)
                     win?.close()
-                    const code = await driver.getToken(hash)
+                    const code = await driver.getCode(hash)
                     if (code) {
                         const token = await driver.getTokenWithCode(code, hash)
                         console.log(token)

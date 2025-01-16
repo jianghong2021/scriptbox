@@ -5,11 +5,11 @@ import { ComUtils } from "@/utils/Com"
 import { createSignal, For, onMount, Show } from "solid-js"
 import MyButton from "../com/MyButton"
 import { MessageBox } from "@/utils/messagebox"
-import { BACKUP_NAME } from "@/utils/backups/conf"
+import { BACKUP_LIST, BACKUP_NAME } from "@/utils/backups/conf"
 import { BrowserUtils } from "@/us/browser"
 
 export default function () {
-    const backups: BackupsType[] = ["local", "dropbox", 'onedrive']
+
     const [form, setForm] = createSignal<OptionsInfo>({
         backups: {
             auto: false,
@@ -23,7 +23,7 @@ export default function () {
     const [backupsAuthLoading, setBackupsAuthLoading] = createSignal(false)
     const [cancelAuthLoading, setCancelAuthLoading] = createSignal(false)
 
-    const setFormValue = (k: string, val: any) => {
+    const setFormValue = async (k: string, val: any) => {
         let obj = { ...form() }
         let keys = k.split('.')
         if (keys.length > 1) {
@@ -34,6 +34,11 @@ export default function () {
         }
         setForm(obj)
         OptionsApi.save(obj)
+
+        if (k === 'backups.type') {
+            await Backups.init()
+            loadData(false)
+        }
     }
 
     const authBackups = async () => {
@@ -56,6 +61,7 @@ export default function () {
             setCancelAuthLoading(true)
             await Backups.cancelAuth()
             setBackupsAuth(false)
+            setCancelAuthLoading(false)
         } catch (error) {
             setCancelAuthLoading(false)
             MessageBox.error(ComUtils.tr('cancel_auth_fail'))
@@ -99,13 +105,14 @@ export default function () {
         setCloudRestoreLoading(false)
     }
 
-    const loadData = async () => {
+    const loadData = async (forceConf = true) => {
         const backupsAuthRes = await Backups.isAuth()
         setBackupsAuth(backupsAuthRes)
-
-        const conf = await OptionsApi.getConfig()
-        if (conf) {
-            setForm(conf)
+        if (forceConf) {
+            const conf = await OptionsApi.getConfig()
+            if (conf) {
+                setForm(conf)
+            }
         }
     }
 
@@ -162,7 +169,7 @@ export default function () {
                     {ComUtils.tr('backups')}
                 </span>
                 <select value={form().backups.type} onchange={(e) => setFormValue('backups.type', e.target.value as any)}>
-                    <For each={backups}>
+                    <For each={BACKUP_LIST}>
                         {
                             val => <option value={val}>
                                 {ComUtils.tr('backup_' + val)}
