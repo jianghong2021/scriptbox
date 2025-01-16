@@ -25,9 +25,9 @@ function getVariableName(block: Blockly.Block, name: string) {
     }
 }
 
-function getFieldValue(gblock: Blockly.Block, name: string) {
+function getFieldValue(block: Blockly.Block, name: string) {
     try {
-        return gblock.getFieldValue(name).trim();
+        return block.getFieldValue(name);
     } catch (error) {
         return undefined
     }

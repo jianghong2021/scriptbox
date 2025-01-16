@@ -139,6 +139,10 @@ export default function () {
     }
 
     const saveAsCode = () => {
+        let item = source()
+        if (item?.external) {
+            return
+        }
         if (editorType() === EditorType.Blockly && workspace instanceof Blockly.WorkspaceSvg) {
             const state = Blockly.serialization.workspaces.save(workspace)
             const data = JSON.stringify(state)
@@ -152,6 +156,9 @@ export default function () {
 
     const saveCode = async () => {
         let data = source()
+        if (data?.external) {
+            return
+        }
         if (!data) {
             const id = ProjectService.getId()
             data = {
@@ -169,7 +176,8 @@ export default function () {
                 useDog: true,
                 useGM: false,
                 runAt: 'document_idle',
-                templates: {}
+                templates: {},
+                requires: []
             }
         }
         data.updateTime = Date.now()
@@ -272,7 +280,7 @@ export default function () {
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>
             </Show>
-            <Show when={editorType() === EditorType.Blockly}>
+            <Show when={editorType() === EditorType.Blockly && source()?.external !== true}>
                 <button title={ComUtils.tr('import')} onclick={importCode}>
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />
                 </button>
@@ -283,12 +291,14 @@ export default function () {
             <button title={ComUtils.tr('text_code')} onclick={() => changeEditor(EditorType.Text)} classList={{ 'opacity-40': editorType() === EditorType.Text }}>
                 <img class='w-6 h-6' src={textIcon} alt="textIcon" />
             </button>
-            <button title={ComUtils.tr('save')} onclick={saveCode}>
-                <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />
-            </button>
-            <button title={ComUtils.tr('save_as')} onclick={saveAsCode}>
-                <img class='w-6 h-6' src={saveAsIcon} alt="saveAsIcon" />
-            </button>
+            <Show when={source()?.external !== true}>
+                <button title={ComUtils.tr('save')} onclick={saveCode}>
+                    <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />
+                </button>
+                <button title={ComUtils.tr('save_as')} onclick={saveAsCode}>
+                    <img class='w-6 h-6' src={saveAsIcon} alt="saveAsIcon" />
+                </button>
+            </Show>
         </div>
         <div ref={box} class='h-full w-full overflow-y-auto'></div>
     </div>

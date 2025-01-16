@@ -289,5 +289,8 @@
     },
     "cancel_auth_fail":{
         "message": "取消授权失败"
+    },
+    "popup_ok":{
+        "message": "确定"
     }
 }

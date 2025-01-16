@@ -1,7 +1,7 @@
 {
   "name": "__MSG_app_name__",
   "description": "__MSG_description__",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "manifest_version": 3,
   "permissions": [
     "clipboardWrite",
@@ -47,6 +47,15 @@
       ],
       "run_at":"document_start",
       "world": "MAIN"
+    },
+    {
+      "matches":[
+        "*://*/*"
+      ],
+      "js":[
+        "global-content.js"
+      ],
+      "run_at":"document_start"
     }
   ],
   "content_security_policy": {

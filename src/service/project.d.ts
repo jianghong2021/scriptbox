@@ -14,6 +14,8 @@ interface ProjectItem {
     id: string
     name: string
     type: ScriptType
+    external?: boolean
+    requires: string[]
     description: string
     matches: string[]
     code: string

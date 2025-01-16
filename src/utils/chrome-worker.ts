@@ -27,7 +27,7 @@ export class ChromeWorker {
                     windowId: this.lastWindowId
                 })
                 chrome.runtime.sendMessage({ type: 'side-panel-reload-script' })
-                    .catch(()=>{})
+                    .catch(() => { })
                 sendResponse(ChromeWorker.getChromeResponse(true, undefined))
                 return true
             }
@@ -72,45 +72,17 @@ export class ChromeWorker {
 
     }
 
-    async registerContentScript() {
-        const scripts = await chrome.scripting.getRegisteredContentScripts()
-
-        const globalScript = scripts.find(script => script.id === "global")
-        if (globalScript) {
-            chrome.scripting.updateContentScripts([
-                {
-                    matches: ['*://*/*'],
-                    js: ['global.js'],
-                    runAt: 'document_start',
-                    world: 'MAIN',
-                    id: "global"
-                }
-            ])
-        } else {
-            chrome.scripting.registerContentScripts([
-                {
-                    matches: ['*://*/*'],
-                    js: ['global.js'],
-                    runAt: 'document_start',
-                    world: 'MAIN',
-                    id: "global"
-                }
-            ])
-        }
-
-    }
-
-    async _initPopup(){
+    async _initPopup() {
         const curWin = await chrome.windows.getCurrent()
-        if(curWin.id){
+        if (curWin.id) {
             this.lastWindowId = curWin.id
         }
         return ChromeWorker.getChromeResponse(true, undefined)
     }
 
-    async _openSettings() {
+    async _openSettings(query?: string) {
         chrome.tabs.query({}, async function (tabs) {
-            const targetUrl = chrome.runtime.getURL('/settings/index.html')
+            const targetUrl = chrome.runtime.getURL('/settings/index.html' + (query || ''))
             let stTab: chrome.tabs.Tab | undefined
             for (const tab of tabs) {
                 if (!tab.id) {
@@ -130,6 +102,7 @@ export class ChromeWorker {
                 stTab.active = true
                 chrome.tabs.update(stTab.id || ChromeWorker.settingTabID, {
                     active: true,
+                    url: targetUrl
                 })
             }
 
@@ -261,6 +234,12 @@ export class ChromeWorker {
 
     async _closeSidePanel() {
         await chrome.sidePanel.setOptions({ enabled: false })
+        return ChromeWorker.getChromeResponse(true, undefined)
+    }
+
+    async _installScript(message: ChromeMessage) {
+        const url = message.data
+        this._openSettings(`?installUrl=${url}`)
         return ChromeWorker.getChromeResponse(true, undefined)
     }
 }

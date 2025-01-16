@@ -679,9 +679,9 @@ export namespace Dom {
                     ]
                 },
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "args",
-                    "text": "event"
+                    "variable": "event"
                 },
             ],
             "message1": "%{do} %1",

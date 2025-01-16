@@ -5,34 +5,18 @@ export class ChromeClient {
         this.initEvents()
     }
     static init() {
-        const worker = new ChromeClient()
-        worker.insertScripts()
-        return worker
-    }
-    private insertScripts() {
-
+        const client = new ChromeClient()
+        return client
     }
     private initEvents() {
-        chrome.runtime.onMessage.addListener((message: ChromeMessage, _sender, sendResponse) => {
-            const func: any = Reflect.get(this, `_${message.type}`)
+        window.addEventListener('message',(event:MessageEvent) => {
+            const {type,data} = event.data
+            const func: any = Reflect.get(this, `_${type}`)
             if (func && typeof func === 'function') {
-                func.call(this, message).then(sendResponse)
-            } else {
-                sendResponse({ message: 'unknown message type', state: false })
+                func.call(this, data)
             }
-            return true
         })
 
-    }
-
-    static getChromeResponse(state: boolean, data: any, message?: any) {
-        const res: ChromeResponse = {
-            state,
-            data,
-            message
-        }
-
-        return res
     }
 
     static download(data:any,filename:string,type:string='text/txt'){
@@ -54,7 +38,8 @@ export class ChromeClient {
             saveAs: true
         });
     }
-    _opened(){
-        return 'true'
+
+    _installDogScript(url: string) {
+        chrome.runtime.sendMessage({ type: 'installScript', data: url })
     }
 }

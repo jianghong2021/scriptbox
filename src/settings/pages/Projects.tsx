@@ -48,7 +48,8 @@ export default function () {
         runAt: 'document_idle',
         useGM: false,
         useDog: true,
-        templates: {}
+        templates: {},
+        requires: []
     })
 
     const [windowInfo, setWindowInfo] = createSignal<ProjectItemWindow>({
@@ -58,6 +59,8 @@ export default function () {
         width: undefined,
         height: undefined
     })
+
+    const [installUrl, setInstallUrl] = createSignal('')
 
     const navigate = useNavigate()
 
@@ -95,10 +98,14 @@ export default function () {
             showRunLogo: true,
             useDog: true,
             useGM: false,
-            templates: {}
+            templates: {},
+            requires: []
         })
         setIsImporting(false)
         setPopup(false)
+        if (installUrl()) {
+            location.href = location.href.split('?')[0]
+        }
     }
 
     const newPopup = () => {
@@ -153,7 +160,7 @@ export default function () {
             data.id = ProjectService.getId()
             ar.push(data)
         }
-        if (!/^\d+\.\d+\.\d+$/.test(data.version)) {
+        if (!/^\d+[\.\d]+\.\d+$/.test(data.version)) {
             MessageBox.error(ComUtils.tr('version_format_error'))
             return
         }
@@ -170,6 +177,7 @@ export default function () {
             Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
+            
         } catch (error) {
             console.log(error)
             MessageBox.error(ComUtils.tr('save_fail'))
@@ -222,10 +230,12 @@ export default function () {
             showRunLogo: true,
             enabled: true,
             useDog: false,
+            external: true,
             useGM: true,
             runAt: (meta['run-at'] || 'document_idle').replace('-', '_') as ScriptRunAt,
             templates: {},
-            source: ""
+            source: "",
+            requires: []
         }
         setIsImporting(true)
         editPopup(data)
@@ -240,6 +250,27 @@ export default function () {
         try {
             const obj = JSON.parse(txt)
             obj.id = ProjectService.getId()
+            setIsImporting(true)
+            editPopup(obj)
+        } catch (error) {
+            importGM(txt).catch(() => {
+                MessageBox.error(ComUtils.tr('import_fail'))
+            })
+        }
+    }
+
+    const installScript = async (url: string) => {
+        const res = await fetch(url).catch(() => undefined)
+        if (!res) {
+            MessageBox.error(ComUtils.tr('import_fail'))
+            return
+        }
+        const txt = await res.text()
+        try {
+
+            const obj = JSON.parse(txt)
+            obj.id = ProjectService.getId()
+            obj.external = true
             setIsImporting(true)
             editPopup(obj)
         } catch (error) {
@@ -272,6 +303,12 @@ export default function () {
     }
 
     onMount(() => {
+        const query = new URLSearchParams(window.location.search)
+        const url = query.get('installUrl')
+        if (url) {
+            setInstallUrl(decodeURIComponent(url))
+            installScript(installUrl())
+        }
         loadData()
     })
     return <div class="px-5 pb-5">
@@ -326,7 +363,7 @@ export default function () {
                                 </td>}
                             </For>
                             <td>
-                                <div class="flex gap-3 justify-center">
+                                <div class="flex gap-3 justify-center min-w-[12rem]">
                                     <button title={ComUtils.tr('delete')} onclick={() => showDelete(item)}>
                                         <img class="w-5 h-5" src={delIcon} alt="delete" />
                                     </button>

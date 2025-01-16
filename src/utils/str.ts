@@ -29,7 +29,7 @@ export namespace StrUtils {
             if (/\/\/\s==UserScript==\r?/.test(line) || /\/\/\s==\/UserScript==\r?/.test(line)) {
                 inMetadata = !inMetadata;
             } else if (inMetadata) {
-                const keyReg = /\/\/\s?@[a-zA-Z0-9_-]+/
+                const keyReg = /\/\/\s?@[:?a-zA-Z0-9_-]+/
                 const key = line.match(keyReg)?.[0]?.replace('//', '').replace('@', '').trim();
                 if (!key) {
                     continue

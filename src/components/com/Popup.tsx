@@ -22,7 +22,7 @@ export default function Popup(props: Props) {
                     {ComUtils.tr('cancel')}
                 </button>
                 <button class="btn" onclick={props.ok}>
-                    {ComUtils.tr('save')}
+                    {ComUtils.tr('popup_ok')}
                 </button>
             </div>
         </div>

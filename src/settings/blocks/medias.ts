@@ -203,10 +203,10 @@ export namespace Medias {
                     ],
                 },
                 {
-                    "type": "field_input",
+                    "type": "field_variable",
                     "name": "ARG",
                     "check": "String",
-                    "text": "event"
+                    "variable": "event"
                 },
             ],
             "message1": "%{do} %1",
