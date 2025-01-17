@@ -7,6 +7,11 @@
     --color:#fff;
     --cont-bg:#181818;
 }
+
+#root{
+    font-size: 16px;
+}
+
 svg[display="none"]{
     display: none;
 }

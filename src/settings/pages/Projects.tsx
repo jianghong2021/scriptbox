@@ -23,7 +23,7 @@ const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
 const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
-const Fields = ['name', 'type', 'matches', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
+const Fields = ['name', 'type', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel']
@@ -107,7 +107,7 @@ export default function () {
         setPopup(false)
         if (installUrl() && cancel) {
             window.close()
-        }else if (installUrl() && !cancel){
+        } else if (installUrl() && !cancel) {
             location.href = location.href.split('?')[0]
         }
     }
@@ -348,19 +348,24 @@ export default function () {
                             <For each={Fields.slice(0, Fields.length - 1)}>
                                 {key => <td class="py-2">
                                     <Switch fallback={getValue(item, key)}>
+                                        <Match when={key == 'name'}>
+                                            <p class=" inline-block whitespace-nowrap max-w-48 overflow-hidden text-ellipsis" title={getValue(item, key)}>
+                                                {getValue(item, key)}
+                                            </p>
+                                        </Match>
                                         <Match when={key == 'installTime'}>
                                             {ComUtils.formatDate(getValue(item, key), false)}
                                         </Match>
                                         <Match when={key == 'updateTime'}>
                                             {ComUtils.formatDate(getValue(item, key), false)}
                                         </Match>
-                                        <Match when={key == 'matches'}>
-                                            <pre>
-                                                {getValue(item, key).join('\n')}
-                                            </pre>
-                                        </Match>
                                         <Match when={key == 'size'}>
                                             {ComUtils.formatBytes(getValue(item, key))}
+                                        </Match>
+                                        <Match when={key == 'version'}>
+                                            <p class=" inline-block whitespace-nowrap max-w-48 overflow-hidden text-ellipsis" title={getValue(item, key)}>
+                                                {getValue(item, key)}
+                                            </p>
                                         </Match>
                                         <Match when={key == 'type'}>
                                             {ComUtils.tr('project_type_' + (getValue(item, key) || 'content'))}

@@ -29,6 +29,9 @@
     "name": {
         "message": "Name"
     },
+    "type":{
+        "message": "Type"
+    },
     "matches": {
         "message": "Match"
     },

@@ -29,6 +29,9 @@
     "name": {
         "message": "名稱"
     },
+    "type":{
+        "message": "類型"
+    },
     "matches": {
         "message": "匹配"
     },
