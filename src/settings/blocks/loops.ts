@@ -94,8 +94,9 @@ export namespace Loops {
             'message0': '%{BKY_CONTROLS_FOREACH_TITLE}',
             'args0': [
                 {
-                    'type': 'field_input',
+                    'type': 'field_variable',
                     'name': 'VAR',
+                    "variable": "item"
                 },
                 {
                     'type': 'input_value',

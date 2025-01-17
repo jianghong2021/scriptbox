@@ -66,8 +66,7 @@ export namespace Funcs {
             "args0": [
                 {
                     "type": "input_value",
-                    "name": "args",
-                    "check": "String"
+                    "name": "args"
                 },
             ],
             "nextStatement": null,
