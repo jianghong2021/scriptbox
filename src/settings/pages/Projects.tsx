@@ -83,7 +83,7 @@ export default function () {
         setProjects(data)
     }
 
-    const closePopup = () => {
+    const closePopup = (cancel?: boolean) => {
         setForm({
             id: '',
             name: "untitled",
@@ -105,8 +105,10 @@ export default function () {
         })
         setIsImporting(false)
         setPopup(false)
-        if (installUrl()) {
+        if (installUrl() && cancel) {
             window.close()
+        }else if (installUrl() && !cancel){
+            location.href = location.href.split('?')[0]
         }
     }
 
@@ -410,7 +412,7 @@ export default function () {
                 </button>
             </div>
         </Show>
-        <Popup title={getEditPopupTitle()} show={popup} close={closePopup} ok={saveData}>
+        <Popup title={getEditPopupTitle()} show={popup} close={() => closePopup(true)} ok={saveData}>
             <div class="flex flex-col gap-2">
                 <div>
                     <p class="text-[#999]">
