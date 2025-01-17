@@ -10,6 +10,7 @@ import Templat from "../com/Templat"
 import { BrowserUtils } from "@/utils/browser"
 import { StrUtils } from "@/utils/str"
 import { Backups } from "@/utils/backups"
+import MyButton from "../com/MyButton"
 
 const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
@@ -33,6 +34,7 @@ export default function () {
     const [deletePopup, setDeletePopup] = createSignal(false)
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [isImporting, setIsImporting] = createSignal(false)
+    const [loading, setLoading] = createSignal(false)
     const [form, setForm] = createSignal<ProjectItem>({
         id: '',
         name: "untitled",
@@ -170,18 +172,21 @@ export default function () {
         } else {
             data.window = undefined
         }
-
+        const encoder = new TextEncoder()
+        data.size = encoder.encode(data.code + data.source).length
+        setLoading(true)
         try {
             setProjects(ar)
             await ProjectService.saveAll(ar)
             Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
-            
+
         } catch (error) {
             console.log(error)
             MessageBox.error(ComUtils.tr('save_fail'))
         }
+        setLoading(false)
     }
 
     const saveTemplate = async (item: ProjectItem) => {
@@ -302,6 +307,11 @@ export default function () {
         })
     }
 
+    const toggleEnabled = (item: ProjectItem) => {
+        item.enabled = !item.enabled
+        saveTemplate(item)
+    }
+
     onMount(() => {
         const query = new URLSearchParams(window.location.search)
         const url = query.get('installUrl')
@@ -355,7 +365,9 @@ export default function () {
                                         </Match>
                                         <Match when={key == 'enabled'}>
                                             <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content'} fallback={<span>-</span>}>
-                                                <img class="w-4 h-4 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+                                                <MyButton loading={loading} onclick={() => toggleEnabled(item)}>
+                                                    <img class="w-6 h-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+                                                </MyButton>
                                             </Show>
                                         </Match>
                                     </Switch>
