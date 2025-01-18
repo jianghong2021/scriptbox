@@ -482,6 +482,69 @@ export namespace WebCanvas {
             "colour": 190
         },
         {
+            "key": "ctx_draw_text",
+            "message0": "%1 %2 %{text} %3 x %4 y %5",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["strokeText", "strokeText"],
+                        ["fillText", "fillText"]
+                    ]
+                },
+                {
+                    "type": "input_value",
+                    "name": "text",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "x",
+                    "check": "Number"
+                },
+                {
+                    "type": "input_value",
+                    "name": "y",
+                    "check": "Number"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
+            "key": "ctx_set_font",
+            "message0": "%1 ${set} %{element_font_size} %2 %{element_font_family} %3",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "ctx",
+                    "check": "canvas_context"
+                },
+                {
+                    "type": "input_value",
+                    "name": "size",
+                    "check": "Number"
+                },
+                {
+                    "type": "field_input",
+                    "name": "font",
+                    "text": "Arial"
+                },
+            ],
+            "nextStatement": null,
+            "previousStatement": null,
+            "inputsInline": true,
+            "colour": 190
+        },
+        {
             "key": "to_img_url",
             "message0": "%1 %{to_img_url} %{type} %2 %{img_quality} %3",
             "args0": [
@@ -750,7 +813,7 @@ export namespace WebCanvas {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');
             const y = getValue(block, generator, 'y');
-            if (!ctx||!x||!y) {
+            if (!ctx || !x || !y) {
                 throw new Error(block.id);
             }
             return `${ctx}.moveTo(${x}, ${y});\n`;
@@ -760,10 +823,32 @@ export namespace WebCanvas {
             const ctx = getValue(block, generator, 'ctx');
             const x = getValue(block, generator, 'x');
             const y = getValue(block, generator, 'y');
-            if (!ctx||!x||!y) {
+            if (!ctx || !x || !y) {
                 throw new Error(block.id);
             }
             return `${ctx}.lineTo(${x}, ${y});\n`;
+        }
+
+        javascriptGenerator.forBlock['ctx_draw_text'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const type = getValue(block, generator, 'type');
+            const text = getValue(block, generator, 'text');
+            const x = getValue(block, generator, 'x');
+            const y = getValue(block, generator, 'y');
+            if (!ctx || !text || !x || !y) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.${type}(${text},${x}, ${y});\n`;
+        }
+
+        javascriptGenerator.forBlock['ctx_set_font'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const ctx = getValue(block, generator, 'ctx');
+            const font = getValue(block, generator, 'font');
+            const size = getValue(block, generator, 'size');
+            if (!ctx || !size) {
+                throw new Error(block.id);
+            }
+            return `${ctx}.font = '${size}px ${font}';\n`;
         }
 
         javascriptGenerator.forBlock['to_img_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
