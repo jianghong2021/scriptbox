@@ -533,5 +533,7 @@
     "object":"Object",
     "function":"Function",
     "undefined":"Undefined",
-    "event_dblclick": "Double click"
+    "event_dblclick": "Double click",
+    "strokeText": "Stroke",
+    "fillText": "Fill"
 }

@@ -533,5 +533,7 @@
     "object":"對象",
     "function":"函數",
     "undefined":"未定義",
-    "event_dblclick": "雙擊"
+    "event_dblclick": "雙擊",
+    "strokeText": "描邊",
+    "fillText": "填充"
 }

@@ -1,6 +1,7 @@
 import { JavascriptGenerator, javascriptGenerator } from "blockly/javascript";
 import { Tanslate } from "./translate";
 import * as Blockly from 'blockly/core';
+import { getValue } from "./com";
 export namespace WebCanvas {
     const blocks = [
         {
@@ -494,8 +495,8 @@ export namespace WebCanvas {
                     "type": "field_dropdown",
                     "name": "type",
                     "options": [
-                        ["strokeText", "strokeText"],
-                        ["fillText", "fillText"]
+                        ["%{strokeText}", "strokeText"],
+                        ["%{fillText}", "fillText"]
                     ]
                 },
                 {
@@ -521,7 +522,7 @@ export namespace WebCanvas {
         },
         {
             "key": "ctx_set_font",
-            "message0": "%1 ${set} %{element_font_size} %2 %{element_font_family} %3",
+            "message0": "%1 %{set} %{element_font_size} %2 %{element_font_family} %3",
             "args0": [
                 {
                     "type": "input_value",
@@ -616,20 +617,6 @@ export namespace WebCanvas {
         })
 
         return netBlocks
-    }
-
-    function getValue(block: Blockly.Block, generator: JavascriptGenerator, name: string) {
-        let val: string | undefined = undefined
-        try {
-            val = generator.statementToCode(block, name).trim();
-        } catch (error) {
-            try {
-                val = generator.valueToCode(block, name, 0);
-            } catch (error) {
-                val = undefined
-            }
-        }
-        return val
     }
 
     function initGenerator() {
@@ -848,7 +835,7 @@ export namespace WebCanvas {
             if (!ctx || !size) {
                 throw new Error(block.id);
             }
-            return `${ctx}.font = '${size}px ${font}';\n`;
+            return `${ctx}.font = '${size}px ${font || ''}';\n`;
         }
 
         javascriptGenerator.forBlock['to_img_url'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
