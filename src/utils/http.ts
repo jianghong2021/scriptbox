@@ -8,11 +8,8 @@ export type HttpHeaders = {
 }
 
 export class HttpClient {
-    static get Host() {
-        return import.meta.env.VITE_API_HOST
-    }
     static async httpRequest<T>(method: HttpRequestMethod, path: string, data?: HttpRequestData | FormData, headers?: HttpHeaders, response = false) {
-        let url = import.meta.env.VITE_API_HOST + path
+        let url = path
         const init = {
             method,
             headers: {},

@@ -1,6 +1,6 @@
 export namespace StrUtils {
     export function getNameFromUrl(url: string) {
-        return url.split('/').pop() || '---';
+        return url.split('/').pop() || 'img.jpg';
     }
 
     export function queryToString(query: any) {
