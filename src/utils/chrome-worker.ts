@@ -13,10 +13,12 @@ export class ChromeWorker {
         const worker = new ChromeWorker()
         return worker
     }
-    private initEvents() {
-        chrome.userScripts.configureWorld({
-            messaging: true
-        });
+    private async initEvents() {
+        if (await this._isDev()) {
+            chrome.userScripts.configureWorld({
+                messaging: true
+            });
+        }
 
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             if (sender.tab) {
@@ -180,7 +182,8 @@ export class ChromeWorker {
 
     async _isDev() {
         try {
-            return ChromeWorker.getChromeResponse(true, chrome.userScripts !== undefined)
+            const dev = chrome.userScripts !== undefined
+            return ChromeWorker.getChromeResponse(true, dev)
         } catch (error) {
             return ChromeWorker.getChromeResponse(true, false)
         }

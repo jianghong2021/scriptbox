@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-export const LANGUAGES = ['en','zh_CN','zh_TW'];
+export const LANGUAGES = ['en', 'zh_CN', 'zh_TW'];
 export namespace ComUtils {
     export function queryToString(query: any) {
         if (!query) {
@@ -19,8 +19,8 @@ export namespace ComUtils {
         }).filter(item => item.trim() !== '').join('&')
     }
     export function getResourceUrl(url: string) {
-        if(!chrome.runtime || !chrome.runtime.getURL) {
-            return '/settings'+url
+        if (!chrome.runtime || !chrome.runtime.getURL) {
+            return '/settings' + url
         }
         return chrome.runtime?.getURL(url);
     }
@@ -39,12 +39,16 @@ export namespace ComUtils {
         })
     }
 
-    export function callChromeMethod<T>(method: string, arg: any): Promise<T> {
+    export function callChromeMethod<T>(method: string, arg: any, timeout = 10 * 1000): Promise<T> {
         return new Promise((resolve, reject) => {
-            if(!chrome.runtime || !chrome.runtime.sendMessage) {
+            if (!chrome.runtime || !chrome.runtime.sendMessage) {
                 reject('chrome: runtime not found')
             }
+            const timer = setTimeout(() => {
+                reject('chrome: timeout')
+            }, timeout)
             chrome.runtime.sendMessage({ type: method, data: arg }, (result: ChromeResponse) => {
+                clearTimeout(timer)
                 if (!result) {
                     reject('chrome: unknown error,method:' + method)
                 }
@@ -59,7 +63,7 @@ export namespace ComUtils {
     }
 
     export function tr(txt: string) {
-        if(!chrome.i18n){
+        if (!chrome.i18n) {
             return txt
         }
         return chrome.i18n.getMessage(txt);
@@ -127,7 +131,7 @@ export namespace ComUtils {
     }
 
     export function formatBytes(bytes: number) {
-        if(!bytes) {
+        if (!bytes) {
             return '0B'
         }
         if (bytes < 1024) {
@@ -140,9 +144,9 @@ export namespace ComUtils {
     }
 
     export function downloadFile(url: string, name: string) {
-        if(chrome.downloads){
+        if (chrome.downloads) {
             chrome.downloads.download({ url, saveAs: true, filename: name });
-        }else{
+        } else {
             const a = document.createElement('a');
             a.href = url;
             a.download = name;

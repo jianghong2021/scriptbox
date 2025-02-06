@@ -6,7 +6,11 @@ import '@/assets/css/win-popup.css'
 export default function Popup() {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [errMsg, setErrMsg] = createSignal('')
+    const [isDev, setIsDev] = createSignal(true)
     const loadData = async () => {
+        const dev = await ComUtils.callChromeMethod<boolean>('isDev', {})
+            .catch(() => false)
+        setIsDev(dev)
         const data = await ProjectService.list()
         setProjects(data.filter(i => i.type !== 'content' && i.type))
     }
@@ -36,28 +40,36 @@ export default function Popup() {
         loadData()
     })
 
+    const DevWarn = <h2 class="text-center font-bold" classList={{ 'text-[#a72b04]': !isDev() }}>
+        {ComUtils.tr('need_dev_mode')}
+    </h2>
+
     return <div class="page p-4 w-[15rem] max-h-[20rem] overflow-hidden">
-        <Show when={errMsg()}>
-            <h3 class=" text-center text-[#e63e32]">
-                {errMsg()}
-            </h3>
-        </Show>
-        <div class="flex flex-col max-h-[15rem] overflow-y-auto">
-            <For each={projects()}>
-                {
-                    project => <button class="flex items-center gap-2 py-2 p-1 hover:bg-[#303030]" onclick={() => runScript(project)}>
-                        <span class="whitespace-normal text-[#e6ad32] font-bold text-xs">
-                            {ComUtils.tr('project_type_' + (project.type || 'content'))}
-                        </span>
-                        <span class=" text-ellipsis overflow-hidden">
-                            {project.name}
-                        </span>
-                    </button>
-                }
-            </For>
+        <div class="flex justify-end items-center gap-4 mb-4">
+            <a class="text-[#42A5F5] underline text-xs" href="https://jianghong2021.github.io/script-dog-doc/" target="_blank" rel="noopener noreferrer">
+                {ComUtils.tr('how_to_use')}
+            </a>
         </div>
-        <button class="btn mt-4 w-full" onclick={openManager}>
-            {ComUtils.tr('manage_project')}
-        </button>
+        <Show when={isDev()} fallback={DevWarn}>
+            <Show when={errMsg()}>
+                <h3 class=" text-center text-[#e63e32]">
+                    {errMsg()}
+                </h3>
+            </Show>
+            <div class="flex flex-col max-h-[15rem] overflow-y-auto">
+                <For each={projects()}>
+                    {
+                        project => <button class="flex items-center gap-2 py-2 p-1 hover:bg-[#303030]" title={ComUtils.tr('project_type_' + (project.type || 'content'))} onclick={() => runScript(project)}>
+                            <span class=" text-ellipsis overflow-hidden">
+                                {project.name}
+                            </span>
+                        </button>
+                    }
+                </For>
+            </div>
+            <button class="btn mt-4 w-full" onclick={openManager}>
+                {ComUtils.tr('manage_project')}
+            </button>
+        </Show>
     </div>
 }

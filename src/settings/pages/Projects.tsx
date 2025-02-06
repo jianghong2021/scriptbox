@@ -23,6 +23,7 @@ const htmlIcon = ComUtils.getResourceUrl('/icons/html.svg')
 const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
+const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
 const Fields = ['name', 'type', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
@@ -249,6 +250,7 @@ export default function () {
     }
 
     const importProject = async () => {
+        setLoading(true)
         const txt = await BrowserUtils.openFile<string>(true).catch(() => '')
         if (!txt) {
             MessageBox.error(ComUtils.tr('import_fail'))
@@ -264,12 +266,15 @@ export default function () {
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }
+        setLoading(false)
     }
 
     const installScript = async (url: string) => {
+        setLoading(true)
         const res = await fetch(url).catch(() => undefined)
         if (!res) {
             MessageBox.error(ComUtils.tr('import_fail'))
+            setLoading(false)
             return
         }
         const txt = await res.text()
@@ -285,6 +290,7 @@ export default function () {
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }
+        setLoading(false)
     }
 
     const runScript = (item: ProjectItem) => {
@@ -323,7 +329,11 @@ export default function () {
         }
         loadData()
     })
+    const loadingBlock = <div class=" fixed left-0 top-0 z-[9999] backdrop:blur bg-[rgba(0,0,0,0.4)] w-full h-full flex items-center justify-center" style={{ 'display': loading() ? 'flex' : 'none' }}>
+        <img class="w-16 h-16" src={loadingIcon} alt="loading" />
+    </div>
     return <div class="px-5 pb-5">
+        {loadingBlock}
         <div class="flex justify-end items-center gap-3 py-4">
             <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
                 <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
