@@ -14,10 +14,13 @@ export class ChromeWorker {
         return worker
     }
     private async initEvents() {
-        if (await this._isDev()) {
+        // dev
+        try {
             chrome.userScripts.configureWorld({
                 messaging: true
             });
+        } catch (error) {
+            console.log(error)
         }
 
         chrome.runtime.onMessage.addListener((message: ChromeMessage, sender, sendResponse) => {

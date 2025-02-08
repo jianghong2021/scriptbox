@@ -35,6 +35,15 @@ export default function Popup() {
         ComUtils.callChromeMethod('openSettings', undefined)
     }
 
+    const openExtensionPage = () => {
+        if(navigator.userAgent.toLowerCase().indexOf('edge') >= 0){
+            ComUtils.callChromeMethod('openTab', { url: 'edge://extensions/' })
+        }else{
+            ComUtils.callChromeMethod('openTab', { url: 'chrome://extensions/' })
+        }
+        
+    }
+
     onMount(() => {
         ComUtils.callChromeMethod('initPopup', undefined)
         loadData()
@@ -47,7 +56,9 @@ export default function Popup() {
             </a>
         </div>
         <h2 class="font-bold" classList={{ 'text-[#a72b04]': !isDev() }}>
-            {ComUtils.tr('need_dev_mode')}
+            <button class="btn text-xs" onclick={openExtensionPage}>
+                {ComUtils.tr('need_dev_mode')}
+            </button>
         </h2>
         <p class="text-[#999] mt-3 text-xs">
             {ComUtils.tr('need_dev_mode_desc')}
@@ -64,8 +75,8 @@ export default function Popup() {
             <div class="flex flex-col max-h-[15rem] overflow-y-auto">
                 <For each={projects()}>
                     {
-                        project => <button class="flex items-center gap-2 py-2 p-1 hover:bg-[#303030]" title={ComUtils.tr('project_type_' + (project.type || 'content'))} onclick={() => runScript(project)}>
-                            <span class=" text-ellipsis overflow-hidden">
+                        project => <button class="flex items-center gap-2 py-1 px-2 text-gray-400 hover:bg-[#303030] hover:text-white" title={ComUtils.tr('project_type_' + (project.type || 'content'))} onclick={() => runScript(project)}>
+                            <span class=" text-ellipsis overflow-hidden whitespace-nowrap">
                                 {project.name}
                             </span>
                         </button>
