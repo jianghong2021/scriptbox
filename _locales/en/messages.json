@@ -295,5 +295,8 @@
     },
     "popup_ok":{
         "message": "Ok"
+    },
+    "need_dev_mode_desc":{
+        "message": "Enable after, please disable this extension first and enable it again to reload the extension"
     }
 }

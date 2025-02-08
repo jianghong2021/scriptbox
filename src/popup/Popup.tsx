@@ -40,16 +40,21 @@ export default function Popup() {
         loadData()
     })
 
-    const DevWarn = <h2 class="text-center font-bold" classList={{ 'text-[#a72b04]': !isDev() }}>
-        {ComUtils.tr('need_dev_mode')}
-    </h2>
-
-    return <div class="page p-4 w-[15rem] max-h-[20rem] overflow-hidden">
+    const DevWarn = <>
         <div class="flex justify-end items-center gap-4 mb-4">
             <a class="text-[#42A5F5] underline text-xs" href="https://jianghong2021.github.io/script-dog-doc/" target="_blank" rel="noopener noreferrer">
                 {ComUtils.tr('how_to_use')}
             </a>
         </div>
+        <h2 class="font-bold" classList={{ 'text-[#a72b04]': !isDev() }}>
+            {ComUtils.tr('need_dev_mode')}
+        </h2>
+        <p class="text-[#999] mt-3 text-xs">
+            {ComUtils.tr('need_dev_mode_desc')}
+        </p>
+    </>
+
+    return <div class="page p-4 w-[15rem] max-h-[20rem] overflow-hidden">
         <Show when={isDev()} fallback={DevWarn}>
             <Show when={errMsg()}>
                 <h3 class=" text-center text-[#e63e32]">

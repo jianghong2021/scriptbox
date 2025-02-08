@@ -295,5 +295,8 @@
     },
     "popup_ok":{
         "message": "確定"
+    },
+    "need_dev_mode_desc":{
+        "message": "開啟後，請禁用此扩展再啟用，以重新載入扩展"
     }
 }
