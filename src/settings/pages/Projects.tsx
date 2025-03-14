@@ -250,10 +250,10 @@ export default function () {
     }
 
     const importProject = async () => {
-        setLoading(true)
         const txt = await BrowserUtils.openFile<string>(true).catch(() => '')
         if (!txt) {
             MessageBox.error(ComUtils.tr('import_fail'))
+            setLoading(false)
             return
         }
         try {
@@ -266,7 +266,6 @@ export default function () {
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }
-        setLoading(false)
     }
 
     const installScript = async (url: string) => {
@@ -537,18 +536,20 @@ export default function () {
                         </span>
                     </label>
                 </Show>
-                <label class="text-[#999] align-middle">
-                    <input type="checkbox" checked={form().useGM} onchange={(e) => setFormValue('useGM', e.target.checked)} />
-                    <span class=" ml-1">
-                        {ComUtils.tr('use_gm')}
-                    </span>
-                </label>
-                <label class="text-[#999] align-middle">
-                    <input type="checkbox" checked={form().useDog} onchange={(e) => setFormValue('useDog', e.target.checked)} />
-                    <span class=" ml-1">
-                        {ComUtils.tr('use_dog')}
-                    </span>
-                </label>
+                <Show when={form().type !== 'editorPlugin'}>
+                    <label class="text-[#999] align-middle">
+                        <input type="checkbox" checked={form().useGM} onchange={(e) => setFormValue('useGM', e.target.checked)} />
+                        <span class=" ml-1">
+                            {ComUtils.tr('use_gm')}
+                        </span>
+                    </label>
+                    <label class="text-[#999] align-middle">
+                        <input type="checkbox" checked={form().useDog} onchange={(e) => setFormValue('useDog', e.target.checked)} />
+                        <span class=" ml-1">
+                            {ComUtils.tr('use_dog')}
+                        </span>
+                    </label>
+                </Show>
             </div>
         </Popup>
         <Popup show={deletePopup} title={ComUtils.tr('warning')} close={() => setDeletePopup(false)} ok={deleteData}>

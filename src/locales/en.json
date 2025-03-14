@@ -535,5 +535,9 @@
     "undefined":"Undefined",
     "event_dblclick": "Double click",
     "strokeText": "Stroke",
-    "fillText": "Fill"
+    "fillText": "Fill",
+    "create_notification": "Create a notification",
+    "title": "Title",
+    "content": "Content",
+    "create_notification_tips": "Create a notification"
 }

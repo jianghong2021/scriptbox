@@ -5,6 +5,9 @@ import '@/assets/css/settings.css'
 import { ComUtils } from "@/utils/Com";
 import { Backups } from "@/utils/backups";
 import { onMount } from "solid-js";
+import { DogEditor } from "@/utils/dog-editor";
+
+DogEditor.init()
 
 export default function () {
     onMount(() => {

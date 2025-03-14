@@ -1,5 +1,6 @@
 import { ProjectService } from "@/service/projects-api"
 import { UserScriptWorker } from "@/us/worker"
+import { ComUtils } from "./Com"
 
 export class ChromeWorker {
     static settingTabID = 0
@@ -199,14 +200,28 @@ export class ChromeWorker {
         if (!script) {
             return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
         }
-        try {
-            if (script.type === 'sidePanel') {
+        if (script.type === 'sidePanel' && typeof chrome.sidePanel !== 'undefined') {
+            try {
                 await chrome.sidePanel.setOptions({
                     path: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
                     enabled: true
                 })
                 return ChromeWorker.getChromeResponse(true, this.lastWindowId)
+            } catch (error) {
+                const defaultIcon = ComUtils.getResourceUrl('/logo.png')
+                chrome.notifications.create({
+                    message: ComUtils.tr('side_panel_run_error'),
+                    iconUrl: defaultIcon,
+                    title: ComUtils.tr('system_error'),
+                    type: 'basic'
+                })
+                console.error('not support sidePanel', error)
             }
+
+        }
+
+        try {
+
             const info = script.window
             const win = await chrome.windows.create({
                 url: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
@@ -219,6 +234,7 @@ export class ChromeWorker {
 
             return ChromeWorker.getChromeResponse(true, win.id)
         } catch (error) {
+            console.error(error)
             return ChromeWorker.getChromeResponse(false, undefined, 'run script error')
         }
     }

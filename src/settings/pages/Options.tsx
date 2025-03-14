@@ -14,7 +14,7 @@ export default function () {
         backups: {
             auto: false,
             autoTime: 1000 * 60 * 1,
-            type: "local" as BackupsType
+            type: "aliyundrive" as BackupsType
         }
     })
     const [manualBackupLoading, setManualBackupLoading] = createSignal(false)

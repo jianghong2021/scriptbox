@@ -14,11 +14,13 @@ export default function () {
         <div>
             <For each={menus}>
                 {
-                    m => <button onclick={() => goPath(m.path)}>
-                        <span class="tab-item" classList={{ 'tab-item-active': currPath() == m.path }}>
-                            {m.title}
-                        </span>
-                    </button>
+                    m => <Show when={!(m.path === '/editor' && currPath() !== m.path)}>
+                        <button onclick={() => goPath(m.path)}>
+                            <span class="tab-item" classList={{ 'tab-item-active': currPath() == m.path }}>
+                                {m.title}
+                            </span>
+                        </button>
+                    </Show>
                 }
             </For>
         </div>

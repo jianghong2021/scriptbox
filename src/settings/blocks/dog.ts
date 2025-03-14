@@ -233,7 +233,7 @@ export namespace Dog {
         },
         {
             "key": "get_template",
-            "message0": "%{get_template} %1 %{net_request_and}%{net_request_with} %2",
+            "message0": "%{get_template} %1 %{net_request_and} %{net_request_with} %2",
             "args0": [
                 {
                     "type": "field_input",
@@ -275,6 +275,25 @@ export namespace Dog {
             ],
             "output": "Promise",
             "tooltip": "%{load_image_tips}",
+            "colour": 360
+        },
+        {
+            "key": "create_notification",
+            "message0": "%{create_notification}( %{title}: %1 %{content}: %2 )",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "title",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "text",
+                    "check": "String"
+                }
+            ],
+            "output": "Promise",
+            "tooltip": "%{create_notification_tips}",
             "colour": 360
         },
         // {
@@ -484,6 +503,15 @@ export namespace Dog {
         javascriptGenerator.forBlock['load_image'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const url = getValue(block, generator, 'url');
             return `Dog.loadImage(${url})`
+        }
+
+        javascriptGenerator.forBlock['create_notification'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const title = getValue(block, generator, 'title');
+            const content = getValue(block, generator, 'content');
+            if (!title || !content) {
+                throw new Error(block.id);
+            }
+            return `Dog.notification(${title}, ${content})`
         }
 
         javascriptGenerator.forBlock['desktop_capture'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

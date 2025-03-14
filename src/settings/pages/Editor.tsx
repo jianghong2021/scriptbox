@@ -275,7 +275,7 @@ export default function () {
                     <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
                 </button>
             </Show>
-            <Show when={source() && source()?.type && source()?.type !== 'content'}>
+            <Show when={source() && source()?.type && (source()?.type === 'sidePanel' || source()?.type === 'window')}>
                 <button title={ComUtils.tr('run')} onclick={() => runScript(source())}>
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>

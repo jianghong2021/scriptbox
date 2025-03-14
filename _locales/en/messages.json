@@ -298,5 +298,17 @@
     },
     "need_dev_mode_desc":{
         "message": "Enable after, please disable this extension first and enable it again to reload the extension"
+    },
+    "backup_aliyundrive":{
+        "message": "Backup on AliyunpanDrive"
+    },
+    "system_error":{
+        "message": "System error"
+    },
+    "side_panel_run_error":{
+        "message": "The sidebar failed to run, the current browser may not support it!"
+    },
+    "project_type_editorPlugin":{
+        "message": "Editor Plugin"
     }
 }

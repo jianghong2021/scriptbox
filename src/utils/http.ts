@@ -8,7 +8,7 @@ export type HttpHeaders = {
 }
 
 export class HttpClient {
-    static async httpRequest<T>(method: HttpRequestMethod, path: string, data?: HttpRequestData | FormData, headers?: HttpHeaders, response = false) {
+    static async httpRequest<T>(method: HttpRequestMethod, path: string, data?: HttpRequestData | FormData | File | Blob, headers?: HttpHeaders, response = false) {
         let url = path
         const init = {
             method,
@@ -21,7 +21,7 @@ export class HttpClient {
         if (method === 'GET' && data) {
             url += '?' + ComUtils.queryToString(data)
             Reflect.set(init.headers, 'Content-Type', 'application/json')
-        } else if (data instanceof FormData) {
+        } else if (data instanceof FormData || data instanceof File || data instanceof Blob) {
             Reflect.set(init, 'body', data)
         } else {
             const rowBody = typeof data === 'object' ? JSON.stringify(data) : data

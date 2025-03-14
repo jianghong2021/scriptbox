@@ -38,12 +38,28 @@ export namespace StrUtils {
 
                 if (metadata[key] === undefined) {
                     metadata[key] = value
-                }else{
+                } else {
                     metadata[key] += ',' + value
                 }
             }
         }
 
         return metadata;
+    }
+
+    export function getRandomString(length: number = 16) {
+        const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-';
+        let result = '';
+        for (let i = length; i > 0; --i) result += chars[Math.floor(Math.random() * chars.length)];
+        return result;
+    }
+
+    export function stringToUnsignedInts(str: string) {
+        let result = [];
+        for (let i = 0; i < str.length; i++) {
+            let codePoint = str.codePointAt(i);
+            result.push((codePoint || 1) >>> 0);
+        }
+        return result;
     }
 }

@@ -298,5 +298,17 @@
     },
     "need_dev_mode_desc":{
         "message": "开启后，请禁用此扩展再启用，以重新加载扩展"
+    },
+    "backup_aliyundrive":{
+        "message": "阿里云盘备份"
+    },
+    "system_error":{
+        "message": "系统错误"
+    },
+    "side_panel_run_error":{
+        "message": "侧边栏运行失败，当前浏览器可能不支持！"
+    },
+    "project_type_editorPlugin":{
+        "message": "编辑器插件"
     }
 }

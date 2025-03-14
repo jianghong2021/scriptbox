@@ -14,6 +14,7 @@ import { Numbers } from './numbers';
 import { Texts } from './texts';
 import { Medias } from './medias';
 import { Runtims } from './runtimes';
+import { DogEditor } from '@/utils/dog-editor';
 
 export namespace CustomBlocks {
     export function init() {
@@ -31,6 +32,7 @@ export namespace CustomBlocks {
         Browser.init()
         Medias.init()
         WebCanvas.init()
+        DogEditor.initGenerator()
         registerFieldColour()
     }
 
@@ -50,7 +52,8 @@ export namespace CustomBlocks {
             WebCanvas.getTools(),
             Medias.getTools(),
             Dog.getTools(),
-            Funcs.getTools()
+            Funcs.getTools(),
+            ...DogEditor.getPluginTools()
         ])
         return ar
     }

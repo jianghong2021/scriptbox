@@ -140,6 +140,12 @@ export function loadImage(url: string) {
     return BrowserUtils.loadImage(url)
 }
 
+//notification
+export function notification(text: string, title?: string, image?: string, _onclick?: () => void) {
+    return callChromeMethod<string>('notification', { text, title, image })
+}
+
+
 export const GlobalMap: { [key: string]: any } = {}
 
 export const EVENTS_PREFIX = 'script-dog-'

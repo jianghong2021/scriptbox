@@ -1,4 +1,4 @@
-type BackupsType = 'dropbox' | 'local' | 'onedrive' | 'googledrive'
+type BackupsType = 'dropbox' | 'local' | 'onedrive' | 'googledrive' | 'aliyundrive'
 interface OptionsInfo {
     backups: {
         auto: boolean
