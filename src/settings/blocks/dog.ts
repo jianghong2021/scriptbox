@@ -288,11 +288,13 @@ export namespace Dog {
                 },
                 {
                     "type": "input_value",
-                    "name": "text",
+                    "name": "content",
                     "check": "String"
                 }
             ],
             "output": "Promise",
+            "nextStatement": null,
+            "previousStatement": null,
             "tooltip": "%{create_notification_tips}",
             "colour": 360
         },
