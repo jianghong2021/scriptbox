@@ -3,8 +3,6 @@ import { CacheUtils } from "@/utils/cache"
 import { ChromeWorker } from "@/utils/chrome-worker"
 import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
-import { getResourceSuffix } from "./com"
-import JSZip from "jszip"
 
 export class UserScriptWorker {
     static GM_CACHE_PREFIX = 'gm-'
@@ -281,35 +279,6 @@ export class UserScriptWorker {
         chrome.downloads.download({
             url,
             filename: filename || 'myFile',
-            saveAs: true
-        });
-        return this.getChromeResponse(true, undefined)
-    }
-
-    async _downloadAll(message: ChromeMessage) {
-        const { ar } = message.data
-        if (!ar.length) {
-            return this.getChromeResponse(true, undefined)
-        }
-        const zip = new JSZip();
-        for (let i = 0; i < ar.length; i++) {
-            try {
-                const res = ar[i];
-                const suffix = getResourceSuffix(res)
-                const resp = await fetch(res.url)
-                const data = resp.blob()
-                zip.file(res.name + suffix, data)
-            } catch (error) {
-                console.log(error)
-            }
-        }
-        const blob = await zip.generateAsync({ type: "blob" })
-        const file = new File([blob], "resources.zip", { type: "application/zip" })
-        const url = URL.createObjectURL(file)
-
-        chrome.downloads.download({
-            url,
-            filename: "resources.zip",
             saveAs: true
         });
         return this.getChromeResponse(true, undefined)

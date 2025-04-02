@@ -310,5 +310,14 @@
     },
     "project_type_editorPlugin":{
         "message": "編輯器插件"
+    },
+    "get_more_scripts":{
+        "message": "獲取更多腳本"
+    },
+    "auto_update_scripts":{
+        "message": "自動更新腳本"
+    },
+    "auto_update_scripts_desc":{
+        "message": "自動更新腳本，腳本更新後如果沒作用，請手動重繪"
     }
 }

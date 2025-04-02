@@ -15,7 +15,8 @@ export default function () {
             auto: false,
             autoTime: 1000 * 60 * 1,
             type: "aliyundrive" as BackupsType
-        }
+        },
+        autoUpdateScripts: true,
     })
     const [manualBackupLoading, setManualBackupLoading] = createSignal(false)
     const [cloudRestoreLoading, setCloudRestoreLoading] = createSignal(false)
@@ -208,6 +209,20 @@ export default function () {
                     </div>
                 </Show>
             </Show>
+            <h4 class="flex items-center justify-between gap-2 mt-5 mb-3">
+                <span>
+                    {ComUtils.tr('auto_update_scripts')}
+                </span>
+
+            </h4>
+            <p>
+                <label class="text-[#999] align-middle">
+                    <input type="checkbox" checked={form().autoUpdateScripts} onchange={(e) => setFormValue('autoUpdateScripts', e.target.checked)} />
+                    <span class=" ml-1">
+                        {ComUtils.tr('auto_update_scripts_desc')}
+                    </span>
+                </label>
+            </p>
         </div>
     </div>
 }

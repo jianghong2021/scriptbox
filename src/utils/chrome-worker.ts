@@ -1,6 +1,7 @@
 import { ProjectService } from "@/service/projects-api"
 import { UserScriptWorker } from "@/us/worker"
 import { ComUtils } from "./Com"
+import { checkAndUpdateScripts } from "./update-script"
 
 export class ChromeWorker {
     static settingTabID = 0
@@ -76,6 +77,10 @@ export class ChromeWorker {
             }
         })
 
+        //自动更新脚本
+        chrome.runtime.onStartup.addListener(() => {
+            checkAndUpdateScripts()
+        })
     }
 
     async _initPopup() {

@@ -310,5 +310,14 @@
     },
     "project_type_editorPlugin":{
         "message": "Editor Plugin"
+    },
+    "get_more_scripts":{
+        "message": "获取更多脚本"
+    },
+    "auto_update_scripts":{
+        "message": "Automatically update scripts"
+    },
+    "auto_update_scripts_desc":{
+        "message": "Automatically update the script. If the script update does not work, please manually refresh it"
     }
 }

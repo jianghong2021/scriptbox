@@ -4,5 +4,6 @@ interface OptionsInfo {
         auto: boolean
         type: BackupsType
         autoTime: number
-    }
+    },
+    autoUpdateScripts: boolean
 }

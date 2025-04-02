@@ -310,5 +310,14 @@
     },
     "project_type_editorPlugin":{
         "message": "编辑器插件"
+    },
+    "get_more_scripts":{
+        "message": "获取更多脚本"
+    },
+    "auto_update_scripts":{
+        "message": "自动更新脚本"
+    },
+    "auto_update_scripts_desc":{
+        "message": "自动更新脚本，脚本更新后如果没作用，请手动刷新"
     }
 }
