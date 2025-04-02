@@ -25,12 +25,12 @@ function updateScriptForVersion(item: ProjectItem) {
     if (!item.url) {
         return
     }
-    console.log('检查更新',item.name,item.version)
+    console.log('检查更新',item.name)
     const id = item.id + ''
     const enabled = item.enabled
     fetch(`${item.url}?v=${item.version}`).then(res => res.json()).then(data => {
         if (data.code === 200) {
-            console.log('更新',item.name,item.version)
+            console.log('需要更新',item.name)
             return fetch(data.url)
         } else {
             return Promise.reject(data.msg)

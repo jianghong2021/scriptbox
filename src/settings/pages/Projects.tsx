@@ -395,9 +395,11 @@ export default function () {
                                     <button title={ComUtils.tr('delete')} onclick={() => showDelete(item)}>
                                         <img class="w-5 h-5" src={delIcon} alt="delete" />
                                     </button>
-                                    <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
-                                        <img class="w-5 h-5" src={editIcon} alt="editIcon" />
-                                    </button>
+                                    <Show when={item?.external !== true}>
+                                        <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
+                                            <img class="w-5 h-5" src={editIcon} alt="editIcon" />
+                                        </button>
+                                    </Show>
                                     <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
                                         <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                     </button>
