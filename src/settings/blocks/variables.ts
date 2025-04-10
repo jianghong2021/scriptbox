@@ -11,7 +11,7 @@ export namespace Variables {
                 {
                     "type": "field_variable",
                     "name": "name",
-                    "variable": "var1"
+                    "variable": "_temp_variable_2974921ascashajj099cm"
                 },
             ],
             "output": null,
