@@ -539,5 +539,9 @@
     "create_notification": "创建通知",
     "title": "标题",
     "content": "内容",
-    "create_notification_tips": "创建一个通知"
+    "create_notification_tips": "创建一个通知",
+    "read":"读取",
+    "write":"写入",
+    "read_file_tips": "读取文件",
+    "arraybuffer":"字节流"
 }

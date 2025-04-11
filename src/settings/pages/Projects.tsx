@@ -296,7 +296,7 @@ export default function () {
         if (item.type === 'content') {
             return;
         }
-        ComUtils.callChromeMethod('runScript', { id: item.id }).then(() => {
+        ComUtils.callChromeMethod('runScript', { id: item.id, sw: screen.width, sh: screen.height }).then(() => {
             if (item.type === 'sidePanel') {
                 ComUtils.callChromeMethod('openSidePanel', undefined)
             }

@@ -177,8 +177,8 @@ export namespace BrowserUtils {
     }
 
     export async function downloadAll(ar: ResourceInfo[]) {
-        if(!ar.length){
-            throw  Error('No resources')
+        if (!ar.length) {
+            throw Error('No resources')
         }
         const zip = new JSZip();
         for (let i = 0; i < ar.length; i++) {
@@ -197,5 +197,24 @@ export namespace BrowserUtils {
         const url = URL.createObjectURL(file)
 
         return url
+    }
+
+    export function readFile(file: File, type = 'text'): Promise<any> {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => {
+                resolve(reader.result)
+            }
+            reader.onerror = (error) => {
+                reject(error)
+            }
+            if (type === 'arraybuffer') {
+                reader.readAsArrayBuffer(file)
+            } else if (type === 'base64') {
+                reader.readAsDataURL(file)
+            } else {
+                reader.readAsText(file)
+            }
+        })
     }
 }

@@ -539,5 +539,9 @@
     "create_notification": "Create a notification",
     "title": "Title",
     "content": "Content",
-    "create_notification_tips": "Create a notification"
+    "create_notification_tips": "Create a notification",
+    "read":"Read",
+    "write":"Write",
+    "read_file_tips": "Read file",
+    "arraybuffer":"ArrayBuffer"
 }

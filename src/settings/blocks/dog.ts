@@ -278,6 +278,30 @@ export namespace Dog {
             "colour": 360
         },
         {
+            "key": "read_file",
+            "message0": "%{from} %1 %{read} %{to} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                    "check": "File"
+                },
+                {
+                    'type': 'field_dropdown',
+                    'name': 'TYPE',
+                    'options': [
+                        ['%{text}', 'text'],
+                        ['base64', 'base64'],
+                        ['%{arraybuffer}', 'arraybuffer']
+                    ],
+                },
+            ],
+            "output": "Promise",
+            "inputsInline": true,
+            "tooltip": "%{read_file_tips}",
+            "colour": 360
+        },
+        {
             "key": "create_notification",
             "message0": "%{create_notification}( %{title}: %1 %{content}: %2 )",
             "args0": [
@@ -505,6 +529,15 @@ export namespace Dog {
         javascriptGenerator.forBlock['load_image'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const url = getValue(block, generator, 'url');
             return `Dog.loadImage(${url})`
+        }
+
+        javascriptGenerator.forBlock['read_file'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const TYPE = getValue(block, generator, 'TYPE')
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `Dog.readFile(${VALUE},"${TYPE}")`;
         }
 
         javascriptGenerator.forBlock['create_notification'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

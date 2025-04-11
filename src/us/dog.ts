@@ -141,6 +141,10 @@ export function loadImage(url: string) {
     return BrowserUtils.loadImage(url)
 }
 
+export function readFile(file: File, type = 'text') {
+    return BrowserUtils.readFile(file, type)
+}
+
 //notification
 export function notification(text: string, title?: string, image?: string, _onclick?: () => void) {
     return callChromeMethod<string>('notification', { text, title, image })

@@ -199,7 +199,7 @@ export class ChromeWorker {
     }
 
     async _runScript(message: ChromeMessage) {
-        const { id } = message.data
+        const { id, sw, sh } = message.data
         const scripts = await ProjectService.list()
         const script = scripts.find(s => s.id === id)
         if (!script) {
@@ -228,12 +228,16 @@ export class ChromeWorker {
         try {
 
             const info = script.window
+            const width = Number(info?.width || 300)
+            const height = Number(info?.height || 450)
+            const left = sw / 2 - width / 2
+            const top = sh / 2 - height / 2
             const win = await chrome.windows.create({
                 url: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
-                left: Number(info?.left || 0) || undefined,
-                top: Number(info?.top || 0) || undefined,
-                width: Number(info?.width || 300),
-                height: Number(info?.height || 450),
+                left: Number(info?.left || 0) || left,
+                top: Number(info?.top || 0) || top,
+                width,
+                height,
                 type: 'popup',
             })
 

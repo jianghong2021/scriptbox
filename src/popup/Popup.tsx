@@ -20,7 +20,7 @@ export default function Popup() {
             return;
         }
         try {
-            await ComUtils.callChromeMethod('runScript', { id: item.id })
+            await ComUtils.callChromeMethod('runScript', { id: item.id,sw:screen.width,sh:screen.height })
             if (item.type === 'sidePanel') {
                 await ComUtils.callChromeMethod('openSidePanel', undefined)
             }
