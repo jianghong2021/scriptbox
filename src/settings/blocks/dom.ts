@@ -732,7 +732,7 @@ export namespace Dom {
                     ]
                 }
             ],
-            "output": ["Object", "String", "Number", "Boolean"],
+            "output": ["Object", "String", "Number", "Boolean", "Array", "Null"],
             "colour": 100
         },
         {

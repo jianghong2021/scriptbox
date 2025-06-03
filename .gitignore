@@ -25,5 +25,7 @@ dist-ssr
 
 *.zip
 *.rar
+*.tar
+*.tar.gz
 *.crx
 *.pem

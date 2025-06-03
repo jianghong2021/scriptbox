@@ -1,6 +1,6 @@
 import { callChromeMethod, initSandBoxEvents } from "./com"
 interface ScriptInfo {
-    info: any
+    info: ProjectItemWindow
     title: string
     code: string
 }
@@ -32,12 +32,13 @@ async function loadScript() {
     document.title = script.title
     if (script.info || script.info) {
         const icoLink = document.querySelector('link[rel="shortcut icon"]') as HTMLLinkElement
-        if (icoLink) {
+        if (icoLink && script.info.icon) {
             icoLink.href = script.info.icon
         } else {
             const icon = document.createElement('link')
             icon.rel = 'shortcut icon'
             icon.type = 'image/x-icon'
+            icon.href = script.info.icon||''
             document.head.appendChild(icon)
         }
     }

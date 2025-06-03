@@ -233,7 +233,7 @@ export namespace Dog {
         },
         {
             "key": "get_template",
-            "message0": "%{get_template} %1 %{net_request_and}%{net_request_with} %2",
+            "message0": "%{get_template} %1 %{net_request_and} %{net_request_with} %2",
             "args0": [
                 {
                     "type": "field_input",
@@ -275,6 +275,51 @@ export namespace Dog {
             ],
             "output": "Promise",
             "tooltip": "%{load_image_tips}",
+            "colour": 360
+        },
+        {
+            "key": "read_file",
+            "message0": "%{from} %1 %{read} %{to} %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "VALUE",
+                    "check": "File"
+                },
+                {
+                    'type': 'field_dropdown',
+                    'name': 'TYPE',
+                    'options': [
+                        ['%{text}', 'text'],
+                        ['base64', 'base64'],
+                        ['%{arraybuffer}', 'arraybuffer']
+                    ],
+                },
+            ],
+            "output": "Promise",
+            "inputsInline": true,
+            "tooltip": "%{read_file_tips}",
+            "colour": 360
+        },
+        {
+            "key": "create_notification",
+            "message0": "%{create_notification}( %{title}: %1 %{content}: %2 )",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "title",
+                    "check": "String"
+                },
+                {
+                    "type": "input_value",
+                    "name": "content",
+                    "check": "String"
+                }
+            ],
+            "output": "Promise",
+            "nextStatement": null,
+            "previousStatement": null,
+            "tooltip": "%{create_notification_tips}",
             "colour": 360
         },
         // {
@@ -484,6 +529,24 @@ export namespace Dog {
         javascriptGenerator.forBlock['load_image'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
             const url = getValue(block, generator, 'url');
             return `Dog.loadImage(${url})`
+        }
+
+        javascriptGenerator.forBlock['read_file'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const VALUE = getValue(block, generator, 'VALUE')
+            const TYPE = getValue(block, generator, 'TYPE')
+            if (!VALUE) {
+                throw new Error(block.id);
+            }
+            return `Dog.readFile(${VALUE},"${TYPE}")`;
+        }
+
+        javascriptGenerator.forBlock['create_notification'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const title = getValue(block, generator, 'title');
+            const content = getValue(block, generator, 'content');
+            if (!title || !content) {
+                throw new Error(block.id);
+            }
+            return `Dog.notification(${title}, ${content})`
         }
 
         javascriptGenerator.forBlock['desktop_capture'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

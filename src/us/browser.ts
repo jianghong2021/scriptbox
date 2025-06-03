@@ -1,4 +1,5 @@
 import { StrUtils } from "./str"
+import JSZip from "jszip"
 
 export namespace BrowserUtils {
     export function getUrlFromCanvas(canvas: HTMLCanvasElement) {
@@ -46,7 +47,7 @@ export namespace BrowserUtils {
             return ''
         }
     }
-    export async function getResources(t?:ResourceInfoType) {
+    export async function getResources(t?: ResourceInfoType) {
         const res: ResourceInfo[] = []
         //img
         const imgs = document.getElementsByTagName('img')
@@ -173,5 +174,60 @@ export namespace BrowserUtils {
             };
             img.src = url;
         });
+    }
+
+    export function download(url: string, filename?: string) {
+        if (!url) {
+            throw Error('No url')
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || 'download';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    export async function downloadAll(ar: ResourceInfo[]) {
+        if (!ar.length) {
+            throw Error('No resources')
+        }
+        const zip = new JSZip();
+        for (let i = 0; i < ar.length; i++) {
+            try {
+                const res = ar[i];
+                const suffix = getResourceSuffix(res)
+                const resp = await fetch(res.url)
+                const data = resp.blob()
+                zip.file(res.name + suffix, data)
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        const blob = await zip.generateAsync({ type: "blob" })
+        const file = new File([blob], "resources.zip", { type: "application/zip" })
+        const url = URL.createObjectURL(file)
+
+        return url
+    }
+
+    export function readFile(file: File, type = 'text'): Promise<any> {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => {
+                resolve(reader.result)
+            }
+            reader.onerror = (error) => {
+                reject(error)
+            }
+            if (type === 'arraybuffer') {
+                reader.readAsArrayBuffer(file)
+            } else if (type === 'base64') {
+                reader.readAsDataURL(file)
+            } else {
+                reader.readAsText(file)
+            }
+        })
     }
 }

@@ -42,6 +42,9 @@ export default function (props: Props) {
 
     const saveHtml = (html: string) => {
         const data = props.data()
+        if(data.external === true){
+            return
+        }
         data.templates[currentKey()] = html
         props.save?.(data)
     }
@@ -96,9 +99,11 @@ export default function (props: Props) {
                                 </td>
                                 <td>
                                     <div class="flex gap-3 justify-center">
-                                        <button title={ComUtils.tr('delete')} onclick={() => showDelete(key)}>
-                                            <img class="w-5 h-5" src={delIcon} alt="delete" />
-                                        </button>
+                                        <Show when={props.data().external !== true}>
+                                            <button title={ComUtils.tr('delete')} onclick={() => showDelete(key)}>
+                                                <img class="w-5 h-5" src={delIcon} alt="delete" />
+                                            </button>
+                                        </Show>
                                         <button title={ComUtils.tr('template')} onclick={() => showHtml(key)}>
                                             <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                         </button>

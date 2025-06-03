@@ -1,4 +1,4 @@
-
+const MAX_TIME_OUT = 65 * 1000
 export function callChromeMethod<T>(method: string, arg: any): Promise<T> {
     return new Promise((resolve, reject) => {
         let timer: any
@@ -28,7 +28,7 @@ export function callChromeMethod<T>(method: string, arg: any): Promise<T> {
             timer = setTimeout(() => {
                 window.removeEventListener('message', msgHandler)
                 reject('timeout')
-            }, 15 * 1000)
+            }, MAX_TIME_OUT)
             const topWin = window.parent.window
             window.addEventListener('message', msgHandler)
             topWin.postMessage({ type: method, data: arg }, '*')

@@ -1,5 +1,7 @@
 import { ProjectService } from "@/service/projects-api"
 import { UserScriptWorker } from "@/us/worker"
+import { ComUtils } from "./Com"
+import { checkAndUpdateScripts } from "./update-script"
 
 export class ChromeWorker {
     static settingTabID = 0
@@ -75,6 +77,10 @@ export class ChromeWorker {
             }
         })
 
+        //自动更新脚本
+        chrome.runtime.onStartup.addListener(() => {
+            checkAndUpdateScripts()
+        })
     }
 
     async _initPopup() {
@@ -193,32 +199,51 @@ export class ChromeWorker {
     }
 
     async _runScript(message: ChromeMessage) {
-        const { id } = message.data
+        const { id, sw, sh } = message.data
         const scripts = await ProjectService.list()
         const script = scripts.find(s => s.id === id)
         if (!script) {
             return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
         }
-        try {
-            if (script.type === 'sidePanel') {
+        if (script.type === 'sidePanel' && typeof chrome.sidePanel !== 'undefined') {
+            try {
                 await chrome.sidePanel.setOptions({
                     path: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
                     enabled: true
                 })
                 return ChromeWorker.getChromeResponse(true, this.lastWindowId)
+            } catch (error) {
+                const defaultIcon = ComUtils.getResourceUrl('/logo.png')
+                chrome.notifications.create({
+                    message: ComUtils.tr('side_panel_run_error'),
+                    iconUrl: defaultIcon,
+                    title: ComUtils.tr('system_error'),
+                    type: 'basic'
+                })
+                console.error('not support sidePanel', error)
             }
+
+        }
+
+        try {
+
             const info = script.window
+            const width = Number(info?.width || 300)
+            const height = Number(info?.height || 450)
+            const left = sw / 2 - width / 2
+            const top = sh / 2 - height / 2
             const win = await chrome.windows.create({
                 url: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
-                left: Number(info?.left || 0) || undefined,
-                top: Number(info?.top || 0) || undefined,
-                width: Number(info?.width || 300),
-                height: Number(info?.height || 450),
+                left: Number(info?.left || 0) || left,
+                top: Number(info?.top || 0) || top,
+                width,
+                height,
                 type: 'popup',
             })
 
             return ChromeWorker.getChromeResponse(true, win.id)
         } catch (error) {
+            console.error(error)
             return ChromeWorker.getChromeResponse(false, undefined, 'run script error')
         }
     }

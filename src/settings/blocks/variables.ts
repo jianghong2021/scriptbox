@@ -24,7 +24,7 @@ export namespace Variables {
                 {
                     "type": "field_variable",
                     "name": "name",
-                    "variable": "var1"
+                    "variable": "_temp_variable_2974921ascashajj099cm"
                 },
             ],
             "nextStatement": null,
@@ -38,7 +38,7 @@ export namespace Variables {
                 {
                     "type": "field_variable",
                     "name": "name",
-                    "variable": "var1"
+                    "variable": "_temp_variable_2974921ascashajj099cm"
                 },
                 {
                     "type": "input_value",

@@ -14,11 +14,13 @@ export default function () {
         <div>
             <For each={menus}>
                 {
-                    m => <button onclick={() => goPath(m.path)}>
-                        <span class="tab-item" classList={{ 'tab-item-active': currPath() == m.path }}>
-                            {m.title}
-                        </span>
-                    </button>
+                    m => <Show when={!(m.path === '/editor' && currPath() !== m.path)}>
+                        <button onclick={() => goPath(m.path)}>
+                            <span class="tab-item" classList={{ 'tab-item-active': currPath() == m.path }}>
+                                {m.title}
+                            </span>
+                        </button>
+                    </Show>
                 }
             </For>
         </div>
@@ -35,6 +37,9 @@ export default function () {
             </p>
         </div>
         <div class="flex justify-end items-center gap-4">
+            <a class="text-[#42A5F5] underline" href="https://scriptdog.xyz" target="_blank" rel="noopener noreferrer">
+                {ComUtils.tr('get_more_scripts')}
+            </a>
             <a class="text-[#42A5F5] underline" href="https://jianghong2021.github.io/script-dog-doc/" target="_blank" rel="noopener noreferrer">
                 {ComUtils.tr('how_to_use')}
             </a>

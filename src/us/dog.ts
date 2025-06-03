@@ -117,7 +117,8 @@ export async function download(url: string, filename?: string) {
 }
 
 export async function downloadAll(ar: ResourceInfo[]) {
-    callChromeMethod('downloadFile', ar)
+    const url = await BrowserUtils.downloadAll(ar)
+    BrowserUtils.download(url, 'resources.zip')
 }
 
 export async function findResources(t?: ResourceInfoType) {
@@ -139,6 +140,16 @@ export function cancelDesktopCapture(desktopMediaRequestId: number) {
 export function loadImage(url: string) {
     return BrowserUtils.loadImage(url)
 }
+
+export function readFile(file: File, type = 'text') {
+    return BrowserUtils.readFile(file, type)
+}
+
+//notification
+export function notification(text: string, title?: string, image?: string, _onclick?: () => void) {
+    return callChromeMethod<string>('notification', { text, title, image })
+}
+
 
 export const GlobalMap: { [key: string]: any } = {}
 

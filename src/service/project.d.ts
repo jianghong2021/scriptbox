@@ -1,5 +1,5 @@
 type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
-type ScriptType = 'content' | 'window' | 'sidePanel'
+type ScriptType = 'content' | 'window' | 'sidePanel' | 'editorPlugin'
 
 interface ProjectItemWindow {
     icon?: string

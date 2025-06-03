@@ -298,5 +298,26 @@
     },
     "need_dev_mode_desc":{
         "message": "開啟後，請禁用此扩展再啟用，以重新載入扩展"
+    },
+    "backup_aliyundrive":{
+        "message": "阿里雲備份"
+    },
+    "system_error":{
+        "message": "系統錯誤"
+    },
+    "side_panel_run_error":{
+        "message": "側邊欄運行失敗，當前瀏覽器可能不支持！"
+    },
+    "project_type_editorPlugin":{
+        "message": "編輯器插件"
+    },
+    "get_more_scripts":{
+        "message": "獲取更多腳本"
+    },
+    "auto_update_scripts":{
+        "message": "自動更新腳本"
+    },
+    "auto_update_scripts_desc":{
+        "message": "自動更新腳本，腳本更新後如果沒作用，請手動重繪"
     }
 }

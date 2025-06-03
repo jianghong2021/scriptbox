@@ -8,11 +8,12 @@ import { MessageBox } from "../messagebox";
 import { ComUtils } from "../Com";
 import { OneDriveUtils } from "./oneDrive";
 import { GoogleDriveUtils } from "./googleDrive";
+import { AliyunDriveUtils } from "./aliyun";
 
 const AUTO_BACKUP_TIME_KEY = 'sg-auto-lastBackupTime'
 export namespace Backups {
     export const state = {
-        type: 'dropbox' as BackupsType,
+        type: 'aliyundrive' as BackupsType,
         lastBackupTime: 0
     }
     let driver: BackupDriver | undefined
@@ -28,6 +29,9 @@ export namespace Backups {
                 break;
             case 'onedrive':
                 driver = new OneDriveUtils()
+                break;
+            case 'aliyundrive':
+                driver = new AliyunDriveUtils()
                 break;
             default:
                 driver = new GoogleDriveUtils()
@@ -96,6 +100,7 @@ export namespace Backups {
                     if (code) {
                         const token = await driver.getTokenWithCode(code, hash)
                         console.log(token)
+                        resolve(token)
                         return
                     }
                     const access_token = await driver.getToken(hash)
