@@ -250,7 +250,6 @@ export class UserScriptWorker {
         }
         try {
             const res = await fetch(targetUrl, init)
-            res.blob
             response.readyState = 4
             response.status = res.status
             response.statusText = res.statusText

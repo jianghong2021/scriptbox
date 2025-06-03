@@ -118,7 +118,7 @@ export async function download(url: string, filename?: string) {
 
 export async function downloadAll(ar: ResourceInfo[]) {
     const url = await BrowserUtils.downloadAll(ar)
-    callChromeMethod('downloadFile', { url, filename:'resources.zip' })
+    BrowserUtils.download(url, 'resources.zip')
 }
 
 export async function findResources(t?: ResourceInfoType) {

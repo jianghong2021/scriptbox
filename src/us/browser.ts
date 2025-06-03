@@ -176,6 +176,19 @@ export namespace BrowserUtils {
         });
     }
 
+    export function download(url: string, filename?: string) {
+        if (!url) {
+            throw Error('No url')
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || 'download';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
     export async function downloadAll(ar: ResourceInfo[]) {
         if (!ar.length) {
             throw Error('No resources')
