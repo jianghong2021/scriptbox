@@ -20,7 +20,8 @@
   ],
   "sandbox": {
     "pages": [
-      "scripts-sandbox.html"
+      "scripts-sandbox.html",
+      "editor-sandbox.html"
     ]
   },
   "action": {

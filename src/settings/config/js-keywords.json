@@ -118,5 +118,9 @@
     {
         "label": "await",
         "type": "keyword"
+    },
+    {
+        "label": "Dog",
+        "type": "keyword"
     }
 ]
