@@ -102,7 +102,15 @@ function saveAndRunProject() {
 }
 
 function initPlugins(plugins: string[]) {
-    const code = plugins.join('\n')
+    if(plugins.length === 0){
+        return
+    }
+
+    const temp = plugins.map((item) => {
+        return `(function () { \n ${item} \n })();`
+    })
+    
+    const code = temp.join('\n')
     if (code.trim().length === 0) {
         return
     }
