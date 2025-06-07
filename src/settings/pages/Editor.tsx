@@ -132,6 +132,7 @@ export default function () {
         }
         data.code = proj.code
         data.source = proj.source
+        data.updateTime = proj.updateTime
         setSource(data)
 
         ProjectService.save(data).then(() => {
