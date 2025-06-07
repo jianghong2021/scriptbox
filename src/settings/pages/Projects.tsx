@@ -27,7 +27,7 @@ const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
 const Fields = ['name', 'type', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
-const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel']
+const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
@@ -380,7 +380,7 @@ export default function () {
                                             {ComUtils.tr('project_type_' + (getValue(item, key) || 'content'))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
-                                            <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content'} fallback={<span>-</span>}>
+                                            <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
                                                 <MyButton loading={loading} onclick={() => toggleEnabled(item)}>
                                                     <img class="w-6 h-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
                                                 </MyButton>
@@ -400,13 +400,15 @@ export default function () {
                                             <img class="w-5 h-5" src={editIcon} alt="editIcon" />
                                         </button>
                                     </Show>
-                                    <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
-                                        <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
-                                    </button>
+                                    <Show when={item.type !== 'editorPlugin'}>
+                                        <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
+                                            <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
+                                        </button>
+                                    </Show>
                                     <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
                                         <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
                                     </button>
-                                    <Show when={item.type && item.type !== 'content'}>
+                                    <Show when={item.type && (item.type === 'window' || item.type === 'sidePanel')}>
                                         <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
                                             <img class="w-5 h-5" src={runIcon} alt="run" />
                                         </button>
@@ -530,7 +532,7 @@ export default function () {
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
                 </div>
-                <Show when={form().type === 'content'}>
+                <Show when={form().type === 'content' || form().type === 'editorPlugin'}>
                     <label class="text-[#999] align-middle">
                         <input type="checkbox" checked={form().enabled} onchange={(e) => setFormValue('enabled', e.target.checked)} />
                         <span class=" ml-1">

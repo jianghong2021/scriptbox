@@ -5,6 +5,9 @@ declare module 'grapesjs/locale/zh'
 
 interface Window {
     dogEditor: {
-        usePlugin: (plugin: BlocklyPlugin) => void
+        usePlugin: (plugin: BlocklyPlugin) => void,
+        getValue: (block: Blockly.Block, generator: JavascriptGenerator, name: string) => string | undefined,
+        getLines: (block: Blockly.Block, generator: JavascriptGenerator, name: string) => string
+        setEditorDoc: (doc: string) => void
     }
 }

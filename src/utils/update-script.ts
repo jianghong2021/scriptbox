@@ -41,5 +41,5 @@ function updateScriptForVersion(item: ProjectItem) {
         item.updateTime = Date.now()
         item.enabled = enabled
         ProjectService.save(item)
-    }).catch(err => console.error(err))
+    }).catch(err => console.log(err))
 }

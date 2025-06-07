@@ -209,7 +209,7 @@ export default function () {
                     </div>
                 </Show>
             </Show>
-            <h4 class="flex items-center justify-between gap-2 mt-5 mb-3">
+            <h4 class="flex items-center justify-between gap-2 mt-5">
                 <span>
                     {ComUtils.tr('auto_update_scripts')}
                 </span>

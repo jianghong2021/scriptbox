@@ -13,6 +13,8 @@ import { oneDark } from "@codemirror/theme-one-dark";
 import { TextEditorConfig } from '@/settings/config/text-editor';
 import { MessageBox } from '@/utils/messagebox';
 import '@/assets/css/editor.css'
+import { DogEditor } from '@/utils/dog-editor';
+import { getLines, getValue } from '@/settings/blocks/com';
 
 enum EditorType {
     Blockly,
@@ -23,6 +25,14 @@ let workspace: Blockly.WorkspaceSvg | EditorView
 const box = document.getElementById('editor') as HTMLDivElement
 const project = {} as ProjectItem
 
+window.dogEditor = {
+    usePlugin: DogEditor.usePlugin,
+    getValue,
+    getLines,
+    setEditorDoc,
+}
+
+DogEditor.init()
 window.addEventListener('message', handler)
 
 function handler(event: any) {
@@ -31,7 +41,7 @@ function handler(event: any) {
             saveProject();
             break;
         case 'set-project':
-            setProject(event.data.data);
+            setProject(event.data.data.projoct, event.data.data.plugins);
             break;
         case 'run-project':
             saveAndRunProject();
@@ -42,8 +52,6 @@ function handler(event: any) {
         case 'clear-editor':
             clearEditor();
             break
-        default:
-            console.log('未知事件', event.data)
     }
 }
 
@@ -78,14 +86,34 @@ function saveProject(run = false) {
 
 }
 
-function setProject(proj: ProjectItem) {
-    Object.assign(project, proj)
-    initBlocklyEditor()
-
+async function setProject(projoct: ProjectItem, plugins: string[]) {
+    clearEditor()
+    Object.assign(project, projoct)
+    initPlugins(plugins)
+    if (project.type === 'editorPlugin') {
+        initTextEditor()
+    } else {
+        initBlocklyEditor()
+    }
 }
 
 function saveAndRunProject() {
     saveProject(true)
+}
+
+function initPlugins(plugins: string[]) {
+    const code = plugins.join('\n')
+    if (code.trim().length === 0) {
+        return
+    }
+    const old = document.getElementById('plugin')
+    if (old) {
+        old.remove()
+    }
+    const pluginDom = document.createElement('script')
+    pluginDom.innerHTML = code
+    pluginDom.id = 'plugin'
+    document.body.appendChild(pluginDom)
 }
 
 const clearEditor = () => {
@@ -110,23 +138,39 @@ function loadProject() {
 }
 
 async function initTextEditor() {
+    let code = project.code.trim();
+    if (code.length === 0 && project.type !== 'editorPlugin') {
+        code = TextEditorConfig.getEmptyTemplate()
+    }
     workspace = new EditorView({
         state: EditorState.create({
-            doc: project.code || TextEditorConfig.getEmptyTemplate(),
+            doc: code,
             extensions: [
                 basicSetup,
-                TextEditorConfig.getCustomCompletion(),
+                // TextEditorConfig.getCustomCompletion(),
                 javascript(),
                 oneDark,
-            ]
+            ],
         }),
-        parent: box
+        parent: box,
     })
+}
+
+function setEditorDoc(doc: string) {
+    if (workspace instanceof EditorView) {
+        workspace.dispatch({
+            changes: {
+                from: 0,
+                to: workspace.state.doc.length,
+                insert: doc
+            }
+        })
+    }
 
 }
 
 async function initBlocklyEditor() {
-
+    DogEditor.initGenerator()
     const coreBlocks = CustomBlocks.getCoreBlocks()
     workspace = Blockly.inject(box, {
         toolbox: {
@@ -148,11 +192,16 @@ async function initBlocklyEditor() {
         (workspace as Blockly.WorkspaceSvg).highlightBlock(null)
     })
 
+    if (project.source.trim().length === 0) {
+        return
+    }
+
     try {
         const state = JSON.parse(project.source)
         Blockly.serialization.workspaces.load(state, workspace)
     } catch (error) {
         console.log('load source error', error)
+        MessageBox.error(ComUtils.tr('parse_source_error'))
     }
 }
 

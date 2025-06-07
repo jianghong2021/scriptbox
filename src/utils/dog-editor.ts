@@ -2,14 +2,17 @@ import { javascriptGenerator } from "blockly/javascript";
 import * as Blockly from 'blockly/core';
 
 export namespace DogEditor {
-    const blockPlugins: BlocklyPlugin[] = []
+    export const blockPlugins: BlocklyPlugin[] = []
     export function init() {
-        window.dogEditor = {
-            usePlugin
-        }
+        
     }
 
     export function usePlugin(plugin: BlocklyPlugin) {
+        const index = blockPlugins.indexOf(plugin)
+        if (index > -1) {
+            blockPlugins.splice(index, 1)
+        }
+        console.log('usePlugin', plugin.name)
         blockPlugins.push(plugin)
     }
 
@@ -22,20 +25,20 @@ export namespace DogEditor {
     }
 
     function getTools(plugin: BlocklyPlugin) {
-        const netBlocks = {
+        const blocks = {
             kind: 'category',
             name: plugin.name,
             "colour": plugin.colour,
             contents: [] as any[]
         }
         plugin.blocks.forEach((item: any) => {
-            netBlocks.contents.push({
+            blocks.contents.push({
                 kind: 'block',
                 type: item.key
             })
         })
 
-        return netBlocks
+        return blocks
     }
 
     export function initGenerator() {

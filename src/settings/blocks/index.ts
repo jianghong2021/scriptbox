@@ -32,7 +32,6 @@ export namespace CustomBlocks {
         Browser.init()
         Medias.init()
         WebCanvas.init()
-        DogEditor.initGenerator()
         registerFieldColour()
     }
 

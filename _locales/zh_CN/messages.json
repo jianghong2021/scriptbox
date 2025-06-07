@@ -319,5 +319,8 @@
     },
     "auto_update_scripts_desc":{
         "message": "自动更新脚本，脚本更新后如果没作用，请手动刷新"
+    },
+    "parse_source_error":{
+        "message": "解析脚本源码失败"
     }
 }

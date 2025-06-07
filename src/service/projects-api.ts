@@ -25,7 +25,7 @@ export class ProjectService {
         const index = temp.findIndex(item => item.id === data.id)
         if (index > -1) {
             temp.splice(index, 1, data)
-        }else{
+        } else {
             temp.push(data)
         }
         await CacheUtils.set(LOCAL_CACHE_KEY, temp, -1)
@@ -42,5 +42,10 @@ export class ProjectService {
             temp.splice(index, 1)
             await this.saveAll(temp)
         }
+    }
+
+    static async plugins(id: string) {
+        const temp = await this.list()
+        return temp.filter(item => item.enabled && item.type === 'editorPlugin' && item.id !== id)
     }
 }

@@ -44,7 +44,7 @@ export function getValue(block: Blockly.Block, generator: JavascriptGenerator, n
         if (val !== undefined) {
             return val
         }
-        
+
         val = getVariableName(block, name);
         if (val !== undefined) {
             return val
@@ -55,4 +55,14 @@ export function getValue(block: Blockly.Block, generator: JavascriptGenerator, n
         val = undefined
     }
     return val
+}
+
+export function getLines(block: Blockly.Block, generator: JavascriptGenerator,name:string) {
+    const body = block.getInputTargetBlock(name);
+    let lines = ''
+    if (body) {
+        const line = generator.blockToCode(body)
+        lines = (typeof line === 'string' ? line : line.join('\n'))
+    }
+    return lines
 }

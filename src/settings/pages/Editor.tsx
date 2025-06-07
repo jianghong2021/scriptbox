@@ -39,6 +39,9 @@ export default function () {
     const loadSource = async () => {
         const res = await ProjectService.one(query.id as any).catch(() => undefined)
         setSource(res)
+        if (source()?.type === 'editorPlugin') {
+            setEditorType(EditorType.Text)
+        }
         getProject()
     }
 
@@ -46,7 +49,10 @@ export default function () {
         try {
             const res: string = await BrowserUtils.openFile()
             const data = source()
-            data!.source = res
+            if(!data || !res){
+                return
+            }
+            data.source = res
             setSource(data)
             getProject()
         } catch (error) {
@@ -104,12 +110,19 @@ export default function () {
         })
     }
 
-    const getProject = () => {
+    const getProject = async () => {
         const data = source()
         if (!data) {
             return
         }
-        iframe.contentWindow.postMessage({ type: 'set-project', data }, '*')
+        const plugins = await ProjectService.plugins(data.id)
+        const codes = plugins.map(p => p.code)
+        iframe.contentWindow.postMessage({
+            type: 'set-project', data: {
+                projoct: data,
+                plugins: codes
+            }
+        }, '*')
     }
 
     const updateProject = (proj: ProjectItem) => {
@@ -142,13 +155,11 @@ export default function () {
             case 'get-project':
                 getProject()
                 break
-            default:
-                console.log(e.data)
-                break
         }
     }
 
     const initEvent = () => {
+        
         if (!iframe?.contentWindow) {
             return
         }
@@ -190,9 +201,11 @@ export default function () {
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />
                 </button>
             </Show>
-            <button title={ComUtils.tr('blockly')} onclick={() => changeEditor(EditorType.Blockly)}>
-                <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{ 'opacity-40': editorType() === EditorType.Blockly }} />
-            </button>
+            <Show when={source()?.type !== 'editorPlugin'}>
+                <button title={ComUtils.tr('blockly')} onclick={() => changeEditor(EditorType.Blockly)}>
+                    <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{ 'opacity-40': editorType() === EditorType.Blockly }} />
+                </button>
+            </Show>
             <button title={ComUtils.tr('text_code')} onclick={() => changeEditor(EditorType.Text)} classList={{ 'opacity-40': editorType() === EditorType.Text }}>
                 <img class='w-6 h-6' src={textIcon} alt="textIcon" />
             </button>

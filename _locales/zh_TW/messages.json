@@ -319,5 +319,8 @@
     },
     "auto_update_scripts_desc":{
         "message": "自動更新腳本，腳本更新後如果沒作用，請手動重繪"
+    },
+    "parse_source_error":{
+        "message": "解析源碼失敗"
     }
 }

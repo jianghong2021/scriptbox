@@ -13,7 +13,8 @@
             margin: 0px;
             box-sizing: border-box;
         }
-        .error{
+
+        .error {
             text-align: center;
             margin: 2rem auto;
             color: rgb(255, 37, 37);
@@ -25,15 +26,9 @@
             if (data.type === 'reload-script') {
                 try {
                     document.body.innerHTML = ''
-                    let script = document.getElementById('user-script')
-                    if (script) {
-                        script.innerHTML = data.data
-                    } else {
-                        script = document.createElement('script')
-                        script.id = 'user-script'
-                        script.innerHTML = data.data
-                        document.body.appendChild(script)
-                    }
+                    script = document.createElement('script')
+                    script.innerHTML = data.data
+                    document.body.appendChild(script)
                 } catch (error) {
                     console.log(error)
                     document.body.innerHTML = `<p class="error">运行失败，请检查参数是否为空，或在使用前先检查变量是否为空</p>`

@@ -319,5 +319,8 @@
     },
     "auto_update_scripts_desc":{
         "message": "Automatically update the script. If the script update does not work, please manually refresh it"
+    },
+    "parse_source_error":{
+        "message": "Parse script source code failed"
     }
 }
