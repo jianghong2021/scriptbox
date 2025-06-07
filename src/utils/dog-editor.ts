@@ -3,8 +3,18 @@ import * as Blockly from 'blockly/core';
 
 export namespace DogEditor {
     export const blockPlugins: BlocklyPlugin[] = []
+    const callFunctions = new Map<string, Function>()
     export function init() {
-        
+        callFunctions.set('getCache', getCache)
+        callFunctions.set('setCache', setCache)
+    }
+
+    export function callFunc(name: string, ...args: any[]){
+        const func = callFunctions.get(name)
+        if (func) {
+            return func(...args)
+        }
+        return null
     }
 
     export function usePlugin(plugin: BlocklyPlugin) {
@@ -54,5 +64,33 @@ export namespace DogEditor {
                 }
             }
         }
+    }
+
+    export function callHostFunc<T>(funcName: string, ...args: any[]): Promise<T>{
+        return new Promise((resolve, reject) => {
+            let timer:any
+            const tempHandler = (e:any)=>{
+                if(e.data.type !== 'call-func-result'){
+                    return
+                }
+                clearTimeout(timer)
+                window.removeEventListener('message', tempHandler)
+                resolve(e.data.data as T)
+            }
+            timer = setTimeout(()=>{
+                window.removeEventListener('message', tempHandler)
+                reject('timeout')
+            }, 15000)
+            window.addEventListener('message', tempHandler)
+            window.parent.postMessage({type: 'call-func', data: {funcName, args}}, '*')
+        })
+    }
+
+    function getCache(key:string){
+        return localStorage.getItem(key)
+    }
+
+    function setCache(key:string, value:string){
+        localStorage.setItem(key, value.toString())
     }
 }

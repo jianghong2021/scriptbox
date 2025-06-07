@@ -30,6 +30,8 @@ window.dogEditor = {
     getValue,
     getLines,
     setEditorDoc,
+    setCache,
+    getCache,
 }
 
 DogEditor.init()
@@ -53,6 +55,14 @@ function handler(event: any) {
             clearEditor();
             break
     }
+}
+
+function setCache(key: string, value: string) {
+    DogEditor.callHostFunc('setCache', key, value)
+}
+
+function getCache(key: string) {
+    return DogEditor.callHostFunc<string>('getCache', key)
 }
 
 function saveProject(run = false) {

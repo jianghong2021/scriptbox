@@ -7,6 +7,7 @@ import { BrowserUtils } from '@/utils/browser';
 import { ChromeClient } from '@/utils/chrome-client';
 import { setTitle } from "@/store/tabs";
 import '@/assets/css/editor.css'
+import { DogEditor } from "@/utils/dog-editor";
 
 enum EditorType {
     Blockly,
@@ -156,7 +157,14 @@ export default function () {
             case 'get-project':
                 getProject()
                 break
+            case 'call-func':
+                callFunc(e.data.data)
         }
+    }
+
+    const callFunc = (data: any) => {
+        const res = DogEditor.callFunc(data.funcName, ...data.args)
+        iframe.contentWindow.postMessage({ type: 'call-func-result', data: res }, '*')
     }
 
     const initEvent = () => {
