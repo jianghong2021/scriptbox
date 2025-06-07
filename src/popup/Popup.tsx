@@ -12,7 +12,7 @@ export default function Popup() {
             .catch(() => false)
         setIsDev(dev)
         const data = await ProjectService.list()
-        setProjects(data.filter(i => i.type !== 'content' && i.type))
+        setProjects(data.filter(i => i.type === 'sidePanel' || i.type === 'window'))
     }
 
     const runScript = async (item: ProjectItem) => {
