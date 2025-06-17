@@ -11,6 +11,7 @@ import { BrowserUtils } from "@/utils/browser"
 import { StrUtils } from "@/utils/str"
 import { Backups } from "@/utils/backups"
 import MyButton from "../com/MyButton"
+import '@/assets/css/st-project.css'
 
 const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
@@ -24,7 +25,7 @@ const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
-const Fields = ['name', 'type','programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
+const Fields = ['name', 'type','programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime','']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
@@ -337,7 +338,7 @@ export default function () {
     </div>
     return <div class="px-5 pb-5">
         {loadingBlock}
-        <div class="sticky top-0 bg-[#181818] flex justify-end items-center gap-3 py-4">
+        <div class="sticky top-0 z-20 bg-[#181818] flex justify-end items-center gap-3 py-4">
             <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
                 <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
             </button>
@@ -349,7 +350,7 @@ export default function () {
             </button>
         </div>
         <table class="table w-full text-center">
-            <thead class=" sticky top-0">
+            <thead class="bg-[#181818] sticky top-14 z-10">
                 <tr>
                     <For each={Fields}>{field => <th>{ComUtils.tr(field)}</th>}</For>
                 </tr>
@@ -357,7 +358,7 @@ export default function () {
             <tbody class="text-[#d3d3d3]">
                 <For each={projects()}>
                     {
-                        item => <tr>
+                        item => <tr class="relative">
                             <For each={Fields.slice(0, Fields.length - 1)}>
                                 {key => <td class="py-2">
                                     <Switch fallback={getValue(item, key)}>
@@ -366,11 +367,20 @@ export default function () {
                                                 {getValue(item, key)}
                                             </p>
                                         </Match>
+                                        <Match when={key == 'author'}>
+                                            <p class=" inline-block whitespace-nowrap max-w-48 overflow-hidden text-ellipsis" title={getValue(item, key)}>
+                                                {getValue(item, key)}
+                                            </p>
+                                        </Match>
                                         <Match when={key == 'installTime'}>
-                                            {ComUtils.formatDate(getValue(item, key), false)}
+                                            <span class="text-xs">
+                                                {ComUtils.formatDate(getValue(item, key), false)}
+                                            </span>
                                         </Match>
                                         <Match when={key == 'updateTime'}>
-                                            {ComUtils.formatDate(getValue(item, key), false)}
+                                            <span class="text-xs">
+                                                {ComUtils.formatDate(getValue(item, key), false)}
+                                            </span>
                                         </Match>
                                         <Match when={key == 'size'}>
                                             {ComUtils.formatBytes(getValue(item, key))}
@@ -398,7 +408,7 @@ export default function () {
                                 </td>}
                             </For>
                             <td>
-                                <div class="flex gap-3 justify-center min-w-[12rem]">
+                                <div class="opreation bg-[#26292e] py-3 absolute right-0 top-0 flex gap-3 justify-center min-w-[12rem]">
                                     <button title={ComUtils.tr('delete')} onclick={() => showDelete(item)}>
                                         <img class="w-5 h-5" src={delIcon} alt="delete" />
                                     </button>
@@ -407,7 +417,7 @@ export default function () {
                                             <img class="w-5 h-5" src={editIcon} alt="editIcon" />
                                         </button>
                                     </Show>
-                                    <Show when={item.type !== 'editorPlugin'}>
+                                    <Show when={item.programmingType !== 'text'}>
                                         <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
                                             <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                         </button>
@@ -420,7 +430,7 @@ export default function () {
                                             <img class="w-5 h-5" src={runIcon} alt="run" />
                                         </button>
                                     </Show>
-                                    <button title={ComUtils.tr('download')} onclick={() => downloadItem(item)}>
+                                    <button title={ComUtils.tr('export')} onclick={() => downloadItem(item)}>
                                         <img class="w-5 h-5" src={downloadIcon} alt="downloadIcon" />
                                     </button>
                                 </div>

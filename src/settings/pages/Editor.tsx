@@ -67,11 +67,11 @@ export default function () {
         if (!item) {
             return
         }
-        if (editorType() === EditorType.Blockly) {
+        if (item.programmingType === 'blockly' || (!item.programmingType && item.code.length === 0)) {
             const data = item.source
             ChromeClient.download(data, `${item.id}.json`, 'application/json')
 
-        } else if (editorType() === EditorType.Text) {
+        } else{
             const data = item.code
             ChromeClient.download(data, `${item.id}.js`, 'application/javascript')
         }
@@ -205,7 +205,7 @@ export default function () {
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>
             </Show>
-            <Show when={source()?.programmingType!=='text' && source()?.external !== true}>
+            <Show when={source()?.programmingType !== 'text' && source()?.external !== true}>
                 <button title={ComUtils.tr('import')} onclick={importCode}>
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />
                 </button>

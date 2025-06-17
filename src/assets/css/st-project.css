@@ -1,0 +1,6 @@
+table tr .opreation{
+    transform: scaleX(0);
+}
+table tr:hover .opreation{
+    transform: scaleX(1);
+}

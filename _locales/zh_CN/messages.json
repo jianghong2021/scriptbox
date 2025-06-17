@@ -3,7 +3,7 @@
         "message": "脚本狗"
     },
     "description": {
-        "message": "可视化用户脚本运行入口, 借助AI快速生成用户脚本"
+        "message": "可视化用户脚本运行入口, 借助AI快速生成用户脚本, 轻松扩展你的浏览器"
     },
     "no_data": {
         "message": "暂无数据"
@@ -64,6 +64,9 @@
     },
     "import": {
         "message": "导入"
+    },
+    "export": {
+        "message": "导出"
     },
     "text_code": {
         "message": "文本编码"

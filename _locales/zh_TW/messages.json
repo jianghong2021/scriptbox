@@ -3,7 +3,7 @@
         "message": "腳本狗"
     },
     "description": {
-        "message": "可視化用戶腳本運行入口"
+        "message": "可视化用戶腳本運行入口, 借助AI快速生成用戶腳本, 輕鬆擴展你的瀏覽器"
     },
     "no_data": {
         "message": "暫無資料"
@@ -64,6 +64,9 @@
     },
     "import": {
         "message": "導入"
+    },
+    "export": {
+        "message": "導出"
     },
     "text_code": {
         "message": "文本編碼"

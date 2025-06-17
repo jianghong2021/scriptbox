@@ -3,7 +3,7 @@
         "message": "ScriptDog"
     },
     "description": {
-        "message": "Visual user script running entrance"
+        "message": "Visual user script entry, quickly generate user scripts with AI, and easily expand your browser"
     },
     "no_data": {
         "message": "No data available"
@@ -64,6 +64,9 @@
     },
     "import": {
         "message": "Import"
+    },
+    "export": {
+        "message": "Export"
     },
     "text_code": {
         "message": "Text encoding"
