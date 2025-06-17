@@ -32,6 +32,7 @@ window.dogEditor = {
     setEditorDoc,
     setCache,
     getCache,
+    programmingType:'blockly' as ProjectItemProgrammingType
 }
 
 DogEditor.init()
@@ -97,10 +98,11 @@ function saveProject(run = false) {
 }
 
 async function setProject(projoct: ProjectItem, plugins: string[]) {
+    window.dogEditor.programmingType = projoct.programmingType
     clearEditor()
     Object.assign(project, projoct)
     initPlugins(plugins)
-    if (project.type === 'editorPlugin') {
+    if (project.programmingType === 'text') {
         initTextEditor()
     } else {
         initBlocklyEditor()

@@ -10,6 +10,7 @@ describe('userscript', () => {
             id: '',
             name: '',
             type: 'content',
+            programmingType:'blockly',
             requires: [],
             matches: [],
             code: 'console.log(1)',

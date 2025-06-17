@@ -1,5 +1,6 @@
 type ScriptRunAt = 'document_start' | 'document_end' | 'document_idle'
 type ScriptType = 'content' | 'window' | 'sidePanel' | 'editorPlugin'
+type ProjectItemProgrammingType = 'both' | 'text' | 'blockly'
 
 interface ProjectItemWindow {
     icon?: string
@@ -14,6 +15,7 @@ interface ProjectItem {
     id: string
     name: string
     type: ScriptType
+    programmingType: ProjectItemProgrammingType
     external?: boolean
     requires: string[]
     description: string

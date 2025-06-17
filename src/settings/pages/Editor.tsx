@@ -50,7 +50,7 @@ export default function () {
         try {
             const res: string = await BrowserUtils.openFile()
             const data = source()
-            if(!data || !res){
+            if (!data || !res) {
                 return
             }
             data.source = res
@@ -168,7 +168,7 @@ export default function () {
     }
 
     const initEvent = () => {
-        
+
         if (!iframe?.contentWindow) {
             return
         }
@@ -205,19 +205,21 @@ export default function () {
                     <img class="w-5 h-5" src={runIcon} alt="run" />
                 </button>
             </Show>
-            <Show when={editorType() === EditorType.Blockly && source()?.external !== true}>
+            <Show when={source()?.programmingType!=='text' && source()?.external !== true}>
                 <button title={ComUtils.tr('import')} onclick={importCode}>
                     <img class='w-6 h-6' src={importIcon} alt="importIcon" />
                 </button>
             </Show>
-            <Show when={source()?.type !== 'editorPlugin'}>
+            <Show when={source()?.programmingType === 'both'}>
                 <button title={ComUtils.tr('blockly')} onclick={() => changeEditor(EditorType.Blockly)}>
                     <img class='w-6 h-6' src={blocklyIcon} alt="blocklyIcon" classList={{ 'opacity-40': editorType() === EditorType.Blockly }} />
                 </button>
             </Show>
-            <button title={ComUtils.tr('text_code')} onclick={() => changeEditor(EditorType.Text)} classList={{ 'opacity-40': editorType() === EditorType.Text }}>
-                <img class='w-6 h-6' src={textIcon} alt="textIcon" />
-            </button>
+            <Show when={source()?.programmingType === 'both'}>
+                <button title={ComUtils.tr('text_code')} onclick={() => changeEditor(EditorType.Text)} classList={{ 'opacity-40': editorType() === EditorType.Text }}>
+                    <img class='w-6 h-6' src={textIcon} alt="textIcon" />
+                </button>
+            </Show>
             <Show when={source()?.external !== true}>
                 <button title={ComUtils.tr('save')} onclick={saveCode}>
                     <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />

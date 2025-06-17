@@ -322,5 +322,20 @@
     },
     "parse_source_error":{
         "message": "Parse script source code failed"
+    },
+    "programming_type":{
+        "message": "Programming type"
+    },
+    "programmingType":{
+        "message": "Programming type"
+    },
+    "programming_type_text":{
+        "message": "Text"
+    },
+    "programming_type_blockly":{
+        "message": "Blockly"
+    },
+    "programming_type_both":{
+        "message": "Text + Blockly"
     }
 }

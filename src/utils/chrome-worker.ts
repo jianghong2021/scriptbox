@@ -228,14 +228,14 @@ export class ChromeWorker {
         try {
 
             const info = script.window
-            const width = Number(info?.width || 300)
-            const height = Number(info?.height || 450)
-            const left = sw / 2 - width / 2
-            const top = sh / 2 - height / 2
+            const width = Math.round(Number(info?.width || 300))
+            const height = Math.round(Number(info?.height || 450))
+            const x = Math.round(sw / 2 - width / 2)
+            const y = Math.round(sh / 2 - height / 2)
             const win = await chrome.windows.create({
                 url: chrome.runtime.getURL(`/scripts.html?id=${script.id}`),
-                left: Number(info?.left || 0) || left,
-                top: Number(info?.top || 0) || top,
+                left: Number(info?.left || 0) || x,
+                top: Number(info?.top || 0) || y,
                 width,
                 height,
                 type: 'popup',
@@ -243,7 +243,7 @@ export class ChromeWorker {
 
             return ChromeWorker.getChromeResponse(true, win.id)
         } catch (error) {
-            console.error(error)
+            console.log(error)
             return ChromeWorker.getChromeResponse(false, undefined, 'run script error')
         }
     }

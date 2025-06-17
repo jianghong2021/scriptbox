@@ -3,7 +3,7 @@
         "message": "脚本狗"
     },
     "description": {
-        "message": "可视化用户脚本运行入口"
+        "message": "可视化用户脚本运行入口, 借助AI快速生成用户脚本"
     },
     "no_data": {
         "message": "暂无数据"
@@ -322,5 +322,20 @@
     },
     "parse_source_error":{
         "message": "解析脚本源码失败"
+    },
+    "programming_type":{
+        "message": "编程类型"
+    },
+    "programmingType":{
+        "message": "编程类型"
+    },
+    "programming_type_text":{
+        "message": "文本编程"
+    },
+    "programming_type_blockly":{
+        "message": "可视化编程"
+    },
+    "programming_type_both":{
+        "message": "文本+可视化编程"
     }
 }

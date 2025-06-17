@@ -322,5 +322,20 @@
     },
     "parse_source_error":{
         "message": "解析源碼失敗"
+    },
+    "programming_type":{
+        "message": "編程類型"
+    },
+    "programmingType":{
+        "message": "編程類型"
+    },
+    "programming_type_text":{
+        "message": "文本編程"
+    },
+    "programming_type_blockly":{
+        "message": "可視化編程"
+    },
+    "programming_type_both":{
+        "message": "文本+可視化編程"
     }
 }

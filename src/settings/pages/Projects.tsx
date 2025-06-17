@@ -24,10 +24,11 @@ const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
-const Fields = ['name', 'type', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
+const Fields = ['name', 'type','programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', 'opreation']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
+const programmingTypes:ProjectItemProgrammingType[] = ['blockly','both','text']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
@@ -40,6 +41,7 @@ export default function () {
         id: '',
         name: "untitled",
         type: 'content',
+        programmingType:'blockly',
         description: "",
         matches: ['*://*/*'],
         code: TextEditorConfig.getEmptyTemplate(),
@@ -89,6 +91,7 @@ export default function () {
             id: '',
             name: "untitled",
             type: 'content',
+            programmingType:'blockly',
             description: "",
             matches: ['*://*/*'],
             code: TextEditorConfig.getEmptyTemplate(),
@@ -229,6 +232,7 @@ export default function () {
             id: ProjectService.getId(),
             name: meta.name,
             type: 'content',
+            programmingType:'text',
             matches: meta.match.split(','),
             description: meta.description,
             code: txt,
@@ -333,7 +337,7 @@ export default function () {
     </div>
     return <div class="px-5 pb-5">
         {loadingBlock}
-        <div class="flex justify-end items-center gap-3 py-4">
+        <div class="sticky top-0 bg-[#181818] flex justify-end items-center gap-3 py-4">
             <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
                 <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
             </button>
@@ -345,7 +349,7 @@ export default function () {
             </button>
         </div>
         <table class="table w-full text-center">
-            <thead>
+            <thead class=" sticky top-0">
                 <tr>
                     <For each={Fields}>{field => <th>{ComUtils.tr(field)}</th>}</For>
                 </tr>
@@ -378,6 +382,9 @@ export default function () {
                                         </Match>
                                         <Match when={key == 'type'}>
                                             {ComUtils.tr('project_type_' + (getValue(item, key) || 'content'))}
+                                        </Match>
+                                        <Match when={key == 'programmingType'}>
+                                            {ComUtils.tr('programming_type_' + (getValue(item, key) || 'blockly'))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
                                             <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
@@ -437,6 +444,20 @@ export default function () {
                         {ComUtils.tr('name')}
                     </p>
                     <input class="w-full" type="text" value={form().name} onchange={(e) => setFormValue('name', e.target.value)} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
+                        {ComUtils.tr('programming_type')}
+                    </p>
+                    <select class="w-full" value={form().programmingType} onchange={(e) => setFormValue('programmingType', e.target.value as any)}>
+                        <For each={programmingTypes}>
+                            {
+                                val => <option value={val}>
+                                    {ComUtils.tr('programming_type_' + val)}
+                                </option>
+                            }
+                        </For>
+                    </select>
                 </div>
                 <div>
                     <p class="text-[#999]">

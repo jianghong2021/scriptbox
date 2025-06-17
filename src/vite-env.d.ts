@@ -11,5 +11,6 @@ interface Window {
         setEditorDoc: (doc: string) => void,
         setCache: (key: string, value: string) => void,
         getCache: (key: string) => Promise<string>
+        programmingType:ProjectItemProgrammingType
     }
 }
