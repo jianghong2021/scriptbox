@@ -343,5 +343,8 @@
     },
     "tutorials_and_scripts":{
         "message":"教程与脚本"
+    },
+    "manual_refresh_scripts":{
+        "message":"手动刷新脚本"
     }
 }

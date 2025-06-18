@@ -343,5 +343,8 @@
     },
     "tutorials_and_scripts":{
         "message":"Tutorials and Scripts"
+    },
+     "manual_refresh_scripts":{
+        "message":"Manual refresh scripts"
     }
 }

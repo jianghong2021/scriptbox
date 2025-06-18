@@ -24,6 +24,8 @@ export default function () {
     const [backupsAuthLoading, setBackupsAuthLoading] = createSignal(false)
     const [cancelAuthLoading, setCancelAuthLoading] = createSignal(false)
 
+    const [manualRefreshScriptsLoading, setManualRefreshScriptsLoading] = createSignal(false)
+
     const setFormValue = async (k: string, val: any) => {
         let obj = { ...form() }
         let keys = k.split('.')
@@ -104,6 +106,17 @@ export default function () {
             console.log(error)
         }
         setCloudRestoreLoading(false)
+    }
+
+    const manualRefreshScripts = ()=>{
+        setManualRefreshScriptsLoading(true)
+        ComUtils.callChromeMethod('checkAndUpdateScripts', {}).then(() => {
+            MessageBox.success(ComUtils.tr('refresh_success'))
+        }).catch(() => {
+            MessageBox.error(ComUtils.tr('refresh_fail'))
+        }).finally(() => {
+            setManualRefreshScriptsLoading(false)
+        })
     }
 
     const loadData = async (forceConf = true) => {
@@ -213,7 +226,7 @@ export default function () {
                 <span>
                     {ComUtils.tr('auto_update_scripts')}
                 </span>
-
+                <MyButton text={ComUtils.tr('manual_refresh_scripts')} loading={manualRefreshScriptsLoading} onclick={manualRefreshScripts} />
             </h4>
             <p>
                 <label class="text-[#999] align-middle">

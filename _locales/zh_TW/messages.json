@@ -343,5 +343,8 @@
     },
     "tutorials_and_scripts":{
         "message":"教程與腳本"
+    },
+     "manual_refresh_scripts":{
+        "message":"手動重繪腳本"
     }
 }

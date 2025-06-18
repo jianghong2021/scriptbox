@@ -91,6 +91,11 @@ export class ChromeWorker {
         return ChromeWorker.getChromeResponse(true, undefined)
     }
 
+    async _checkAndUpdateScripts() {
+        await checkAndUpdateScripts()
+        return ChromeWorker.getChromeResponse(true, undefined)
+    }
+
     async _openSettings(query?: string) {
         chrome.tabs.query({}, async function (tabs) {
             const targetUrl = chrome.runtime.getURL('/settings/index.html' + (typeof query === 'string' ? query : ''))

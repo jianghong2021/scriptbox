@@ -339,7 +339,7 @@ export default function () {
     return <div class="px-5 pb-5">
         {loadingBlock}
         <div class="sticky top-0 z-20 bg-[#181818] flex justify-end items-center gap-3 py-4">
-            <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
+            <button title={ComUtils.tr('refresh')+' '+ComUtils.tr('project_type_content')} onclick={refreshProject}>
                 <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
             </button>
             <button title={ComUtils.tr('import')} onclick={importProject}>
