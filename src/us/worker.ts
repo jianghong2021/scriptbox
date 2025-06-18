@@ -103,31 +103,18 @@ export class UserScriptWorker {
             }
             const scripts = await ProjectService.list()
             const scriptsTemp = await chrome.userScripts.getScripts()
-            const needUnregisterIds: string[] = []
+
+            //取消注册的脚本
+            chrome.userScripts.unregister({
+                ids: scriptsTemp.map(i => i.id)
+            })
+
             for (let i = 0; i < scripts.length; i++) {
                 if (scripts[i].type !== 'content') {
                     continue
                 }
                 const sid = String(scripts[i].id)
-                const inserted = scriptsTemp.find(i => i.id === sid)
-                if ((!scripts[i].code || !scripts[i].enabled) && inserted) {
-                    needUnregisterIds.push(sid)
-                    continue
-                }
-                if (inserted) {
-                    await chrome.userScripts.update([
-                        {
-                            id: sid,
-                            matches: scripts[i].matches,
-                            runAt: scripts[i].runAt,
-                            js: [
-                                {
-                                    code: await this.getCode(scripts[i])
-                                }
-                            ]
-                        }
-                    ])
-                } else if (scripts[i].code && scripts[i].enabled) {
+                if (scripts[i].code && scripts[i].enabled) {
                     //首次注册
                     await chrome.userScripts.register([
                         {
@@ -144,9 +131,6 @@ export class UserScriptWorker {
                 }
 
             }
-            await chrome.userScripts.unregister({
-                ids: needUnregisterIds
-            })
             return this.getChromeResponse(true, undefined)
         } catch (error: any) {
             console.log(error)
