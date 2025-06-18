@@ -340,5 +340,8 @@
     },
     "programming_type_both":{
         "message": "文本+可视化编程"
+    },
+    "tutorials_and_scripts":{
+        "message":"教程与脚本"
     }
 }

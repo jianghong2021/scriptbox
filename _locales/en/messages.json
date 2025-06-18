@@ -340,5 +340,8 @@
     },
     "programming_type_both":{
         "message": "Text + Blockly"
+    },
+    "tutorials_and_scripts":{
+        "message":"Tutorials and Scripts"
     }
 }
