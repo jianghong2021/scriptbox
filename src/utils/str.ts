@@ -62,4 +62,24 @@ export namespace StrUtils {
         }
         return result;
     }
+
+    export function base64ToArrayBuffer(base64: string) {
+        const binaryStr = atob(base64);
+        const buffer = new ArrayBuffer(binaryStr.length);
+        const view = new Uint8Array(buffer);
+        for (let i = 0; i < binaryStr.length; i++) {
+            view[i] = binaryStr.charCodeAt(i);
+        }
+        return buffer;
+    }
+
+    export function arrayBufferToBase64(buffer: ArrayBuffer) {
+        const uint8Array = new Uint8Array(buffer);
+        let binaryStr = '';
+        uint8Array.forEach(byte => {
+            binaryStr += String.fromCharCode(byte);
+        });
+        return btoa(binaryStr);
+    }
+
 }

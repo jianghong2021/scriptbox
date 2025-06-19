@@ -1,5 +1,7 @@
+import JSZip from "jszip"
 import { BrowserUtils } from "./browser"
-import { awaitTime, callChromeMethod } from "./com"
+import { awaitTime, callChromeMethod, getResourceSuffix } from "./com"
+import { StrUtils } from "@/utils/str"
 //resourc
 export function getResourceUrl(path: string) {
     return callChromeMethod<string>('getResourceUrl', { path })
@@ -97,9 +99,15 @@ export function parseRgba(rgba: string) {
 
 //xhr
 export async function httpRequest(details: any) {
-    const { onerror, onload } = details
+    const { onerror, onload, responseType } = details
     try {
-        const res = await callChromeMethod<string>('xmlHttpRequest', details)
+        const res = await callChromeMethod<any>('xmlHttpRequest', details)
+        if (responseType === 'arraybuffer') {
+            res.content = StrUtils.base64ToArrayBuffer(res.content)
+        } else if (responseType === 'blob') {
+            const buff = StrUtils.base64ToArrayBuffer(res.content)
+            res.content = new Blob([buff])
+        }
         if (typeof onload === 'function') {
             onload(res)
         }
@@ -117,8 +125,29 @@ export async function download(url: string, filename?: string) {
 }
 
 export async function downloadAll(ar: ResourceInfo[]) {
-    const url = await BrowserUtils.downloadAll(ar)
-    BrowserUtils.download(url, 'resources.zip')
+    if (!ar.length) {
+        throw Error('No resources')
+    }
+    const zip = new JSZip();
+    for (let i = 0; i < ar.length; i++) {
+        try {
+            const res = ar[i];
+            const suffix = getResourceSuffix(res)
+            const resp = await httpRequest({
+                url: res.url,
+                method: 'GET',
+                responseType: 'arraybuffer',
+            })
+            const data = new Blob([resp.content])
+            zip.file(res.name + suffix, data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    const blob = await zip.generateAsync({ type: "blob" })
+    const file = new File([blob], "resources.zip", { type: "application/zip" })
+    const url = URL.createObjectURL(file)
+    callChromeMethod('downloadFile', { url, filename: 'resources.zip' }, 2 * 60 * 1000)
 }
 
 export async function findResources(t?: ResourceInfoType) {

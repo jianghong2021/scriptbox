@@ -3,6 +3,8 @@ import { CacheUtils } from "@/utils/cache"
 import { ChromeWorker } from "@/utils/chrome-worker"
 import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
+import JSZip from "jszip"
+import { getResourceSuffix } from "./com"
 
 export class UserScriptWorker {
     static GM_CACHE_PREFIX = 'gm-'
@@ -237,14 +239,11 @@ export class UserScriptWorker {
             response.readyState = 4
             response.status = res.status
             response.statusText = res.statusText
-            if (responseType === 'blob') {
-                response.content = await res.blob()
-            } else if (responseType === 'json') {
-                response.content = await res.json()
-            } else if (responseType === 'arraybuffer') {
-                response.content = await res.arrayBuffer()
-            } else {
+            if (responseType === 'string'){
                 response.responseText = await res.text()
+            }else{
+                const temp = await res.arrayBuffer()
+                response.content = StrUtils.arrayBufferToBase64(temp)
             }
             return this.getChromeResponse(true, response)
         } catch (error: any) {
@@ -262,6 +261,32 @@ export class UserScriptWorker {
         chrome.downloads.download({
             url,
             filename: filename || 'myFile',
+            saveAs: true
+        });
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _downloadAll(message: ChromeMessage) {
+        const ar: ResourceInfo[] = message.data
+        const zip = new JSZip();
+        for (let i = 0; i < ar.length; i++) {
+            try {
+                const res = ar[i];
+                const suffix = getResourceSuffix(res)
+                const resp = await fetch(res.url)
+                const data = resp.blob()
+                zip.file(res.name + suffix, data)
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        const filename = 'resources.zip'
+        const blob = await zip.generateAsync({ type: "blob" })
+        const file = new File([blob], filename, { type: "application/zip" })
+        const url = URL.createObjectURL(file)
+        chrome.downloads.download({
+            url,
+            filename,
             saveAs: true
         });
         return this.getChromeResponse(true, undefined)

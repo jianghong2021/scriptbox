@@ -1,5 +1,4 @@
 import { StrUtils } from "./str"
-import JSZip from "jszip"
 
 export namespace BrowserUtils {
     export function getUrlFromCanvas(canvas: HTMLCanvasElement) {
@@ -187,29 +186,6 @@ export namespace BrowserUtils {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-    }
-
-    export async function downloadAll(ar: ResourceInfo[]) {
-        if (!ar.length) {
-            throw Error('No resources')
-        }
-        const zip = new JSZip();
-        for (let i = 0; i < ar.length; i++) {
-            try {
-                const res = ar[i];
-                const suffix = getResourceSuffix(res)
-                const resp = await fetch(res.url)
-                const data = resp.blob()
-                zip.file(res.name + suffix, data)
-            } catch (error) {
-                console.log(error)
-            }
-        }
-        const blob = await zip.generateAsync({ type: "blob" })
-        const file = new File([blob], "resources.zip", { type: "application/zip" })
-        const url = URL.createObjectURL(file)
-
-        return url
     }
 
     export function readFile(file: File, type = 'text'): Promise<any> {

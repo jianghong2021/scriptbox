@@ -67,7 +67,7 @@ export namespace Dog {
                     ]
                 },
             ],
-            "output": ["String", "Number"],
+            "output": ["String", "Number","arraybuffer","blob"],
             "colour": 360
         },
         {
