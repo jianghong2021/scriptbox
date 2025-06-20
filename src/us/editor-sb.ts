@@ -32,6 +32,7 @@ window.dogEditor = {
     setEditorDoc,
     setCache,
     getCache,
+    openLink,
     programmingType:'blockly' as ProjectItemProgrammingType
 }
 
@@ -64,6 +65,10 @@ function setCache(key: string, value: string) {
 
 function getCache(key: string) {
     return DogEditor.callHostFunc<string>('getCache', key)
+}
+
+function openLink(url: string) {
+    DogEditor.callHostFunc('openLink', url)
 }
 
 function saveProject(run = false) {

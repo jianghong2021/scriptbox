@@ -12,5 +12,6 @@ interface Window {
         setCache: (key: string, value: string) => void,
         getCache: (key: string) => Promise<string>
         programmingType:ProjectItemProgrammingType
+        openLink: (url: string) => void
     }
 }

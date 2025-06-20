@@ -107,32 +107,27 @@ export class UserScriptWorker {
             const scriptsTemp = await chrome.userScripts.getScripts()
 
             //取消注册的脚本
-            chrome.userScripts.unregister({
+            await chrome.userScripts.unregister({
                 ids: scriptsTemp.map(i => i.id)
             })
 
-            for (let i = 0; i < scripts.length; i++) {
-                if (scripts[i].type !== 'content') {
-                    continue
-                }
-                const sid = String(scripts[i].id)
-                if (scripts[i].code && scripts[i].enabled) {
-                    //首次注册
-                    await chrome.userScripts.register([
-                        {
-                            id: sid,
-                            matches: scripts[i].matches,
-                            runAt: scripts[i].runAt,
-                            js: [
-                                {
-                                    code: await this.getCode(scripts[i])
-                                }
-                            ]
-                        }
-                    ])
-                }
+            const tempScripts = scripts.filter(s => s.enabled && s.code.trim() && s.type === 'content')
 
+            const validScripts = []
+            for (const s of tempScripts) {
+                validScripts.push({
+                    id: s.id,
+                    matches: s.matches,
+                    runAt: s.runAt,
+                    js: [
+                        {
+                            code: await this.getCode(s)
+                        }
+                    ]
+                })
             }
+            // 注册脚本
+            chrome.userScripts.register(validScripts)
             return this.getChromeResponse(true, undefined)
         } catch (error: any) {
             console.log(error)
@@ -239,9 +234,9 @@ export class UserScriptWorker {
             response.readyState = 4
             response.status = res.status
             response.statusText = res.statusText
-            if (responseType === 'string'){
+            if (responseType === 'string') {
                 response.responseText = await res.text()
-            }else{
+            } else {
                 const temp = await res.arrayBuffer()
                 response.content = StrUtils.arrayBufferToBase64(temp)
             }

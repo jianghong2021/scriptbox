@@ -7,6 +7,7 @@ export namespace DogEditor {
     export function init() {
         callFunctions.set('getCache', getCache)
         callFunctions.set('setCache', setCache)
+        callFunctions.set('openLink', openLink)
     }
 
     export function callFunc(name: string, ...args: any[]){
@@ -92,5 +93,9 @@ export namespace DogEditor {
 
     function setCache(key:string, value:string){
         localStorage.setItem(key, value.toString())
+    }
+
+    function openLink(url:string){
+        window.open(url, '_blank')
     }
 }
