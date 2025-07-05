@@ -274,6 +274,7 @@
     "visible": "Visible",
     "hidden": "Hidden",
     "blur": "Blur",
+    "invert":"Invert",
     "grayscale": "Grayscale",
     "hue_rotate": "Hue rotate",
     "opacity": "Opacity",

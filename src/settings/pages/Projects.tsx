@@ -234,11 +234,11 @@ export default function () {
             name: meta.name,
             type: 'content',
             programmingType:'text',
-            matches: meta.match.split(','),
+            matches: meta.match?.split(',')||[],
             description: meta.description,
             code: txt,
             installTime: Date.now(),
-            author: meta.author,
+            author: meta.author||'other',
             version: meta.version,
             showRunLogo: true,
             enabled: true,
@@ -267,7 +267,8 @@ export default function () {
             setIsImporting(true)
             editPopup(obj)
         } catch (error) {
-            importGM(txt).catch(() => {
+            importGM(txt).catch((e) => {
+                console.log(e)
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }
@@ -290,7 +291,8 @@ export default function () {
             setIsImporting(true)
             editPopup(obj)
         } catch (error) {
-            importGM(txt).catch(() => {
+            importGM(txt).catch((e) => {
+                console.log(e)
                 MessageBox.error(ComUtils.tr('import_fail'))
             })
         }

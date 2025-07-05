@@ -274,6 +274,7 @@
     "visible": "可見",
     "hidden": "隱藏",
     "blur": "模糊",
+    "invert":"反轉",
     "grayscale": "灰度",
     "hue_rotate": "色相旋轉",
     "opacity": "透明度",
