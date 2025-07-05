@@ -237,5 +237,11 @@ export default function () {
                 </label>
             </p>
         </div>
+        <div class=" flex flex-col justify-center items-center">
+            <img class="w-40" src="/settings/logo.png" alt="logo" />
+            <p class=" w-ful text-center text-[#6d6b6b] text-sm">
+                Script Box
+            </p>
+        </div>
     </div>
 }
