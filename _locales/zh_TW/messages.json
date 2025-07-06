@@ -346,5 +346,8 @@
     },
      "manual_refresh_scripts":{
         "message":"手動重繪腳本"
+    },
+    "search_scripts_input":{
+        "message":"蒐索腳本"
     }
 }

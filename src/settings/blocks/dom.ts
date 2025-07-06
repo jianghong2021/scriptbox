@@ -117,7 +117,7 @@ export namespace Dom {
         {
             "key": "element_object",
             "message0": "%{element_object}",
-            "output": "Object",
+            "output": "element",
             "colour": 100,
             "tooltip": "%{element_object_tips}",
         },
@@ -622,6 +622,7 @@ export namespace Dom {
                         ["%{element_play}", "play"],
                         ["%{element_pause}", "pause"],
                         ["%{element_fastSeek}", "fastSeek"],
+                        ['%{element_getSelection}','getSelection']
                     ]
                 },
                 {
@@ -676,6 +677,7 @@ export namespace Dom {
                         ["%{event_dragend}", "dragend"],
                         ["%{event_dragstart}", "dragstart"],
                         ["%{event_drag}", "drag"],
+                        ['%{event_selectionchange}','selectionchange']
                     ]
                 },
                 {

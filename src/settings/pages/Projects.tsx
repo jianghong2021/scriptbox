@@ -25,11 +25,11 @@ const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
-const Fields = ['name', 'type','programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime','']
+const Fields = ['name', 'type', 'programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', '']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
-const programmingTypes:ProjectItemProgrammingType[] = ['blockly','both','text']
+const programmingTypes: ProjectItemProgrammingType[] = ['blockly', 'both', 'text']
 export default function () {
     const [projects, setProjects] = createSignal<ProjectItem[]>([])
     const [popup, setPopup] = createSignal(false)
@@ -38,11 +38,14 @@ export default function () {
     const [currentItem, setCurrentItem] = createSignal<ProjectItem>()
     const [isImporting, setIsImporting] = createSignal(false)
     const [loading, setLoading] = createSignal(false)
+
+    const [searchWords,setSearchWords] = createSignal('')
+
     const [form, setForm] = createSignal<ProjectItem>({
         id: '',
         name: "untitled",
         type: 'content',
-        programmingType:'blockly',
+        programmingType: 'blockly',
         description: "",
         matches: ['*://*/*'],
         code: TextEditorConfig.getEmptyTemplate(),
@@ -82,8 +85,9 @@ export default function () {
         setWindowInfo(obj)
     }
 
-    const loadData = async () => {
-        const data = await ProjectService.list()
+    const loadData = async (kw='') => {
+        setSearchWords(kw)
+        const data = await ProjectService.list(searchWords())
         setProjects(data)
     }
 
@@ -92,7 +96,7 @@ export default function () {
             id: '',
             name: "untitled",
             type: 'content',
-            programmingType:'blockly',
+            programmingType: 'blockly',
             description: "",
             matches: ['*://*/*'],
             code: TextEditorConfig.getEmptyTemplate(),
@@ -233,12 +237,12 @@ export default function () {
             id: ProjectService.getId(),
             name: meta.name,
             type: 'content',
-            programmingType:'text',
-            matches: meta.match?.split(',')||[],
+            programmingType: 'text',
+            matches: meta.match?.split(',') || [],
             description: meta.description,
             code: txt,
             installTime: Date.now(),
-            author: meta.author||'other',
+            author: meta.author || 'other',
             version: meta.version,
             showRunLogo: true,
             enabled: true,
@@ -340,16 +344,19 @@ export default function () {
     </div>
     return <div class="px-5 pb-5">
         {loadingBlock}
-        <div class="sticky top-0 z-20 bg-[#181818] flex justify-end items-center gap-3 py-4">
-            <button title={ComUtils.tr('refresh')+' '+ComUtils.tr('project_type_content')} onclick={refreshProject}>
-                <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
-            </button>
-            <button title={ComUtils.tr('import')} onclick={importProject}>
-                <img class='w-6 h-6' src={importIcon} alt="importIcon" />
-            </button>
-            <button title={ComUtils.tr('new_project')} onclick={newPopup}>
-                <img class='w-6 h-6' src={newIcon} alt="newIcon" />
-            </button>
+        <div class="sticky top-0 z-20 bg-[#181818] flex justify-between items-center gap-3 py-4">
+            <input value={searchWords()} onchange={e=>loadData(e.target.value.trim())} type="text" class="bg-[#0a0a0a] text-sm rounded-md" placeholder={ComUtils.tr('search_scripts_input')}/>
+            <div class="flex gap-2 items-center">
+                <button title={ComUtils.tr('refresh') + ' ' + ComUtils.tr('project_type_content')} onclick={refreshProject}>
+                    <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
+                </button>
+                <button title={ComUtils.tr('import')} onclick={importProject}>
+                    <img class='w-6 h-6' src={importIcon} alt="importIcon" />
+                </button>
+                <button title={ComUtils.tr('new_project')} onclick={newPopup}>
+                    <img class='w-6 h-6' src={newIcon} alt="newIcon" />
+                </button>
+            </div>
         </div>
         <table class="table w-full text-center">
             <thead class="bg-[#181818] sticky top-14 z-10">

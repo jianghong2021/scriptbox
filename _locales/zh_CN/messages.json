@@ -346,5 +346,8 @@
     },
     "manual_refresh_scripts":{
         "message":"手动刷新脚本"
+    },
+    "search_scripts_input":{
+        "message":"搜索脚本"
     }
 }

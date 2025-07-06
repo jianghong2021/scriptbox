@@ -29,7 +29,7 @@
     "name": {
         "message": "Name"
     },
-    "type":{
+    "type": {
         "message": "Type"
     },
     "matches": {
@@ -215,8 +215,8 @@
     "run": {
         "message": "Run"
     },
-    "how_to_use":{
-        "message":"How to use?"
+    "how_to_use": {
+        "message": "How to use?"
     },
     "options": {
         "message": "Options"
@@ -272,16 +272,16 @@
     "project_type_sidePanel": {
         "message": "Side Panel"
     },
-    "create_project_tips":{
+    "create_project_tips": {
         "message": "Create a new project"
     },
     "manage_project": {
         "message": "Manage project"
     },
-    "version_format_error":{
+    "version_format_error": {
         "message": "Version format error, should be x.x.x"
     },
-    "args_error":{
+    "args_error": {
         "message": "Arguments error"
     },
     "backup_onedrive": {
@@ -290,61 +290,64 @@
     "backup_googledrive": {
         "message": "Backup on GoogleDrive"
     },
-    "cancel_auth":{
+    "cancel_auth": {
         "message": "Cancel authorization"
     },
-    "cancel_auth_fail":{
+    "cancel_auth_fail": {
         "message": "Cancel authorization failed"
     },
-    "popup_ok":{
+    "popup_ok": {
         "message": "Ok"
     },
-    "need_dev_mode_desc":{
+    "need_dev_mode_desc": {
         "message": "Enable after, please disable this extension first and enable it again to reload the extension"
     },
-    "backup_aliyundrive":{
+    "backup_aliyundrive": {
         "message": "Backup on AliyunpanDrive"
     },
-    "system_error":{
+    "system_error": {
         "message": "System error"
     },
-    "side_panel_run_error":{
+    "side_panel_run_error": {
         "message": "The sidebar failed to run, the current browser may not support it!"
     },
-    "project_type_editorPlugin":{
+    "project_type_editorPlugin": {
         "message": "Editor Plugin"
     },
-    "get_more_scripts":{
+    "get_more_scripts": {
         "message": "获取更多脚本"
     },
-    "auto_update_scripts":{
+    "auto_update_scripts": {
         "message": "Automatically update scripts"
     },
-    "auto_update_scripts_desc":{
+    "auto_update_scripts_desc": {
         "message": "Automatically update the script. If the script update does not work, please manually refresh it"
     },
-    "parse_source_error":{
+    "parse_source_error": {
         "message": "Parse script source code failed"
     },
-    "programming_type":{
+    "programming_type": {
         "message": "Programming type"
     },
-    "programmingType":{
+    "programmingType": {
         "message": "Programming type"
     },
-    "programming_type_text":{
+    "programming_type_text": {
         "message": "Text"
     },
-    "programming_type_blockly":{
+    "programming_type_blockly": {
         "message": "Blockly"
     },
-    "programming_type_both":{
+    "programming_type_both": {
         "message": "Text + Blockly"
     },
-    "tutorials_and_scripts":{
-        "message":"Tutorials and Scripts"
+    "tutorials_and_scripts": {
+        "message": "Tutorials and Scripts"
     },
-     "manual_refresh_scripts":{
-        "message":"Manual refresh scripts"
+    "manual_refresh_scripts": {
+        "message": "Manual refresh scripts"
+    },
+    "search_scripts_input": {
+        "message": "Search Scripts"
     }
 }

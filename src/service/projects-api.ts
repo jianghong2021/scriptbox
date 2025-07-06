@@ -2,10 +2,13 @@ import { CacheUtils } from "@/utils/cache"
 import { v4 as uuidv4 } from 'uuid';
 const LOCAL_CACHE_KEY = 'sd-projects'
 export class ProjectService {
-    static async list(): Promise<ProjectItem[]> {
-        const temp = await CacheUtils.get(LOCAL_CACHE_KEY)
+    static async list(kw?: string): Promise<ProjectItem[]> {
+        const temp: ProjectItem[] = await CacheUtils.get(LOCAL_CACHE_KEY)
         if (temp) {
-            return temp
+            if (!kw) {
+                return temp
+            }
+            return temp.filter(p => p.name?.includes(kw) || p.description?.includes(kw) || p.author?.includes(kw))
         } else {
             return []
         }
