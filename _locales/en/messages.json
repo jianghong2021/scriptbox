@@ -349,5 +349,17 @@
     },
     "search_scripts_input": {
         "message": "Search Scripts"
+    },
+     "lib_requires":{
+        "message":"Dependent libraries"
+    },
+     "url_exclude": {
+        "message": "Excluded URLs"
+    },
+    "url_include": {
+        "message": "Included URLs"
+    },
+     "form_list_placeholder":{
+        "message":"Enter key for line breaks, one data line per line"
     }
 }

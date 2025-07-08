@@ -10,7 +10,8 @@ describe('userscript', () => {
             id: '',
             name: '',
             type: 'content',
-            programmingType:'blockly',
+            description: '',
+            programmingType: 'blockly',
             requires: [],
             matches: [],
             code: 'console.log(1)',
@@ -20,7 +21,9 @@ describe('userscript', () => {
             version: '',
             enabled: false,
             useDog: false,
-            templates: {}
+            templates: {},
+            exclude: [],
+            include: []
         }
         const code = await worker.getCode(script)
         expect(code).toBe('console.log(1)')

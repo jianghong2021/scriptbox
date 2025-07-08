@@ -20,11 +20,12 @@ interface ProjectItem {
     requires: string[]
     description: string
     matches: string[]
+    exclude?: string[]
+    include?: string[]
     code: string
     source: string
     url?: string
     installTime: number
-    description?: string
     updateTime?: number
     author: string
     version: string
@@ -38,4 +39,7 @@ interface ProjectItem {
     useDog: boolean
     templates: { [key: string]: string }
     window?: ProjectItemWindow
+    error?: string
+    lastTime?: number
+    retryCount?: number
 }

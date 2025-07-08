@@ -1,54 +1,46 @@
-import { CacheUtils } from "@/utils/cache"
 import { v4 as uuidv4 } from 'uuid';
-const LOCAL_CACHE_KEY = 'sd-projects'
+import { db } from "./db";
+
 export class ProjectService {
-    static async list(kw?: string): Promise<ProjectItem[]> {
-        const temp: ProjectItem[] = await CacheUtils.get(LOCAL_CACHE_KEY)
-        if (temp) {
-            if (!kw) {
-                return temp
-            }
-            return temp.filter(p => p.name?.includes(kw) || p.description?.includes(kw) || p.author?.includes(kw))
-        } else {
-            return []
-        }
+    static async list(kw?: string) {
+        const temp: ProjectItem[] = await db.projects
+            .filter(p => p.name.includes(kw || '') || p.description?.includes(kw || '') || p.author?.includes(kw || ''))
+            .toArray();
+        return temp
     }
 
     static getId() {
         return uuidv4()
     }
 
-    static async one(id: string): Promise<ProjectItem | undefined> {
-        const temp = await ProjectService.list()
-        return temp.find(item => item.id == id)
+    static async one(id: string){
+        return await db.projects.get(id)
     }
 
     static async save(data: ProjectItem) {
-        const temp = await ProjectService.list()
-        const index = temp.findIndex(item => item.id === data.id)
-        if (index > -1) {
-            temp.splice(index, 1, data)
+        const temp = await db.projects.get(data.id);
+        if (temp) {
+            await db.projects.update(data.id, {
+                ...data
+            })
         } else {
-            temp.push(data)
+            await db.projects.add(data)
         }
-        await CacheUtils.set(LOCAL_CACHE_KEY, temp, -1)
     }
 
     static async saveAll(data: ProjectItem[]) {
-        await CacheUtils.set(LOCAL_CACHE_KEY, [...data], -1)
+        data.forEach(p => {
+            this.save(p)
+        })
     }
 
     static async remove(id: string) {
-        const temp = await this.list()
-        const index = temp.findIndex(item => item.id === id)
-        if (index > -1) {
-            temp.splice(index, 1)
-            await this.saveAll(temp)
-        }
+        await db.projects.delete(id);
     }
 
-    static async plugins(id: string) {
-        const temp = await this.list()
-        return temp.filter(item => item.enabled && item.type === 'editorPlugin' && item.id !== id)
+    static async plugins(_id: string) {
+        return db.projects.filter(p => {
+            return p.type === 'editorPlugin' && p.enabled
+        }).toArray()
     }
 }

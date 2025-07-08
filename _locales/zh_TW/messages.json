@@ -29,7 +29,7 @@
     "name": {
         "message": "名稱"
     },
-    "type":{
+    "type": {
         "message": "類型"
     },
     "matches": {
@@ -126,7 +126,7 @@
         "message": "顯示運行圖標"
     },
     "use_gm": {
-        "message": "使用GM模塊(篡改猴，暴力猴)"
+        "message": "使用GM模塊(油猴)"
     },
     "use_dog": {
         "message": "使用腳本狗模塊"
@@ -215,8 +215,8 @@
     "run": {
         "message": "運行"
     },
-    "how_to_use":{
-        "message":"如何使用？"
+    "how_to_use": {
+        "message": "如何使用？"
     },
     "options": {
         "message": "選項"
@@ -272,16 +272,16 @@
     "project_type_sidePanel": {
         "message": "側邊欄"
     },
-    "create_project_tips":{
+    "create_project_tips": {
         "message": "創建一個新項目"
     },
     "manage_project": {
         "message": "管理項目"
     },
-    "version_format_error":{
+    "version_format_error": {
         "message": "版本格式錯誤,應為x.x.x"
     },
-    "args_error":{
+    "args_error": {
         "message": "參數錯誤"
     },
     "backup_onedrive": {
@@ -290,64 +290,76 @@
     "backup_googledrive": {
         "message": "GoogleDrive備份"
     },
-    "cancel_auth":{
+    "cancel_auth": {
         "message": "取消授權"
     },
-    "cancel_auth_fail":{
+    "cancel_auth_fail": {
         "message": "取消授權失敗"
     },
-    "popup_ok":{
+    "popup_ok": {
         "message": "確定"
     },
-    "need_dev_mode_desc":{
+    "need_dev_mode_desc": {
         "message": "開啟後，請禁用此扩展再啟用，以重新載入扩展"
     },
-    "backup_aliyundrive":{
+    "backup_aliyundrive": {
         "message": "阿里雲備份"
     },
-    "system_error":{
+    "system_error": {
         "message": "系統錯誤"
     },
-    "side_panel_run_error":{
+    "side_panel_run_error": {
         "message": "側邊欄運行失敗，當前瀏覽器可能不支持！"
     },
-    "project_type_editorPlugin":{
+    "project_type_editorPlugin": {
         "message": "編輯器插件"
     },
-    "get_more_scripts":{
+    "get_more_scripts": {
         "message": "獲取更多腳本"
     },
-    "auto_update_scripts":{
+    "auto_update_scripts": {
         "message": "自動更新腳本"
     },
-    "auto_update_scripts_desc":{
+    "auto_update_scripts_desc": {
         "message": "自動更新腳本，腳本更新後如果沒作用，請手動重繪"
     },
-    "parse_source_error":{
+    "parse_source_error": {
         "message": "解析源碼失敗"
     },
-    "programming_type":{
+    "programming_type": {
         "message": "編程類型"
     },
-    "programmingType":{
+    "programmingType": {
         "message": "編程類型"
     },
-    "programming_type_text":{
+    "programming_type_text": {
         "message": "文本編程"
     },
-    "programming_type_blockly":{
+    "programming_type_blockly": {
         "message": "可視化編程"
     },
-    "programming_type_both":{
+    "programming_type_both": {
         "message": "文本+可視化編程"
     },
-    "tutorials_and_scripts":{
-        "message":"教程與腳本"
+    "tutorials_and_scripts": {
+        "message": "教程與腳本"
     },
-     "manual_refresh_scripts":{
-        "message":"手動重繪腳本"
+    "manual_refresh_scripts": {
+        "message": "手動重繪腳本"
     },
-    "search_scripts_input":{
-        "message":"蒐索腳本"
+    "search_scripts_input": {
+        "message": "蒐索腳本"
+    },
+    "lib_requires": {
+        "message": "依賴的庫"
+    },
+    "url_exclude": {
+        "message": "排除的網址"
+    },
+    "url_include": {
+        "message": "包含的網址"
+    },
+    "form_list_placeholder": {
+        "message": "回車鍵換行，一行一條數據"
     }
 }

@@ -5,12 +5,14 @@ import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
 import JSZip from "jszip"
 import { getResourceSuffix } from "./com"
+import { LibrarieService } from "@/service/libraries-api"
 
 export class UserScriptWorker {
     static GM_CACHE_PREFIX = 'gm-'
     bgWorker: ChromeWorker
     static MAIN_SCRIPT_PREFIX = 'script-dog-'
     static GLOBAL_FUNC_PREFIX = 'SD_'
+    static MAX_RETRY = 3
     constructor(w: ChromeWorker) {
         this.bgWorker = w
         this.initEvents()
@@ -85,7 +87,35 @@ export class UserScriptWorker {
             module.push(gmCode)
             module.push(`GM.info = ${JSON.stringify(info)};`)
         }
-        const coreCode = `${module.join(';')}\n${script.code}\n typeof main === 'function' && main();`
+        // 处理依赖库
+        const requires = script.requires || [];
+        const libs: string[] = []
+        for (const lib of requires) {
+            let libObj = await LibrarieService.one(lib);
+            if (libObj) {
+                //有缓存
+                libs.push(libObj.code)
+                continue
+            }
+           
+            const libCode = await ComUtils.fetchWithTimeout(lib, {
+                method: 'GET',
+            }, 6000)
+                .then(res => res.text()).catch(e=>console.log(e))
+            if (!libCode) {
+                script.error = 'fetch lib err:' + lib;
+                throw Error(script.error);
+            }
+            //缓存
+            LibrarieService.save({
+                id: ProjectService.getId(),
+                url: lib,
+                code: libCode,
+            })
+            libs.push(libCode)
+        }
+
+        const coreCode = `${module.join(';')}\n${libs.join('\n')}\n${script.code}\n typeof main === 'function' && main();`
         return `(function(){\n${coreCode}\n})();`
 
     }
@@ -100,27 +130,39 @@ export class UserScriptWorker {
                 throw new Error('need developer mode')
             }
             const scripts = await ProjectService.list()
-            const scriptsTemp = await chrome.userScripts.getScripts()
 
             //取消注册的脚本
-            await chrome.userScripts.unregister({
-                ids: scriptsTemp.map(i => i.id)
-            })
+            await chrome.userScripts.unregister()
 
             const tempScripts = scripts.filter(s => s.enabled && s.code.trim() && s.type === 'content')
 
-            const validScripts = []
+            const validScripts: chrome.userScripts.RegisteredUserScript[] = []
             for (const s of tempScripts) {
+                const code = await this.getCode(s).catch((e: Error) => e);
+                s.lastTime = Date.now()
+                if (typeof code !== 'string') {
+                    // 生成代码失败
+                    s.error = code.message;
+                    ProjectService.save(s);
+                    console.log(code.message)
+                    continue
+                }else{
+                    s.error = undefined
+                    ProjectService.save(s)
+                }
                 validScripts.push({
                     id: s.id,
                     matches: s.matches,
+                    includeGlobs: s.include,
+                    excludeMatches: s.exclude,
                     runAt: s.runAt,
                     js: [
                         {
-                            code: await this.getCode(s)
+                            code
                         }
                     ]
-                })
+                });
+                
             }
             // 注册脚本
             chrome.userScripts.register(validScripts)

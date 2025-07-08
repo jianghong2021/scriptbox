@@ -29,7 +29,7 @@
     "name": {
         "message": "名称"
     },
-    "type":{
+    "type": {
         "message": "类型"
     },
     "matches": {
@@ -126,7 +126,7 @@
         "message": "显示运行图标"
     },
     "use_gm": {
-        "message": "使用GM模块(篡改猴,暴力猴)"
+        "message": "使用GM模块(油猴)"
     },
     "use_dog": {
         "message": "使用脚本狗模块"
@@ -272,16 +272,16 @@
     "project_type_sidePanel": {
         "message": "侧边栏"
     },
-    "create_project_tips":{
+    "create_project_tips": {
         "message": "创建一个新项目"
     },
     "manage_project": {
         "message": "管理项目"
     },
-    "version_format_error":{
+    "version_format_error": {
         "message": "版本格式错误,应为x.x.x"
     },
-    "args_error":{
+    "args_error": {
         "message": "参数错误"
     },
     "backup_onedrive": {
@@ -290,64 +290,76 @@
     "backup_googledrive": {
         "message": "GoogleDrive备份"
     },
-    "cancel_auth":{
+    "cancel_auth": {
         "message": "取消授权"
     },
-    "cancel_auth_fail":{
+    "cancel_auth_fail": {
         "message": "取消授权失败"
     },
-    "popup_ok":{
+    "popup_ok": {
         "message": "确定"
     },
-    "need_dev_mode_desc":{
+    "need_dev_mode_desc": {
         "message": "开启后，请禁用此扩展再启用，以重新加载扩展"
     },
-    "backup_aliyundrive":{
+    "backup_aliyundrive": {
         "message": "阿里云盘备份"
     },
-    "system_error":{
+    "system_error": {
         "message": "系统错误"
     },
-    "side_panel_run_error":{
+    "side_panel_run_error": {
         "message": "侧边栏运行失败，当前浏览器可能不支持！"
     },
-    "project_type_editorPlugin":{
+    "project_type_editorPlugin": {
         "message": "编辑器插件"
     },
-    "get_more_scripts":{
+    "get_more_scripts": {
         "message": "获取更多脚本"
     },
-    "auto_update_scripts":{
+    "auto_update_scripts": {
         "message": "自动更新脚本"
     },
-    "auto_update_scripts_desc":{
+    "auto_update_scripts_desc": {
         "message": "自动更新脚本，脚本更新后如果没作用，请手动刷新"
     },
-    "parse_source_error":{
+    "parse_source_error": {
         "message": "解析脚本源码失败"
     },
-    "programming_type":{
+    "programming_type": {
         "message": "编程类型"
     },
-    "programmingType":{
+    "programmingType": {
         "message": "编程类型"
     },
-    "programming_type_text":{
+    "programming_type_text": {
         "message": "文本编程"
     },
-    "programming_type_blockly":{
+    "programming_type_blockly": {
         "message": "可视化编程"
     },
-    "programming_type_both":{
+    "programming_type_both": {
         "message": "文本+可视化编程"
     },
-    "tutorials_and_scripts":{
-        "message":"教程与脚本"
+    "tutorials_and_scripts": {
+        "message": "教程与脚本"
     },
-    "manual_refresh_scripts":{
-        "message":"手动刷新脚本"
+    "manual_refresh_scripts": {
+        "message": "手动刷新脚本"
     },
-    "search_scripts_input":{
-        "message":"搜索脚本"
+    "search_scripts_input": {
+        "message": "搜索脚本"
+    },
+    "lib_requires": {
+        "message": "依赖的库"
+    },
+    "url_exclude": {
+        "message": "排除的网址"
+    },
+    "url_include": {
+        "message": "包含的网址"
+    },
+    "form_list_placeholder":{
+        "message":"回车键换行，一行一条数据"
     }
 }

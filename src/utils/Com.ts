@@ -156,4 +156,16 @@ export namespace ComUtils {
             a.remove();
         }
     }
+
+    export async function fetchWithTimeout(url: string, options?: RequestInit, timeout = 5000) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeout);
+        const res = await fetch(url, {
+            ...options,
+            signal: controller.signal
+        });
+        clearTimeout(id)
+        return res
+    }
+
 }

@@ -39,7 +39,7 @@ export default function () {
     const [isImporting, setIsImporting] = createSignal(false)
     const [loading, setLoading] = createSignal(false)
 
-    const [searchWords,setSearchWords] = createSignal('')
+    const [searchWords, setSearchWords] = createSignal('')
 
     const [form, setForm] = createSignal<ProjectItem>({
         id: '',
@@ -48,6 +48,8 @@ export default function () {
         programmingType: 'blockly',
         description: "",
         matches: ['*://*/*'],
+        exclude: [],
+        include: [],
         code: TextEditorConfig.getEmptyTemplate(),
         installTime: Date.now(),
         author: "script dog",
@@ -85,7 +87,7 @@ export default function () {
         setWindowInfo(obj)
     }
 
-    const loadData = async (kw='') => {
+    const loadData = async (kw = '') => {
         setSearchWords(kw)
         const data = await ProjectService.list(searchWords())
         setProjects(data)
@@ -99,6 +101,8 @@ export default function () {
             programmingType: 'blockly',
             description: "",
             matches: ['*://*/*'],
+            exclude: [],
+            include: [],
             code: TextEditorConfig.getEmptyTemplate(),
             source: "",
             installTime: Date.now(),
@@ -239,6 +243,8 @@ export default function () {
             type: 'content',
             programmingType: 'text',
             matches: meta.match?.split(',') || [],
+            exclude: meta.exclude?.split(',') || [],
+            include: meta.include?.split(',') || [],
             description: meta.description,
             code: txt,
             installTime: Date.now(),
@@ -252,8 +258,9 @@ export default function () {
             runAt: (meta['run-at'] || 'document_idle').replace('-', '_') as ScriptRunAt,
             templates: {},
             source: "",
-            requires: []
+            requires: meta.require?.split(',') || []
         }
+
         setIsImporting(true)
         editPopup(data)
     }
@@ -345,7 +352,7 @@ export default function () {
     return <div class="px-5 pb-5">
         {loadingBlock}
         <div class="sticky top-0 z-20 bg-[#181818] flex justify-between items-center gap-3 py-4">
-            <input value={searchWords()} onchange={e=>loadData(e.target.value.trim())} type="text" class="bg-[#0a0a0a] text-sm rounded-md" placeholder={ComUtils.tr('search_scripts_input')}/>
+            <input value={searchWords()} onchange={e => loadData(e.target.value.trim())} type="text" class="bg-[#0a0a0a] text-sm rounded-md" placeholder={ComUtils.tr('search_scripts_input')} />
             <div class="flex gap-2 items-center">
                 <button title={ComUtils.tr('refresh') + ' ' + ComUtils.tr('project_type_content')} onclick={refreshProject}>
                     <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
@@ -541,7 +548,19 @@ export default function () {
                                 <p class="text-[#999]">
                                     {ComUtils.tr('matches')}
                                 </p>
-                                <textarea class="w-full" rows={3} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} />
+                                <textarea class="w-full" rows={3} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('url_exclude')}
+                                </p>
+                                <textarea class="w-full" rows={3} value={form().exclude?.join('\n')||''} onchange={(e) => setFormValue('exclude', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
+                            </div>
+                            <div>
+                                <p class="text-[#999]">
+                                    {ComUtils.tr('url_include')}
+                                </p>
+                                <textarea class="w-full" rows={3} value={form().include?.join('\n')||''} onchange={(e) => setFormValue('include', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
                             </div>
                             <div>
                                 <p class="text-[#999]">
@@ -565,6 +584,12 @@ export default function () {
                         {ComUtils.tr('project_description')}
                     </p>
                     <textarea class="w-full" rows={2} value={form().description || '-'} onchange={(e) => setFormValue('description', e.target.value)} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
+                        {ComUtils.tr('lib_requires')}
+                    </p>
+                    <textarea class="w-full" rows={3} value={form().requires.join('\n')} onchange={(e) => setFormValue('requires', e.target.value.split('\n'))} placeholder={'https://cdn.xx.com/a.js '+ComUtils.tr('form_list_placeholder')}/>
                 </div>
                 <div>
                     <p class="text-[#999]">
