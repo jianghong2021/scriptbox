@@ -361,5 +361,8 @@
     },
     "form_list_placeholder":{
         "message":"回车键换行，一行一条数据"
+    },
+    "error":{
+        "message":"错误"
     }
 }

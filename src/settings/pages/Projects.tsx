@@ -16,7 +16,6 @@ import '@/assets/css/st-project.css'
 const refreshtIcon = ComUtils.getResourceUrl('/icons/refresh.svg')
 const delIcon = ComUtils.getResourceUrl('/icons/delete.svg')
 const editIcon = ComUtils.getResourceUrl('/icons/edit.svg')
-const blocklyIcon = ComUtils.getResourceUrl('/icons/blockly_36.png')
 const newIcon = ComUtils.getResourceUrl('/icons/new.svg')
 const disabledIcon = ComUtils.getResourceUrl('/icons/disabled.svg')
 const enabledIcon = ComUtils.getResourceUrl('/icons/enabled.svg')
@@ -25,7 +24,10 @@ const downloadIcon = ComUtils.getResourceUrl('/icons/ic-download.svg')
 const importIcon = ComUtils.getResourceUrl('/icons/import.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
-const Fields = ['name', 'type', 'programmingType', 'author', 'size', 'version', 'enabled', 'installTime', 'updateTime', '']
+const errorIcon = ComUtils.getResourceUrl('/icons/error.svg')
+const codeIcon = ComUtils.getResourceUrl('/icons/code.svg')
+
+const Fields = ['name', 'type', 'programmingType', 'author', 'size', 'error', 'version', 'enabled', 'installTime', 'updateTime', '']
 
 const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
@@ -187,12 +189,13 @@ export default function () {
         } else {
             data.window = undefined
         }
+        data.error = undefined
         const encoder = new TextEncoder()
         data.size = encoder.encode(data.code + data.source).length
         setLoading(true)
         try {
             setProjects(ar)
-            await ProjectService.saveAll(ar)
+            await ProjectService.save(data)
             Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
@@ -325,15 +328,19 @@ export default function () {
     }
 
     const refreshProject = () => {
+        setLoading(true)
         ComUtils.callChromeMethod('updateScripts', {}).then(() => {
             MessageBox.success(ComUtils.tr('refresh_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('refresh_fail'))
+        }).finally(()=>{
+            setLoading(false)
         })
     }
 
     const toggleEnabled = (item: ProjectItem) => {
         item.enabled = !item.enabled
+        item.error = undefined
         saveTemplate(item)
     }
 
@@ -409,15 +416,24 @@ export default function () {
                                         <Match when={key == 'type'}>
                                             {ComUtils.tr('project_type_' + (getValue(item, key) || 'content'))}
                                         </Match>
+                                        <Match when={key == 'error'}>
+                                            <p class=" text-center" title={getValue(item, key)}>
+                                                <Show when={getValue(item, key)} fallback="-">
+                                                    <img class="size-5 inline-block" src={errorIcon} alt="err" />
+                                                </Show>
+                                            </p>
+                                        </Match>
                                         <Match when={key == 'programmingType'}>
                                             {ComUtils.tr('programming_type_' + (getValue(item, key) || 'blockly'))}
                                         </Match>
                                         <Match when={key == 'enabled'}>
-                                            <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
-                                                <MyButton loading={loading} onclick={() => toggleEnabled(item)}>
-                                                    <img class="w-6 h-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
-                                                </MyButton>
-                                            </Show>
+                                            <p class=" text-center">
+                                                <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
+                                                    <MyButton loading={loading} onclick={() => toggleEnabled(item)}>
+                                                        <img class="size-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+                                                    </MyButton>
+                                                </Show>
+                                            </p>
                                         </Match>
                                     </Switch>
 
@@ -428,18 +444,16 @@ export default function () {
                                     <button title={ComUtils.tr('delete')} onclick={() => showDelete(item)}>
                                         <img class="w-5 h-5" src={delIcon} alt="delete" />
                                     </button>
-                                    <Show when={item?.external !== true}>
-                                        <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
-                                            <img class="w-5 h-5" src={editIcon} alt="editIcon" />
-                                        </button>
-                                    </Show>
+                                    <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
+                                        <img class="w-5 h-5" src={editIcon} alt="editIcon" />
+                                    </button>
                                     <Show when={item.programmingType !== 'text'}>
                                         <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
                                             <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                         </button>
                                     </Show>
-                                    <button title={ComUtils.tr('blockly')} onclick={() => goEditor(item)}>
-                                        <img class="w-5 h-5" src={blocklyIcon} alt="blocklyIcon" />
+                                    <button title={ComUtils.tr('code')} onclick={() => goEditor(item)}>
+                                        <img class="w-5 h-5" src={codeIcon} alt="codeIcon" />
                                     </button>
                                     <Show when={item.type && (item.type === 'window' || item.type === 'sidePanel')}>
                                         <button title={ComUtils.tr('run')} onclick={() => runScript(item)}>
@@ -548,19 +562,19 @@ export default function () {
                                 <p class="text-[#999]">
                                     {ComUtils.tr('matches')}
                                 </p>
-                                <textarea class="w-full" rows={3} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
+                                <textarea class="w-full" rows={3} value={form().matches.join('\n')} onchange={(e) => setFormValue('matches', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* ' + ComUtils.tr('form_list_placeholder')} />
                             </div>
                             <div>
                                 <p class="text-[#999]">
                                     {ComUtils.tr('url_exclude')}
                                 </p>
-                                <textarea class="w-full" rows={3} value={form().exclude?.join('\n')||''} onchange={(e) => setFormValue('exclude', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
+                                <textarea class="w-full" rows={3} value={form().exclude?.join('\n') || ''} onchange={(e) => setFormValue('exclude', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* ' + ComUtils.tr('form_list_placeholder')} />
                             </div>
                             <div>
                                 <p class="text-[#999]">
                                     {ComUtils.tr('url_include')}
                                 </p>
-                                <textarea class="w-full" rows={3} value={form().include?.join('\n')||''} onchange={(e) => setFormValue('include', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* '+ComUtils.tr('form_list_placeholder')}/>
+                                <textarea class="w-full" rows={3} value={form().include?.join('\n') || ''} onchange={(e) => setFormValue('include', e.target.value.split('\n'))} placeholder={'*://*.xxx.com/* ' + ComUtils.tr('form_list_placeholder')} />
                             </div>
                             <div>
                                 <p class="text-[#999]">
@@ -589,7 +603,7 @@ export default function () {
                     <p class="text-[#999]">
                         {ComUtils.tr('lib_requires')}
                     </p>
-                    <textarea class="w-full" rows={3} value={form().requires.join('\n')} onchange={(e) => setFormValue('requires', e.target.value.split('\n'))} placeholder={'https://cdn.xx.com/a.js '+ComUtils.tr('form_list_placeholder')}/>
+                    <textarea class="w-full" rows={3} value={form().requires?.join('\n') || ''} onchange={(e) => setFormValue('requires', e.target.value.split('\n'))} placeholder={'https://cdn.xx.com/a.js ' + ComUtils.tr('form_list_placeholder')} />
                 </div>
                 <div>
                     <p class="text-[#999]">

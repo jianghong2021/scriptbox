@@ -361,5 +361,8 @@
     },
     "form_list_placeholder": {
         "message": "回車鍵換行，一行一條數據"
+    },
+    "error":{
+        "message":"錯誤"
     }
 }

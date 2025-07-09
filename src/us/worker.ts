@@ -103,7 +103,7 @@ export class UserScriptWorker {
             }, 6000)
                 .then(res => res.text()).catch(e=>console.log(e))
             if (!libCode) {
-                script.error = 'fetch lib err:' + lib;
+                script.error = 'fetch error: ' + lib;
                 throw Error(script.error);
             }
             //缓存

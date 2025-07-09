@@ -37,7 +37,7 @@ export default function () {
             </p>
         </div>
         <div class="flex justify-end items-center gap-4">
-            <a class="text-[#42A5F5] underline" href="https://jianghong2021.github.io/script-dog-doc/" target="_blank" rel="noopener noreferrer">
+            <a class="text-[#42A5F5] underline" href="https://doc.scriptbox.space" target="_blank" rel="noopener noreferrer">
                 {ComUtils.tr('tutorials_and_scripts')}
             </a>
         </div>

@@ -24,6 +24,7 @@ export class ProjectService {
                 ...data
             })
         } else {
+            console.log('new data')
             await db.projects.add(data)
         }
     }

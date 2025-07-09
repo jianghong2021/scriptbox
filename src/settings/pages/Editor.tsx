@@ -21,12 +21,14 @@ const textIcon = ComUtils.getResourceUrl('/icons/obj.svg')
 const saveIcon = ComUtils.getResourceUrl('/icons/save.svg')
 const saveAsIcon = ComUtils.getResourceUrl('/icons/save-as.svg')
 const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
+const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
+
 export default function () {
     let iframe: any
     const [query] = useSearchParams()
     const [source, setSource] = createSignal<ProjectItem>()
     const [editorType, setEditorType] = createSignal<EditorType>(EditorType.Blockly)
-
+    const [loading, setLoading] = createSignal(false)
 
     const changeEditor = async (t: EditorType) => {
         if (editorType() === t) {
@@ -82,10 +84,13 @@ export default function () {
     }
 
     const refreshProject = () => {
+        setLoading(true)
         ComUtils.callChromeMethod('updateScripts', {}).then(() => {
             MessageBox.success(ComUtils.tr('refresh_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('refresh_fail'))
+        }).finally(()=>{
+            setLoading(false)
         })
     }
 
@@ -193,7 +198,12 @@ export default function () {
         setTitle('')
         clearEditor()
     })
+
+    const loadingBlock = <div class=" fixed left-0 top-0 z-[9999] backdrop:blur bg-[rgba(0,0,0,0.4)] w-full h-full flex items-center justify-center" style={{ 'display': loading() ? 'flex' : 'none' }}>
+        <img class="w-16 h-16" src={loadingIcon} alt="loading" />
+    </div>
     return <div class='w-full h-full relative overflow-hidden'>
+        {loadingBlock}
         <div class="toolbar absolute z-[999] top-0 right-0 flex items-center justify-end gap-2 p-2">
             <Show when={source() && source()?.type && source()?.type === 'content'}>
                 <button title={ComUtils.tr('refresh')} onclick={refreshProject}>
