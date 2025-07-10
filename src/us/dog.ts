@@ -115,6 +115,27 @@ export function notification(text: string, title?: string, image?: string, _oncl
     return callChromeMethod<string>('notification', { text, title, image })
 }
 
+//css
+export function addStyle(css: string) {
+    window.postMessage({
+        type: 'sript-box-addStyle',
+        data: css
+    })
+}
+
+//html tag|跨csp，可以注入外链js
+export function addElement(tag: string, attributes: any) {
+    window.postMessage({
+        type: 'sript-box-addElement',
+        data: { tag, attributes }
+    })
+}
+
+//tabs
+export function openInTab(url: string, _options: any) {
+    return callChromeMethod<string>('openInTab', { url })
+}
+
 
 export const GlobalMap: { [key: string]: any } = {}
 

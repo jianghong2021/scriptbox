@@ -7,12 +7,15 @@ import JSZip from "jszip"
 import { getResourceSuffix } from "./com"
 import { LibrarieService } from "@/service/libraries-api"
 
+const MENUS_PREFIX = 'menu'
+
 export class UserScriptWorker {
     static GM_CACHE_PREFIX = 'gm-'
     bgWorker: ChromeWorker
     static MAIN_SCRIPT_PREFIX = 'script-dog-'
     static GLOBAL_FUNC_PREFIX = 'SD_'
     static MAX_RETRY = 3
+    private subscriptMap: string[] = []
     constructor(w: ChromeWorker) {
         this.bgWorker = w
         this.initEvents()
@@ -32,6 +35,17 @@ export class UserScriptWorker {
             }
             return true
         })
+
+        //右键菜单
+        chrome.contextMenus.onClicked.addListener((info) => {
+            const id = String(info.menuItemId);
+            if (this.subscriptMap.includes(id)) {
+                ComUtils.sendMessageForTabs({
+                    type: id,
+                    data: undefined
+                })
+            }
+        });
     }
 
     getChromeResponse(state: boolean, data: any, message?: any) {
@@ -82,10 +96,11 @@ export class UserScriptWorker {
         }
 
         if (script.useGM) {
-            const gm = ComUtils.getResourceUrl('/scripts/gm.js')
-            const gmCode = await fetch(gm).then(res => res.text())
+            const gm = ComUtils.getResourceUrl('/scripts/gm.js');
+            const gmCode = await fetch(gm).then(res => res.text());
             module.push(gmCode)
-            module.push(`GM.info = ${JSON.stringify(info)};`)
+            module.push(`GM.info = ${JSON.stringify(info)};`);
+            module.push('GM.compatibleGM_x();')
         }
         // 处理依赖库
         const requires = script.requires || [];
@@ -97,11 +112,11 @@ export class UserScriptWorker {
                 libs.push(libObj.code)
                 continue
             }
-           
+
             const libCode = await ComUtils.fetchWithTimeout(lib, {
                 method: 'GET',
             }, 6000)
-                .then(res => res.text()).catch(e=>console.log(e))
+                .then(res => res.text()).catch(e => console.log(e))
             if (!libCode) {
                 script.error = 'fetch error: ' + lib;
                 throw Error(script.error);
@@ -146,7 +161,7 @@ export class UserScriptWorker {
                     ProjectService.save(s);
                     console.log(code.message)
                     continue
-                }else{
+                } else {
                     s.error = undefined
                     ProjectService.save(s)
                 }
@@ -162,7 +177,7 @@ export class UserScriptWorker {
                         }
                     ]
                 });
-                
+
             }
             // 注册脚本
             chrome.userScripts.register(validScripts)
@@ -221,8 +236,33 @@ export class UserScriptWorker {
         return this.getChromeResponse(true, undefined)
     }
 
-    async _registerMenuCommand(_message: ChromeMessage) {
-        return this.getChromeResponse(false, undefined, 'not support')
+    async _registerMenuCommand(message: ChromeMessage) {
+        const { cid, caption } = message.data
+        const id = MENUS_PREFIX + '_' + cid;
+        chrome.contextMenus.create({
+            parentId: 'scriptBox',
+            id,
+            title: caption
+        })
+        this.subscriptMap.push(id);
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _unregisterMenuCommand(message: ChromeMessage) {
+        const id = MENUS_PREFIX + '_' + message.data;
+
+        chrome.contextMenus.remove(id);
+        const index = this.subscriptMap.findIndex(s => s === id);
+        this.subscriptMap.splice(index, 1);
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _clearMenus() {
+        for (const id of this.subscriptMap) {
+            chrome.contextMenus.remove(id);
+        }
+        this.subscriptMap = []
+        return this.getChromeResponse(true, undefined)
     }
 
     async _setClipboard(message: ChromeMessage) {
@@ -349,5 +389,19 @@ export class UserScriptWorker {
         } catch (error: any) {
             return this.getChromeResponse(false, undefined, error.message)
         }
+    }
+
+    async _addStyle(message: ChromeMessage) {
+        const tabId = await ComUtils.getActiveTable();
+        if (!tabId) {
+            return this.getChromeResponse(false, undefined, 'add err')
+        }
+        await chrome.scripting.insertCSS({
+            css: message.data,
+            target: {
+                tabId
+            }
+        })
+        this.getChromeResponse(true, undefined)
     }
 }

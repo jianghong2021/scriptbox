@@ -1,5 +1,13 @@
 const MAX_TIME_OUT = 65 * 1000
-export function callChromeMethod<T>(method: string, arg: any,timeout: number = MAX_TIME_OUT): Promise<T> {
+
+/**
+ * 异步跨线程调用
+ * @param method 
+ * @param arg 
+ * @param timeout 
+ * @returns 
+ */
+export function callChromeMethod<T>(method: string, arg?: any, timeout: number = MAX_TIME_OUT): Promise<T> {
     return new Promise((resolve, reject) => {
         let timer: any
         if (typeof chrome.runtime === 'undefined' || typeof chrome.runtime.sendMessage === 'undefined') {

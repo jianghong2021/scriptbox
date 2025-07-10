@@ -6,14 +6,14 @@ export class ProjectService {
         const temp: ProjectItem[] = await db.projects
             .filter(p => p.name.includes(kw || '') || p.description?.includes(kw || '') || p.author?.includes(kw || ''))
             .toArray();
-        return temp
+        return temp.sort((a, b) => (b.updateTime || 0) - (a.updateTime || 0))
     }
 
     static getId() {
         return uuidv4()
     }
 
-    static async one(id: string){
+    static async one(id: string) {
         return await db.projects.get(id)
     }
 

@@ -168,4 +168,12 @@ export namespace ComUtils {
         return res
     }
 
+    export async function getActiveTable() {
+        const tabs = await chrome.tabs.query({ active: true, currentWindow: true })
+        for (const tab of tabs) {
+            if (tab.id) {
+                return tab.id
+            }
+        }
+    }
 }

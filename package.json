@@ -1,7 +1,7 @@
 {
   "name": "script-dog",
   "private": true,
-  "version": "0.0.6",
+  "version": "1.0.5",
   "type": "module",
   "scripts": {
     "test": "jest",

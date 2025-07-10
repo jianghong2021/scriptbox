@@ -57,8 +57,13 @@ export class ChromeWorker {
         //安装时
         chrome.runtime.onInstalled.addListener(() => {
             chrome.contextMenus.create({
-                id: 'openSettings',
+                id: 'scriptBox',
                 title: chrome.i18n.getMessage('app_name'),
+                contexts: ['all']
+            });
+            chrome.contextMenus.create({
+                id: 'openSettings',
+                title: chrome.i18n.getMessage('manage_project'),
                 contexts: ['all']
             });
         });
@@ -67,6 +72,13 @@ export class ChromeWorker {
         chrome.contextMenus.onClicked.addListener((info) => {
             if (info.menuItemId === 'openSettings') {
                 this._openSettings()
+            } else if (info.menuItemId === 'scriptBox') {
+                this._openTab({
+                    type: '',
+                    data: {
+                        url: 'https://doc.scriptbox.space'
+                    }
+                })
             }
         });
 
