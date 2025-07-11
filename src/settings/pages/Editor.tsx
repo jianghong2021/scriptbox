@@ -84,8 +84,13 @@ export default function () {
     }
 
     const refreshProject = () => {
+         let item = source()
+        if (!item) {
+            return
+        }
         setLoading(true)
-        ComUtils.callChromeMethod('updateScripts', {}).then(() => {
+        const id = item.id
+        ComUtils.callChromeMethod('updateScript', {id}).then(() => {
             MessageBox.success(ComUtils.tr('refresh_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('refresh_fail'))

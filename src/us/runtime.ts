@@ -119,7 +119,6 @@ async function refleshCache() {
     }
     const id = win.Dog.info.uuid;
     const caches = await callChromeMethod<ScriptResourceInfo[]>('refreshCaches', id);
-    console.log('caches', caches)
     win.DogruntimeData['caches'] = caches;
 }
 
@@ -146,7 +145,7 @@ export function getValue(key: string, defaultValue?: string) {
     const val = caches.find(s => {
         return s.key === key
     });
-    return val || defaultValue
+    return val?.data || defaultValue;
 }
 
 export async function setValue(key: string, value: string) {
@@ -157,7 +156,7 @@ export async function setValue(key: string, value: string) {
 
 export async function deleteValue(key: string) {
     const id = GM.info.uuid;
-    await callChromeMethod('setValue', { id, key });
+    await callChromeMethod('deleteValue', { id, key });
     await refleshCache()
 }
 

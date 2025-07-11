@@ -203,8 +203,14 @@ export class ChromeWorker {
     }
 
     async _updateScripts() {
-        await this.userWorker.registOrUpdateScripts()
-        return ChromeWorker.getChromeResponse(true, undefined)
+        await this.userWorker.registOrUpdateScripts();
+        return ChromeWorker.getChromeResponse(true, undefined);
+    }
+
+    async _updateScript(message: ChromeMessage){
+        const { id } = message.data;
+        await this.userWorker.updateScript(id);
+        return ChromeWorker.getChromeResponse(true, undefined);
     }
 
     async _version() {

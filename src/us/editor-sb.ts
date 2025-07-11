@@ -15,8 +15,7 @@ import { MessageBox } from '@/utils/messagebox';
 import '@/assets/css/editor.css'
 import { DogEditor } from '@/utils/dog-editor';
 import { getLines, getValue } from '@/settings/blocks/com';
-import { jsAutoCompleteExtension } from '@/settings/config/code-runtime';
-import { jsHoverTooltip } from '@/settings/config/code-hover';
+import { jsHelperExtension } from '@/settings/config/code-runtime';
 
 enum EditorType {
     Blockly,
@@ -174,8 +173,7 @@ async function initTextEditor() {
             doc: code,
             extensions: [
                 basicSetup,
-                jsAutoCompleteExtension,
-                jsHoverTooltip,
+                jsHelperExtension,
                 javascript(),
                 oneDark,
             ],

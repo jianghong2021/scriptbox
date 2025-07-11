@@ -2,7 +2,7 @@
     {
         "label": "Dog",
         "type": "class",
-        "info": "脚本盒子API，全部为Promise"
+        "info": "脚本盒子API，所有异步均为Promise,GM多数是回调。"
     },
     {
         "label": "Dog.httpRequest",
@@ -63,5 +63,30 @@
         "label": "Dog.unregisterMenuCommand",
         "type": "function",
         "info": "移除右键菜单，参数id"
+    },
+    {
+        "label": "Dog.setValue",
+        "type": "function",
+        "info": "设置缓存，参数：key,value，异步操作"
+    },
+    {
+        "label": "Dog.getValue",
+        "type": "function",
+        "info": "获取缓存，参数：key,defaultValue，同步操作"
+    },
+    {
+        "label": "Dog.deleteValue",
+        "type": "function",
+        "info": "删除缓存，参数：key，异步操作"
+    },
+    {
+        "label": "Dog.getResourceText",
+        "type": "function",
+        "info": "获取文本资源，参数：name。资源在项目设置添加"
+    },
+    {
+        "label": "Dog.getResourceUrl",
+        "type": "function",
+        "info": "获取资源引用链接，如：图片。参数：name。资源在项目设置添加"
     }
 ]

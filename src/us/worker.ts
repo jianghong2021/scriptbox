@@ -67,12 +67,7 @@ export class UserScriptWorker {
         }
         return ar
     }
-    /**
-     * 生成代码
-     * @param script 
-     * @returns 
-     */
-    async getCode(script: ProjectItem) {
+    async getRuntime(script: ProjectItem) {
         const info = {
             version: script.version,
             uuid: script.id,
@@ -154,9 +149,49 @@ export class UserScriptWorker {
             libs.push(libCode)
         }
 
-        const coreCode = `${module.join(';')}\n${libs.join('\n')}\n${script.code}\n typeof main === 'function' && main();`
+        return `${module.join(';')}\n${libs.join('\n')}`;
+    }
+    /**
+     * 生成代码
+     * @param script 
+     * @returns 
+     */
+    async getCode(script: ProjectItem) {
+        const coreCode = `${script.code}\n typeof main === 'function' && main();`
         return `(function(){\n${coreCode}\n})();`
 
+    }
+
+    private async getRegisterValidScripts(script: ProjectItem) {
+        const runtimeCode = await this.getRuntime(script).catch((e: Error) => e);
+        const userCode = await this.getCode(script);
+        if (typeof runtimeCode !== 'string') {
+            // 生成代码失败
+            script.error = runtimeCode.message;
+            ProjectService.save(script);
+            console.log(runtimeCode.message)
+            throw Error(runtimeCode.message)
+        } else {
+            script.error = undefined
+            ProjectService.save(script)
+        }
+        const temp: chrome.userScripts.RegisteredUserScript = {
+            id: script.id,
+            matches: script.matches,
+            includeGlobs: script.include,
+            excludeMatches: script.exclude,
+            runAt: script.runAt,
+            js: [
+                {
+                    code: runtimeCode
+                },
+                {
+                    code: userCode
+                }
+            ]
+        }
+
+        return temp
     }
 
     /**
@@ -177,30 +212,15 @@ export class UserScriptWorker {
 
             const validScripts: chrome.userScripts.RegisteredUserScript[] = []
             for (const s of tempScripts) {
-                const code = await this.getCode(s).catch((e: Error) => e);
+
                 s.lastTime = Date.now()
-                if (typeof code !== 'string') {
-                    // 生成代码失败
-                    s.error = code.message;
-                    ProjectService.save(s);
-                    console.log(code.message)
-                    continue
-                } else {
-                    s.error = undefined
-                    ProjectService.save(s)
+
+                const vscript = await this.getRegisterValidScripts(s).catch(() => undefined);
+                if (!vscript) {
+                    continue;
                 }
-                validScripts.push({
-                    id: s.id,
-                    matches: s.matches,
-                    includeGlobs: s.include,
-                    excludeMatches: s.exclude,
-                    runAt: s.runAt,
-                    js: [
-                        {
-                            code
-                        }
-                    ]
-                });
+
+                validScripts.push(vscript);
 
             }
             // 注册脚本
@@ -210,6 +230,31 @@ export class UserScriptWorker {
             console.log(error)
             return this.getChromeResponse(false, undefined, error.message || 'regist scripts error')
         }
+    }
+
+    async updateScript(id: string) {
+        const script = await ProjectService.one(id);
+        if (!script) {
+            return
+        }
+        const temp = await chrome.userScripts.getScripts({
+            ids: [id]
+        })
+        const vscript = await this.getRegisterValidScripts(script).catch(() => undefined);
+        if (!vscript) {
+            return
+        }
+        if (temp.length > 0) {
+            await chrome.userScripts.update([
+                vscript,
+            ])
+        } else {
+            await chrome.userScripts.register([
+                vscript,
+            ])
+        }
+
+        return this.getChromeResponse(true, undefined)
     }
 
     async _openInTab(message: ChromeMessage) {
@@ -320,12 +365,14 @@ export class UserScriptWorker {
         const { key, value, id } = message.data;
         const resourc = new ScriptResource(id);
         await resourc.setCache(key, value);
+        return this.getChromeResponse(true, undefined)
     }
 
     async _deleteValue(message: ChromeMessage) {
         const { key, id } = message.data;
         const resourc = new ScriptResource(id);
         await resourc.removeCache(key);
+        return this.getChromeResponse(true, undefined)
     }
 
     async _openSettings() {
@@ -397,6 +444,7 @@ export class UserScriptWorker {
 
     async _refreshCaches(message: ChromeMessage) {
         const id = message.data;
+        await this.updateScript(id);
         const resourc = new ScriptResource(id);
         const caches = await resourc.getCaches();
         return this.getChromeResponse(true, caches);
