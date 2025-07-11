@@ -1,3 +1,2 @@
-import { ChromeClient } from "./utils/chrome-client";
-
-ChromeClient.init()
+import { ContentClient } from "./utils/content-client";
+ContentClient.init()

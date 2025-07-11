@@ -56,16 +56,7 @@ export class ChromeWorker {
 
         //安装时
         chrome.runtime.onInstalled.addListener(() => {
-            chrome.contextMenus.create({
-                id: 'scriptBox',
-                title: chrome.i18n.getMessage('app_name'),
-                contexts: ['all']
-            });
-            chrome.contextMenus.create({
-                id: 'openSettings',
-                title: chrome.i18n.getMessage('manage_project'),
-                contexts: ['all']
-            });
+            this.initContextMenus()
         });
 
         //右键菜单
@@ -93,6 +84,20 @@ export class ChromeWorker {
         chrome.runtime.onStartup.addListener(() => {
             checkAndUpdateScripts()
         })
+    }
+
+    public initContextMenus() {
+        chrome.contextMenus.removeAll();
+        chrome.contextMenus.create({
+            id: 'scriptBox',
+            title: chrome.i18n.getMessage('app_name'),
+            contexts: ['all']
+        });
+        chrome.contextMenus.create({
+            id: 'openSettings',
+            title: chrome.i18n.getMessage('manage_project'),
+            contexts: ['all']
+        });
     }
 
     async _initPopup() {

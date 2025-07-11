@@ -10,12 +10,12 @@
     "st": "tsc -b && vite build -c=config/vite-st.ts",
     "gm": "tsc -b && vite build -c=config/vite-gm.ts",
     "bg": "tsc -b && vite build -c=config/vite-bg.ts",
-    "dog": "tsc -b && vite build -c=config/vite-dog.ts",
+    "dog": "tsc -b && vite build -c=config/vite-runtime.ts",
     "us": "tsc -b && vite build -c=config/vite-script.ts",
     "esb": "tsc -b && vite build -c=config/vite-editor-sb.ts",
-    "global": "tsc -b && vite build -c=config/vite-global.ts",
+    "global-unsafe": "tsc -b && vite build -c=config/vite-global-unsafe.ts",
     "global-ct": "tsc -b && vite build -c=config/vite-global-ct.ts",
-    "ext": "npm run bg && npm run popup && npm run st && npm run global && npm run global-ct && npm run gm && npm run us && npm run esb && npm run dog && powershell ./scripts/pack.ps1"
+    "ext": "npm run bg && npm run popup && npm run st && npm run global-ct && npm run global-unsafe && npm run us && npm run esb && npm run dog && powershell ./scripts/pack.ps1"
   },
   "dependencies": {
     "@azure/msal-browser": "^3.28.0",

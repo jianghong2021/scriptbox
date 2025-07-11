@@ -1,9 +1,13 @@
 import { StrUtils } from "@/utils/str";
-import { callChromeMethod } from "./com"
+import { callChromeMethod, callContentMethodSync } from "./com"
 import { v4 as uuidv4 } from 'uuid';
+import { ScriptResource } from "./resource";
+import { unsafeWindow } from "./unsafe-window";
 
-const HandlerMap: { [key: string]: any } = {}
-const MENUS_PREFIX = 'menu'
+Reflect.set(window,'unsafeWindow',unsafeWindow);
+
+const HandlerMap: { [key: string]: any } = {};
+const MENUS_PREFIX = 'menu';
 
 function callHandlerFunc(key: string, data: any) {
     if (typeof HandlerMap[key] === 'function') {
@@ -20,6 +24,8 @@ function initEvents() {
         }
     })
 }
+
+initEvents()
 
 // GM_*
 export function compatibleGM_x() {
@@ -41,24 +47,54 @@ export function compatibleGM_x() {
 
 // cache
 export function getValue(key: string, defaultValue?: string) {
-    return callChromeMethod<string>('getValue', { key, defaultValue })
+    const caches: ScriptResourceInfo[] = DogruntimeData['caches'] || [];
+    const val = caches.find(s => {
+        return s.key === key
+    });
+    return val || defaultValue
 }
 
 export function setValue(key: string, value: string) {
-    return callChromeMethod<string>('setValue', { key, value })
+    const id = GM.info.uuid;
+    const resourc = new ScriptResource(id);
+    return resourc.setCache(key, value)
 }
 
 export function deleteValue(key: string) {
-    return callChromeMethod<string>('deleteValue', { key })
+    const id = GM.info.uuid;
+    const resourc = new ScriptResource(id);
+    return resourc.removeCache(key)
 }
 
 export function listValues() {
-    return callChromeMethod<string>('listValues', {})
+    const caches: ScriptResourceInfo[] = DogruntimeData['caches'] || [];
+    return caches
 }
 
 //resourc
-export function getResourceUrl(path: string) {
-    return callChromeMethod<string>('getResourceUrl', { path })
+export function getResourceText(name: string) {
+    const resources: ScriptResourceInfo[] = DogruntimeData['resources'] || [];
+    const res = resources.find(s => {
+        return s.key === name
+    });
+    return res?.data.toString()
+}
+
+export function getResourceUrl(name: string) {
+    const resources: ScriptResourceInfo[] = DogruntimeData['resources'] || [];
+    const res = resources.find(s => {
+        return s.key === name
+    });
+    if(!res){
+        return
+    }
+    if (typeof res.data === 'string') {
+        const blob = new Blob([res.data]);
+        return URL.createObjectURL(blob);
+    } else if (res.data instanceof Blob) {
+        return URL.createObjectURL(res.data);
+    }
+    
 }
 
 //tabs
@@ -89,7 +125,7 @@ export function setClipboard(text: string) {
 }
 
 //xhr
-export async function xmlHttpRequest(details: any) {
+export async function httpRequest(details: any) {
     const { onerror, onload, responseType } = details
     try {
         const res = await callChromeMethod<any>('xmlHttpRequest', details)
@@ -113,19 +149,20 @@ export async function xmlHttpRequest(details: any) {
 
 //css
 export function addStyle(css: string) {
-    window.postMessage({
-        type: 'sript-box-addStyle',
-        data: css
-    })
+    return callContentMethodSync<HTMLStyleElement>('addStyle', { css })
 }
 
 //html tag|跨csp，可以注入外链js
 export function addElement(tag: string, attributes: any) {
-    window.postMessage({
-        type: 'sript-box-addElement',
-        data: { tag, attributes }
-    })
+    return callContentMethodSync<HTMLElement>('addElement', { tag, attributes })
 }
 
+export function test() {
+    const res = callContentMethodSync('hello')
+    console.log(res)
+}
 
-initEvents()
+export async function test1() {
+    const res = await callChromeMethod('hello')
+    console.log(res)
+}

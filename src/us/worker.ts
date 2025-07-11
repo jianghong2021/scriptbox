@@ -1,11 +1,10 @@
 import { ProjectService } from "@/service/projects-api"
-import { CacheUtils } from "@/utils/cache"
 import { ChromeWorker } from "@/utils/chrome-worker"
 import { ComUtils } from "@/utils/Com"
 import { StrUtils } from "@/utils/str"
 import JSZip from "jszip"
 import { getResourceSuffix } from "./com"
-import { LibrarieService } from "@/service/libraries-api"
+import { ScriptResource } from "./resource"
 
 const MENUS_PREFIX = 'menu'
 
@@ -29,7 +28,9 @@ export class UserScriptWorker {
         chrome.runtime.onUserScriptMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
-                func.call(this, message, sender.tab).then(sendResponse)
+                func.call(this, message, sender.tab).then((res: any) => {
+                    sendResponse(res);
+                })
             } else {
                 sendResponse('unknown message type')
             }
@@ -83,35 +84,64 @@ export class UserScriptWorker {
         }
         const module: string[] = []
 
-        if (script.useDog) {
-            const dog = ComUtils.getResourceUrl('/scripts/dog.js')
+        //资源与缓存
+        const resourc = new ScriptResource(script.id);
+        const resourcs = script.resources || [];
+        const runtimeResources: ScriptResourceInfo[] = []
+        for (const rec of resourcs) {
+
+            if (script.useDog === false) {
+                break
+            }
+
+            const [recName, recUrl] = rec.split(/\s/);
+            if (!recName || !recUrl) {
+                script.error = 'resourcs format error: ' + rec;
+                throw Error(script.error);
+            }
+
+            const resData = await ComUtils.fetchWithTimeout(recUrl, {
+                method: 'GET',
+            }, 6000)
+                .then(res => res.text()).catch(e => console.log(e))
+            if (!resData) {
+                script.error = 'fetch error: ' + recUrl;
+                throw Error(script.error);
+            }
+
+            runtimeResources.push({
+                id: ProjectService.getId(),
+                sid: script.id,
+                key: recName,
+                type: 'resource',
+                data: resData,
+            })
+
+        }
+        module.push(await resourc.getRuntime(runtimeResources));
+
+        if (script.useDog !== false) {
+
+            const dog = ComUtils.getResourceUrl('/scripts/runtime.js')
             const dogCode = await fetch(dog).then(res => res.text())
             module.push(dogCode.replace('\n', ''))
-            module.push('Dog.init();')
+
             // 添加模板
             const tmps = this.getTemplates(script.templates)
             if (tmps.length > 0) {
                 module.push(tmps.join(';'))
             }
+
+            //初始化
+            module.push(`Dog.info = ${JSON.stringify(info)};`);
+            module.push('Dog.init();');
+            module.push('Dog.compatibleGM_x();')
         }
 
-        if (script.useGM) {
-            const gm = ComUtils.getResourceUrl('/scripts/gm.js');
-            const gmCode = await fetch(gm).then(res => res.text());
-            module.push(gmCode)
-            module.push(`GM.info = ${JSON.stringify(info)};`);
-            module.push('GM.compatibleGM_x();')
-        }
         // 处理依赖库
         const requires = script.requires || [];
         const libs: string[] = []
         for (const lib of requires) {
-            let libObj = await LibrarieService.one(lib);
-            if (libObj) {
-                //有缓存
-                libs.push(libObj.code)
-                continue
-            }
 
             const libCode = await ComUtils.fetchWithTimeout(lib, {
                 method: 'GET',
@@ -121,12 +151,6 @@ export class UserScriptWorker {
                 script.error = 'fetch error: ' + lib;
                 throw Error(script.error);
             }
-            //缓存
-            LibrarieService.save({
-                id: ProjectService.getId(),
-                url: lib,
-                code: libCode,
-            })
             libs.push(libCode)
         }
 
@@ -188,36 +212,6 @@ export class UserScriptWorker {
         }
     }
 
-    async _getValue(message: ChromeMessage) {
-        const { key, defaultValue } = message.data
-        const val = await CacheUtils.get(UserScriptWorker.GM_CACHE_PREFIX + key)
-        if (val === undefined || val === null) {
-            return this.getChromeResponse(true, defaultValue)
-        }
-        return this.getChromeResponse(true, val)
-    }
-
-    async _setValue(message: ChromeMessage) {
-        const { key, value } = message.data
-        await CacheUtils.set(UserScriptWorker.GM_CACHE_PREFIX + key, value)
-        return this.getChromeResponse(true, undefined)
-    }
-
-    async _deleteValue(message: ChromeMessage) {
-        const { key } = message.data
-        await CacheUtils.remove(UserScriptWorker.GM_CACHE_PREFIX + key)
-        return this.getChromeResponse(true, undefined)
-    }
-
-    async _listValues() {
-        return this.getChromeResponse(true, [])
-    }
-
-    async _getResourceUrl(message: ChromeMessage) {
-        const { path } = message.data
-        return this.getChromeResponse(true, ComUtils.getResourceUrl(path))
-    }
-
     async _openInTab(message: ChromeMessage) {
         const { url } = message.data
         await chrome.tabs.create({ url })
@@ -258,9 +252,7 @@ export class UserScriptWorker {
     }
 
     async _clearMenus() {
-        for (const id of this.subscriptMap) {
-            chrome.contextMenus.remove(id);
-        }
+        this.bgWorker.initContextMenus();
         this.subscriptMap = []
         return this.getChromeResponse(true, undefined)
     }
@@ -322,6 +314,18 @@ export class UserScriptWorker {
         } catch (error: any) {
             return this.getChromeResponse(true, error.message || 'net error')
         }
+    }
+
+    async _setValue(message: ChromeMessage) {
+        const { key, value, id } = message.data;
+        const resourc = new ScriptResource(id);
+        await resourc.setCache(key, value);
+    }
+
+    async _deleteValue(message: ChromeMessage) {
+        const { key, id } = message.data;
+        const resourc = new ScriptResource(id);
+        await resourc.removeCache(key);
     }
 
     async _openSettings() {
@@ -391,17 +395,14 @@ export class UserScriptWorker {
         }
     }
 
-    async _addStyle(message: ChromeMessage) {
-        const tabId = await ComUtils.getActiveTable();
-        if (!tabId) {
-            return this.getChromeResponse(false, undefined, 'add err')
-        }
-        await chrome.scripting.insertCSS({
-            css: message.data,
-            target: {
-                tabId
-            }
-        })
-        this.getChromeResponse(true, undefined)
+    async _refreshCaches(message: ChromeMessage) {
+        const id = message.data;
+        const resourc = new ScriptResource(id);
+        const caches = await resourc.getCaches();
+        return this.getChromeResponse(true, caches);
+    }
+
+    async _hello() {
+        return this.getChromeResponse(true, 'hello,dog')
     }
 }

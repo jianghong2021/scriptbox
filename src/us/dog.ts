@@ -2,6 +2,27 @@ import JSZip from "jszip"
 import { BrowserUtils } from "./browser"
 import { awaitTime, callChromeMethod, getResourceSuffix } from "./com"
 import { StrUtils } from "@/utils/str"
+import { v4 as uuidv4 } from 'uuid';
+
+const HandlerMap: { [key: string]: any } = {}
+const MENUS_PREFIX = 'menu'
+
+function callHandlerFunc(key: string, data: any) {
+    if (typeof HandlerMap[key] === 'function') {
+        return HandlerMap[key](data)
+    }
+}
+
+function initEvents() {
+    callChromeMethod('clearMenus');
+    chrome.runtime.onMessage.addListener((e: ChromeMessage) => {
+        if (e.type.includes(MENUS_PREFIX)) {
+            const id = e.type.replace(MENUS_PREFIX + '_', '');
+            callHandlerFunc(id, e.data);
+        }
+    })
+}
+
 //resourc
 export function getResourceUrl(path: string) {
     return callChromeMethod<string>('getResourceUrl', { path })
@@ -115,6 +136,18 @@ export function notification(text: string, title?: string, image?: string, _oncl
     return callChromeMethod<string>('notification', { text, title, image })
 }
 
+//command
+export function registerMenuCommand(caption: string, commandFunc: () => void, _accessKey?: string) {
+    const cid = uuidv4();
+    HandlerMap[cid] = commandFunc;
+    callChromeMethod<string>('registerMenuCommand', { cid, caption });
+    return cid
+}
+
+export function unregisterMenuCommand(id: string) {
+    callChromeMethod('unregisterMenuCommand', id)
+}
+
 //css
 export function addStyle(css: string) {
     window.postMessage({
@@ -214,5 +247,6 @@ export async function registerEvents() {
 }
 
 export async function init() {
+    initEvents()
     console.log('script dog init')
 }

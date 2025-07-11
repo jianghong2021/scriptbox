@@ -5,7 +5,7 @@ export default defineConfig(() => {
   ViteComConfig.build = {
     lib: {
       entry: 'src/global-content.ts',
-      formats: ['cjs'],
+      formats: ['es'],
       fileName: () => `global-content.js`
     },
     outDir:'dist',

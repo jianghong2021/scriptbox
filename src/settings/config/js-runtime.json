@@ -1,0 +1,237 @@
+[
+  {
+    "label": "Math.abs",
+    "type": "function",
+    "info": "返回数的绝对值"
+  },
+  {
+    "label": "Math.pow",
+    "type": "function",
+    "info": "返回基数的指数次幂"
+  },
+  {
+    "label": "Math.sqrt",
+    "type": "function",
+    "info": "返回数的平方根"
+  },
+  {
+    "label": "Math.round",
+    "type": "function",
+    "info": "四舍五入"
+  },
+  {
+    "label": "Math.trunc",
+    "type": "function",
+    "info": "去除小数部分"
+  },
+  {
+    "label": "JSON.parse",
+    "type": "function",
+    "info": "将 JSON 字符串转换为对象"
+  },
+  {
+    "label": "JSON.stringify",
+    "type": "function",
+    "info": "将对象转换为 JSON 字符串"
+  },
+  {
+    "label": "Date",
+    "type": "class",
+    "info": "用于处理日期和时间"
+  },
+  {
+    "label": "Date.now",
+    "type": "function",
+    "info": "返回当前时间戳"
+  },
+  {
+    "label": "Date.prototype.getFullYear",
+    "type": "function",
+    "info": "获取年份"
+  },
+  {
+    "label": "Date.prototype.getMonth",
+    "type": "function",
+    "info": "获取月份（0-11）"
+  },
+  {
+    "label": "Date.prototype.getDate",
+    "type": "function",
+    "info": "获取月份中的某一天"
+  },
+  {
+    "label": "Date.prototype.toISOString",
+    "type": "function",
+    "info": "返回 ISO 格式的日期字符串"
+  },
+  {
+    "label": "console.log",
+    "type": "function",
+    "info": "打印普通日志信息"
+  },
+  {
+    "label": "console.error",
+    "type": "function",
+    "info": "打印错误信息"
+  },
+  {
+    "label": "console.warn",
+    "type": "function",
+    "info": "打印警告信息"
+  },
+  {
+    "label": "console.table",
+    "type": "function",
+    "info": "以表格形式打印对象"
+  },
+  {
+    "label": "console.dir",
+    "type": "function",
+    "info": "打印对象的属性结构"
+  },
+  {
+    "label": "window",
+    "type": "class",
+    "info": "表示浏览器窗口"
+  },
+  {
+    "label": "window.alert",
+    "type": "function",
+    "info": "弹出提示框"
+  },
+  {
+    "label": "window.confirm",
+    "type": "function",
+    "info": "弹出确认框"
+  },
+  {
+    "label": "window.prompt",
+    "type": "function",
+    "info": "弹出输入框"
+  },
+  {
+    "label": "window.open",
+    "type": "function",
+    "info": "打开新窗口或标签页"
+  },
+  {
+    "label": "window.setTimeout",
+    "type": "function",
+    "info": "延迟执行函数"
+  },
+  {
+    "label": "window.setInterval",
+    "type": "function",
+    "info": "周期性地执行函数"
+  },
+  {
+    "label": "document",
+    "type": "class",
+    "info": "代表整个网页文档"
+  },
+  {
+    "label": "document.getElementById",
+    "type": "function",
+    "info": "根据 ID 获取元素"
+  },
+  {
+    "label": "document.querySelector",
+    "type": "function",
+    "info": "返回第一个匹配选择器的元素"
+  },
+  {
+    "label": "document.querySelectorAll",
+    "type": "function",
+    "info": "返回所有匹配选择器的元素"
+  },
+  {
+    "label": "document.createElement",
+    "type": "function",
+    "info": "创建新元素"
+  },
+  {
+    "label": "document.body",
+    "type": "property",
+    "info": "页面主体 <body> 元素"
+  },
+  {
+    "label": "document.head",
+    "type": "property",
+    "info": "页面头部 <head> 元素"
+  },
+  {
+    "label": "Element.prototype.appendChild",
+    "type": "function",
+    "info": "将子节点添加到当前节点末尾"
+  },
+  {
+    "label": "Element.prototype.removeChild",
+    "type": "function",
+    "info": "移除子节点"
+  },
+  {
+    "label": "Element.prototype.setAttribute",
+    "type": "function",
+    "info": "设置属性"
+  },
+  {
+    "label": "Element.prototype.getAttribute",
+    "type": "function",
+    "info": "获取属性"
+  },
+  {
+    "label": "Element.prototype.classList",
+    "type": "property",
+    "info": "元素的类名集合"
+  },
+  {
+    "label": "localStorage.getItem",
+    "type": "function",
+    "info": "读取本地存储的键值"
+  },
+  {
+    "label": "localStorage.setItem",
+    "type": "function",
+    "info": "设置本地存储的键值"
+  },
+  {
+    "label": "localStorage.removeItem",
+    "type": "function",
+    "info": "删除本地存储的键"
+  },
+  {
+    "label": "sessionStorage.getItem",
+    "type": "function",
+    "info": "读取会话存储的键值"
+  },
+  {
+    "label": "sessionStorage.setItem",
+    "type": "function",
+    "info": "设置会话存储的键值"
+  },
+  {
+    "label": "fetch",
+    "type": "function",
+    "info": "发起网络请求，返回 Promise"
+  },
+  {
+    "label": "XMLHttpRequest",
+    "type": "class",
+    "info": "用于旧式网络请求"
+  },
+  {
+    "label": "WebSocket",
+    "type": "class",
+    "info": "用于与服务器进行双向通信"
+  },
+  {
+    "label": "navigator.userAgent",
+    "type": "property",
+    "info": "浏览器的用户代理字符串"
+  },
+  {
+    "label": "navigator.geolocation",
+    "type": "property",
+    "info": "地理定位对象"
+  }
+]

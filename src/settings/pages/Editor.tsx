@@ -3,11 +3,10 @@ import { useSearchParams } from "@solidjs/router"
 import { ProjectService } from '@/service/projects-api';
 import { ComUtils } from '@/utils/Com';
 import { MessageBox } from '@/utils/messagebox';
-import { BrowserUtils } from '@/utils/browser';
-import { ChromeClient } from '@/utils/chrome-client';
 import { setTitle } from "@/store/tabs";
 import '@/assets/css/editor.css'
 import { DogEditor } from "@/utils/dog-editor";
+import { BrowserUtils } from "@/us/browser";
 
 enum EditorType {
     Blockly,
@@ -50,7 +49,7 @@ export default function () {
 
     const importCode = async () => {
         try {
-            const res: string = await BrowserUtils.openFile()
+            const res = await BrowserUtils.openFile<string>()
             const data = source()
             if (!data || !res) {
                 return
@@ -70,12 +69,13 @@ export default function () {
             return
         }
         if (item.programmingType === 'blockly' || (!item.programmingType && item.code.length === 0)) {
-            const data = item.source
-            ChromeClient.download(data, `${item.id}.json`, 'application/json')
+            const data = item.source;
+            
+            BrowserUtils.downloadWithData(data, `${item.id}.json`, 'application/json')
 
         } else{
             const data = item.code
-            ChromeClient.download(data, `${item.id}.js`, 'application/javascript')
+            BrowserUtils.downloadWithData(data, `${item.id}.js`, 'application/javascript')
         }
     }
 

@@ -364,5 +364,8 @@
     },
     "error":{
         "message":"錯誤"
+    },
+    "reference_resources":{
+        "message":"資源引用"
     }
 }

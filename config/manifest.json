@@ -44,7 +44,7 @@
         "*://*/*"
       ],
       "js":[
-        "global.js"
+        "global-unsafe.js"
       ],
       "run_at":"document_start",
       "world": "MAIN"

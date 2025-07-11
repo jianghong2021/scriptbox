@@ -4,17 +4,17 @@ import { ViteComConfig } from './vite-com'
 export default defineConfig(() => {
   ViteComConfig.build = {
     lib: {
-      entry: 'src/us/gm.ts',
-      name: 'GM',
+      entry: 'src/global-unsafe.ts',
+      name: 'dog',
       formats: ['umd'],
-      fileName: () => `gm.js`
+      fileName: () => `global-unsafe.js`
     },
-    outDir:'dist/scripts',
+    outDir:'dist',
     emptyOutDir: false,
     copyPublicDir: false,
   }
   ViteComConfig.define = {
-    APP_ENV: '"GM"'
+    APP_ENV: '"global"'
   }
   return ViteComConfig
 })

@@ -135,7 +135,7 @@ export namespace BrowserUtils {
         }).filter(item => item && (t ? item.type === t : true))
     }
 
-    export async function openFile(text = false): Promise<File | string | undefined> {
+    export async function openFile<T>(text = false): Promise<T> {
         return new Promise((resolve) => {
             const input = document.createElement('input');
             input.style.display = 'none';
@@ -145,15 +145,15 @@ export namespace BrowserUtils {
                 const file = input.files?.[0];
                 if (!file) {
                     input.remove();
-                    resolve(undefined);
+                    resolve(undefined as T);
                     return;
                 }
                 if (!text) {
-                    resolve(file)
+                    resolve(file as T)
                 }
                 const reader = new FileReader();
                 reader.onload = () => {
-                    resolve(reader.result as string);
+                    resolve(reader.result as T);
                 };
                 reader.readAsText(file);
                 input.remove();
@@ -186,6 +186,26 @@ export namespace BrowserUtils {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+    }
+
+    export function downloadWithData(data:any,filename:string,type:string='text/txt'){
+        
+        let b:Blob
+        if(typeof data ==='string'){
+            b = new Blob([data],{type})
+        }else{
+            b = new Blob([JSON.stringify(data)],{type})
+        }
+        if(!chrome.downloads){
+            console.log(data)
+            console.log('not suport')
+            return
+        }
+        chrome.downloads.download({
+            url:URL.createObjectURL(b),
+            filename,
+            saveAs: true
+        });
     }
 
     export function readFile(file: File, type = 'text'): Promise<any> {

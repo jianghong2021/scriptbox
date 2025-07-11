@@ -59,10 +59,10 @@ export default function () {
         enabled: true,
         source: "",
         runAt: 'document_idle',
-        useGM: false,
         useDog: true,
         templates: {},
-        requires: []
+        requires: [],
+        resources: []
     })
 
     const [windowInfo, setWindowInfo] = createSignal<ProjectItemWindow>({
@@ -116,7 +116,8 @@ export default function () {
             useDog: true,
             useGM: false,
             templates: {},
-            requires: []
+            requires: [],
+            resources: [],
         })
         setIsImporting(false)
         setPopup(false)
@@ -253,17 +254,16 @@ export default function () {
             installTime: Date.now(),
             author: meta.author || 'other',
             version: meta.version,
-            showRunLogo: true,
             enabled: true,
-            useDog: false,
+            useDog: true,
             external: true,
-            useGM: true,
             runAt: (meta['run-at'] || 'document_idle').replace('-', '_') as ScriptRunAt,
             templates: {},
             source: "",
-            requires: meta.require?.split(',') || []
+            requires: meta.require?.split(',') || [],
+            resources: meta.resource?.split(',') || [],
         }
-
+        console.log(meta)
         setIsImporting(true)
         editPopup(data)
     }
@@ -333,7 +333,7 @@ export default function () {
             MessageBox.success(ComUtils.tr('refresh_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('refresh_fail'))
-        }).finally(()=>{
+        }).finally(() => {
             setLoading(false)
         })
     }
@@ -607,6 +607,12 @@ export default function () {
                 </div>
                 <div>
                     <p class="text-[#999]">
+                        {ComUtils.tr('reference_resources')}
+                    </p>
+                    <textarea class="w-full" rows={3} value={form().resources?.join('\n') || ''} onchange={(e) => setFormValue('resources', e.target.value.split('\n'))} placeholder={'img_a https://cdn.xx.com/a.png ' + ComUtils.tr('form_list_placeholder')} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
                         {ComUtils.tr('version')}
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />
@@ -620,12 +626,6 @@ export default function () {
                     </label>
                 </Show>
                 <Show when={form().type !== 'editorPlugin'}>
-                    <label class="text-[#999] align-middle">
-                        <input type="checkbox" checked={form().useGM} onchange={(e) => setFormValue('useGM', e.target.checked)} />
-                        <span class=" ml-1">
-                            {ComUtils.tr('use_gm')}
-                        </span>
-                    </label>
                     <label class="text-[#999] align-middle">
                         <input type="checkbox" checked={form().useDog} onchange={(e) => setFormValue('useDog', e.target.checked)} />
                         <span class=" ml-1">

@@ -1,3 +1,5 @@
+import { ContentEventer } from "./event"
+
 const MAX_TIME_OUT = 65 * 1000
 
 /**
@@ -129,4 +131,22 @@ export async function awaitTime(time: number) {
             resolve(true)
         }, time)
     })
+}
+
+export function callContentMethod<T>(method: string, arg?: any) {
+    return ContentEventer.sendMessage<T>({
+        type: method,
+        data: arg
+    })
+}
+
+export function callContentMethodSync<T>(method: string, arg?: any) {
+    return ContentEventer.sendMessageSync<T>({
+        type: method,
+        data: arg
+    })
+}
+
+export function getObjectPropty(){
+    
 }

@@ -4,17 +4,17 @@ import { ViteComConfig } from './vite-com'
 export default defineConfig(() => {
   ViteComConfig.build = {
     lib: {
-      entry: 'src/global.ts',
-      name: 'dog',
+      entry: 'src/us/runtime.ts',
+      name: 'Dog',
       formats: ['umd'],
-      fileName: () => `global.js`
+      fileName: () => `runtime.js`
     },
-    outDir:'dist',
+    outDir:'dist/scripts',
     emptyOutDir: false,
     copyPublicDir: false,
   }
   ViteComConfig.define = {
-    APP_ENV: '"global"'
+    APP_ENV: '"DOG"'
   }
   return ViteComConfig
 })

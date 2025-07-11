@@ -1,5 +1,8 @@
-interface Librarie{
+type ScriptResourceInfoType = 'lib' | 'cache' | 'resource'
+interface ScriptResourceInfo {
     id: string
-    url: string
-    code: string
+    sid: string
+    key: string
+    type: ScriptResourceInfoType
+    data: string | Blob | File | number
 }
