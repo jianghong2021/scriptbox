@@ -41,4 +41,5 @@ interface ProjectItem {
     error?: string
     lastTime?: number
     retryCount?: number
+    loading?: boolean
 }

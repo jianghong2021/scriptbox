@@ -5,6 +5,7 @@ export class ProjectService {
     static async list(kw?: string) {
         const temp: ProjectItem[] = await db.projects
             .filter(p => p.name.includes(kw || '') || p.description?.includes(kw || '') || p.author?.includes(kw || ''))
+            .limit(100)
             .toArray();
         return temp.sort((a, b) => (b.updateTime || 0) - (a.updateTime || 0))
     }
@@ -19,12 +20,12 @@ export class ProjectService {
 
     static async save(data: ProjectItem) {
         const temp = await db.projects.get(data.id);
+        data.loading = false;
         if (temp) {
             await db.projects.update(data.id, {
                 ...data
             })
         } else {
-            console.log('new data')
             await db.projects.add(data)
         }
     }

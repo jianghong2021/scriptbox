@@ -26,6 +26,7 @@ const runIcon = ComUtils.getResourceUrl('/icons/run.svg')
 const loadingIcon = ComUtils.getResourceUrl('/icons/loading-g.svg')
 const errorIcon = ComUtils.getResourceUrl('/icons/error.svg')
 const codeIcon = ComUtils.getResourceUrl('/icons/code.svg')
+const sortIcon = ComUtils.getResourceUrl('/icons/list-sort.svg')
 
 const Fields = ['name', 'type', 'programmingType', 'author', 'size', 'error', 'version', 'enabled', 'installTime', 'updateTime', '']
 
@@ -42,6 +43,10 @@ export default function () {
     const [loading, setLoading] = createSignal(false)
 
     const [searchWords, setSearchWords] = createSignal('')
+    const [sort, setSort] = createSignal({
+        key: '',
+        order: -1
+    })
 
     const [form, setForm] = createSignal<ProjectItem>({
         id: '',
@@ -216,8 +221,10 @@ export default function () {
         if (index > -1) {
             ar[index] = data
         }
+
+        await ProjectService.save(data);
+        data.loading = false
         setProjects(ar)
-        await ProjectService.save(data)
         Backups.autoBackup()
     }
 
@@ -341,7 +348,32 @@ export default function () {
     const toggleEnabled = (item: ProjectItem) => {
         item.enabled = !item.enabled
         item.error = undefined
+        item.loading = true
         saveTemplate(item)
+    }
+
+    const sortList = (field: string) => {
+        const s = { ...sort() };
+        s.key = field;
+        if (s.order < 1) {
+            s.order += 1;
+        } else {
+            s.order = -1;
+        }
+        setSort(s);
+
+        const ar = projects().sort((a, b) => {
+            const av = Reflect.get(a, field) || 0;
+            const bv = Reflect.get(b, field) || 0;
+            if (s.order == 0) {
+                return av - bv;
+            } else if (s.order == 1) {
+                return bv - av;
+            } else {
+                return Math.random() - 0.5
+            }
+        })
+        setProjects([...ar]);
     }
 
     onMount(() => {
@@ -375,7 +407,42 @@ export default function () {
         <table class="table w-full text-center">
             <thead class="bg-[#181818] sticky top-14 z-10">
                 <tr>
-                    <For each={Fields}>{field => <th>{ComUtils.tr(field)}</th>}</For>
+                    <For each={Fields}>
+                        {field => <th>
+                            <Switch fallback={ComUtils.tr(field)}>
+                                <Match when={field === 'size'}>
+                                    <button class="w-full flex gap-1 justify-center items-center" onclick={() => sortList(field)}>
+                                        <span>
+                                            {ComUtils.tr(field)}
+                                        </span>
+                                        <Show when={sort().key === field && sort().order > -1}>
+                                            <img class={`size-3 ${sort().order == 1 ? 'rotate-180' : ''}`} src={sortIcon} alt="" srcset="" />
+                                        </Show>
+                                    </button>
+                                </Match>
+                                <Match when={field === 'installTime'}>
+                                    <button class="w-full flex gap-1 justify-center items-center" onclick={() => sortList(field)}>
+                                        <span>
+                                            {ComUtils.tr(field)}
+                                        </span>
+                                        <Show when={sort().key === field && sort().order > -1}>
+                                            <img class={`size-3 ${sort().order == 1 ? 'rotate-180' : ''}`} src={sortIcon} alt="" srcset="" />
+                                        </Show>
+                                    </button>
+                                </Match>
+                                <Match when={field === 'updateTime'}>
+                                    <button class="w-full flex gap-1 justify-center items-center" onclick={() => sortList(field)}>
+                                        <span>
+                                            {ComUtils.tr(field)}
+                                        </span>
+                                        <Show when={sort().key === field && sort().order > -1}>
+                                            <img class={`size-3 ${sort().order == 1 ? 'rotate-180' : ''}`} src={sortIcon} alt="" srcset="" />
+                                        </Show>
+                                    </button>
+                                </Match>
+                            </Switch>
+                        </th>}
+                    </For>
                 </tr>
             </thead>
             <tbody class="text-[#d3d3d3]">
@@ -429,8 +496,9 @@ export default function () {
                                         <Match when={key == 'enabled'}>
                                             <p class=" text-center">
                                                 <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
-                                                    <MyButton loading={loading} onclick={() => toggleEnabled(item)}>
+                                                    <MyButton loading={() => item.loading || false} onclick={() => toggleEnabled(item)}>
                                                         <img class="size-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
+
                                                     </MyButton>
                                                 </Show>
                                             </p>
