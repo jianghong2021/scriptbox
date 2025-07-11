@@ -24,7 +24,6 @@ function syncGMDoc(dogDoc: CodeDocItem[]) {
       docs.push(gm_);
     }
   }
-  console.log(docs)
   return docs
 }
 

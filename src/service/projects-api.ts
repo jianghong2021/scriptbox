@@ -7,7 +7,7 @@ export class ProjectService {
             .filter(p => p.name.includes(kw || '') || p.description?.includes(kw || '') || p.author?.includes(kw || ''))
             .limit(100)
             .toArray();
-        return temp.sort((a, b) => (b.updateTime || 0) - (a.updateTime || 0))
+        return temp.sort((a, b) => (b.installTime || 0) - (a.installTime || 0))
     }
 
     static getId() {

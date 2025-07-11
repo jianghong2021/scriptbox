@@ -124,9 +124,12 @@ async function refleshCache() {
 
 // 初始化
 export function init() {
+    if(typeof chrome.runtime === 'undefined'){
+        return
+    }
     refleshCache()
     callChromeMethod('clearMenus');
-    chrome.runtime.onMessage.addListener((e: ChromeMessage) => {
+    chrome.runtime?.onMessage.addListener((e: ChromeMessage) => {
         if (e.type.includes(MENUS_PREFIX)) {
             const id = e.type.replace(MENUS_PREFIX + '_', '');
             callHandlerFunc(id, e.data);
@@ -336,6 +339,10 @@ export function loadImage(url: string) {
 
 export function readFile(file: File, type = 'text') {
     return BrowserUtils.readFile(file, type)
+}
+
+export async function findResources(t?: ResourceInfoType) {
+    return BrowserUtils.getResources(t)
 }
 
 export function test() {

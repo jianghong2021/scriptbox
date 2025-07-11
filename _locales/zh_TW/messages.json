@@ -367,5 +367,11 @@
     },
     "reference_resources":{
         "message":"資源引用"
+    },
+    "project_type_filter_all":{
+        "message":"全部類型"
+    },
+    "project_programming_filter_all":{
+        "message":"全部程式設計"
     }
 }

@@ -367,5 +367,11 @@
     },
     "reference_resources":{
         "message":"资源引用"
+    },
+    "project_type_filter_all":{
+        "message":"全部类型"
+    },
+    "project_programming_filter_all":{
+        "message":"全部编程方式"
     }
 }

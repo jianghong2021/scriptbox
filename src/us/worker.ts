@@ -85,7 +85,7 @@ export class UserScriptWorker {
         const runtimeResources: ScriptResourceInfo[] = []
         for (const rec of resourcs) {
 
-            if (script.useDog === false) {
+            if (script.useDog === false && script.useGM === false) {
                 break
             }
 

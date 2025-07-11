@@ -207,7 +207,7 @@ export class ChromeWorker {
         return ChromeWorker.getChromeResponse(true, undefined);
     }
 
-    async _updateScript(message: ChromeMessage){
+    async _updateScript(message: ChromeMessage) {
         const { id } = message.data;
         await this.userWorker.updateScript(id);
         return ChromeWorker.getChromeResponse(true, undefined);
@@ -276,6 +276,11 @@ export class ChromeWorker {
         }
     }
 
+    /**
+     * 独立脚本
+     * @param message 
+     * @returns 
+     */
     async _getScript(message: ChromeMessage) {
         const { id } = message.data
         const scripts = await ProjectService.list()
@@ -283,11 +288,12 @@ export class ChromeWorker {
         if (!script) {
             return ChromeWorker.getChromeResponse(false, undefined, 'script not found')
         }
-        const code = await this.userWorker.getCode(script)
+        const coreCode = await this.userWorker.getRuntime(script);
+        const code = await this.userWorker.getCode(script);
         return ChromeWorker.getChromeResponse(true, {
             info: script.window,
             title: script.name,
-            code
+            code: `${coreCode};\n${code}`
         })
     }
 

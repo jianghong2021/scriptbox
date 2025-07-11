@@ -367,5 +367,11 @@
     },
     "reference_resources":{
         "message":"Reference Resources"
+    },
+    "project_type_filter_all":{
+        "message":"All Types"
+    },
+    "project_programming_filter_all":{
+        "message":"All Programming"
     }
 }

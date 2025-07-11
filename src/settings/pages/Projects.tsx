@@ -34,7 +34,8 @@ const RunAts = ['document_start', 'document_end', 'document_idle']
 const ProjectTypes: ScriptType[] = ['content', 'window', 'sidePanel', 'editorPlugin']
 const programmingTypes: ProjectItemProgrammingType[] = ['blockly', 'both', 'text']
 export default function () {
-    const [projects, setProjects] = createSignal<ProjectItem[]>([])
+    const [projects, setProjects] = createSignal<ProjectItem[]>([]);
+    const [originProjects, setOriginProjects] = createSignal<ProjectItem[]>([]);
     const [popup, setPopup] = createSignal(false)
     const [templatPopup, setTemplatPopup] = createSignal(false)
     const [deletePopup, setDeletePopup] = createSignal(false)
@@ -42,7 +43,11 @@ export default function () {
     const [isImporting, setIsImporting] = createSignal(false)
     const [loading, setLoading] = createSignal(false)
 
-    const [searchWords, setSearchWords] = createSignal('')
+    const [searchWords, setSearchWords] = createSignal('');
+    const [filters, setFilters] = createSignal({
+        type: '',
+        programmingType: ''
+    })
     const [sort, setSort] = createSignal({
         key: '',
         order: -1
@@ -96,8 +101,10 @@ export default function () {
 
     const loadData = async (kw = '') => {
         setSearchWords(kw)
-        const data = await ProjectService.list(searchWords())
-        setProjects(data)
+        const data = await ProjectService.list(searchWords());
+        setProjects(data);
+        setOriginProjects(data);
+        filterData()
     }
 
     const closePopup = (cancel?: boolean) => {
@@ -201,7 +208,8 @@ export default function () {
         setLoading(true)
         try {
             setProjects(ar)
-            await ProjectService.save(data)
+            await ProjectService.save(data);
+            await loadData()
             Backups.autoBackup()
             closePopup()
             MessageBox.success(ComUtils.tr('save_success'))
@@ -362,18 +370,42 @@ export default function () {
         }
         setSort(s);
 
-        const ar = projects().sort((a, b) => {
-            const av = Reflect.get(a, field) || 0;
-            const bv = Reflect.get(b, field) || 0;
-            if (s.order == 0) {
+        filterData()
+    }
+
+    const filterChange = (key: string, val: string) => {
+        const f = {...filters()};
+        Reflect.set(f,key,val);
+        setFilters(f);
+        filterData()
+    }
+
+    const filterData = () => {
+        //排序
+        const ar = originProjects().sort((a, b) => {
+            const av = Reflect.get(a, sort().key) || 0;
+            const bv = Reflect.get(b, sort().key) || 0;
+            if (sort().order == 0) {
                 return av - bv;
-            } else if (s.order == 1) {
+            } else if (sort().order == 1) {
                 return bv - av;
             } else {
                 return Math.random() - 0.5
             }
         })
-        setProjects([...ar]);
+        //过滤
+        
+        const temp = ar.filter(a => {
+            if (filters().type === '' && filters().programmingType === '') {
+                return true
+            } else if (filters().type !== '' && filters().programmingType === '') {
+                return a.type === filters().type
+            } else if (filters().type === '' && filters().programmingType !== '') {
+                return a.programmingType === filters().programmingType
+            }
+            return a.type === filters().type && a.programmingType === filters().programmingType
+        });
+        setProjects([...temp]);
     }
 
     onMount(() => {
@@ -391,7 +423,33 @@ export default function () {
     return <div class="px-5 pb-5">
         {loadingBlock}
         <div class="sticky top-0 z-20 bg-[#181818] flex justify-between items-center gap-3 py-4">
-            <input value={searchWords()} onchange={e => loadData(e.target.value.trim())} type="text" class="bg-[#0a0a0a] text-sm rounded-md" placeholder={ComUtils.tr('search_scripts_input')} />
+            <div class="flex items-center gap-2">
+                <input value={searchWords()} onchange={e => loadData(e.target.value.trim())} type="text" class="bg-[#0a0a0a] text-sm rounded-md" placeholder={ComUtils.tr('search_scripts_input')} />
+                <select class="w-full" value={filters().type} onchange={(e) => filterChange('type', e.target.value as any)}>
+                    <option value="">
+                        {ComUtils.tr('project_type_filter_all')}
+                    </option>
+                    <For each={ProjectTypes}>
+                        {
+                            val => <option value={val}>
+                                {ComUtils.tr('project_type_' + val)}
+                            </option>
+                        }
+                    </For>
+                </select>
+                <select class="w-full" value={filters().programmingType} onchange={(e) => filterChange('programmingType', e.target.value as any)}>
+                    <option value="">
+                        {ComUtils.tr('project_programming_filter_all')}
+                    </option>
+                    <For each={programmingTypes}>
+                        {
+                            val => <option value={val}>
+                                {ComUtils.tr('programming_type_' + val)}
+                            </option>
+                        }
+                    </For>
+                </select>
+            </div>
             <div class="flex gap-2 items-center">
                 <button title={ComUtils.tr('refresh') + ' ' + ComUtils.tr('project_type_content')} onclick={refreshProject}>
                     <img class='w-6 h-6' src={refreshtIcon} alt="refreshtIcon" />
@@ -486,7 +544,7 @@ export default function () {
                                         <Match when={key == 'error'}>
                                             <p class=" text-center" title={getValue(item, key)}>
                                                 <Show when={getValue(item, key)} fallback="-">
-                                                    <img class="size-5 inline-block" src={errorIcon} alt="err" />
+                                                    <img class="size-5 inline-block cursor-help" src={errorIcon} alt="err" />
                                                 </Show>
                                             </p>
                                         </Match>

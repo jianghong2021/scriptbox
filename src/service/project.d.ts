@@ -42,4 +42,5 @@ interface ProjectItem {
     lastTime?: number
     retryCount?: number
     loading?: boolean
+    useGM?:boolean
 }
