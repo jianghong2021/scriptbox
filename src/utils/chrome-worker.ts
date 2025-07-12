@@ -98,6 +98,7 @@ export class ChromeWorker {
             title: chrome.i18n.getMessage('manage_project'),
             contexts: ['all']
         });
+        
     }
 
     async _initPopup() {
@@ -209,8 +210,11 @@ export class ChromeWorker {
 
     async _updateScript(message: ChromeMessage) {
         const { id } = message.data;
-        await this.userWorker.updateScript(id);
-        return ChromeWorker.getChromeResponse(true, undefined);
+        const res = await this.userWorker.updateScript(id);
+        if(res){
+            return res;
+        }
+        return ChromeWorker.getChromeResponse(false, undefined);
     }
 
     async _version() {

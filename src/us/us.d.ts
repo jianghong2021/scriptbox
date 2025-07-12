@@ -16,4 +16,4 @@ type ContentEventerDataType = 'dom' | 'normal'
 
 declare const DogruntimeData: { [k: string]: any }
 
-declare const GM:any
+declare const GM:any,Dog:any

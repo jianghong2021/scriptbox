@@ -10,6 +10,11 @@
         "info": "跨CSP网络请求，参数：options{onerror, onload, responseType}，支持Promise"
     },
     {
+        "label": "Dog.xmlhttpRequest",
+        "type": "function",
+        "info": "跨CSP网络请求，参数：options{onerror, onload, responseType}，支持Promise"
+    },
+    {
         "label": "Dog.download",
         "type": "function",
         "info": "使用浏览器原生下载,url,filename"
@@ -18,11 +23,6 @@
         "label": "Dog.downloadAll",
         "type": "function",
         "info": "使用浏览器原生下载,数组，子项包含url,name,type。type：image|font|other"
-    },
-    {
-        "label": "Dog.openFile",
-        "type": "function",
-        "info": "打开文件选择框，参数text=false，成功返回文件对象或字符"
     },
     {
         "label": "Dog.openFile",
@@ -88,5 +88,25 @@
         "label": "Dog.getResourceUrl",
         "type": "function",
         "info": "获取资源引用链接，如：图片。参数：name。资源在项目设置添加"
+    },
+    {
+        "label": "Dog.setClipboard",
+        "type": "function",
+        "info": "将文本写入剪切板，参数：text"
+    },
+    {
+        "label": "Dog.findResources",
+        "type": "function",
+        "info": "查找当前页面的资源，返回资源列表同批量下载格式一致。参数：type; image,video,audio,canvas"
+    },
+    {
+        "label": "Dog.parseRgba",
+        "type": "function",
+        "info": "解析RGBA，参数：text。返回{r,g,b,a}"
+    },
+    {
+        "label": "Dog.hexToRgb",
+        "type": "function",
+        "info": "hex颜色值转rgba，参数：text。返回{r,g,b,a}"
     }
 ]

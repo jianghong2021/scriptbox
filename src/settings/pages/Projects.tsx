@@ -43,6 +43,11 @@ export default function () {
     const [isImporting, setIsImporting] = createSignal(false)
     const [loading, setLoading] = createSignal(false)
 
+    const [itemLoading, setItemLoading] = createSignal({
+        id: '',
+        loading: false
+    })
+
     const [searchWords, setSearchWords] = createSignal('');
     const [filters, setFilters] = createSignal({
         type: '',
@@ -59,7 +64,7 @@ export default function () {
         type: 'content',
         programmingType: 'blockly',
         description: "",
-        matches: ['*://*/*'],
+        matches: [],
         exclude: [],
         include: [],
         code: TextEditorConfig.getEmptyTemplate(),
@@ -114,7 +119,7 @@ export default function () {
             type: 'content',
             programmingType: 'blockly',
             description: "",
-            matches: ['*://*/*'],
+            matches: [],
             exclude: [],
             include: [],
             code: TextEditorConfig.getEmptyTemplate(),
@@ -231,9 +236,13 @@ export default function () {
         }
 
         await ProjectService.save(data);
-        data.loading = false
-        setProjects(ar)
-        Backups.autoBackup()
+        setProjects(ar);
+        Backups.autoBackup();
+
+        setItemLoading({
+            id: '',
+            loading: false
+        })
     }
 
     const showHtml = (item: ProjectItem) => {
@@ -356,7 +365,10 @@ export default function () {
     const toggleEnabled = (item: ProjectItem) => {
         item.enabled = !item.enabled
         item.error = undefined
-        item.loading = true
+        setItemLoading({
+            id: item.id,
+            loading: true
+        })
         saveTemplate(item)
     }
 
@@ -374,8 +386,8 @@ export default function () {
     }
 
     const filterChange = (key: string, val: string) => {
-        const f = {...filters()};
-        Reflect.set(f,key,val);
+        const f = { ...filters() };
+        Reflect.set(f, key, val);
         setFilters(f);
         filterData()
     }
@@ -390,11 +402,11 @@ export default function () {
             } else if (sort().order == 1) {
                 return bv - av;
             } else {
-                return Math.random() - 0.5
+                return b.installTime - a.installTime
             }
         })
         //过滤
-        
+
         const temp = ar.filter(a => {
             if (filters().type === '' && filters().programmingType === '') {
                 return true
@@ -406,6 +418,14 @@ export default function () {
             return a.type === filters().type && a.programmingType === filters().programmingType
         });
         setProjects([...temp]);
+    }
+
+    const copyErr = (err?:string)=>{
+        if(!err){
+            return
+        }
+        navigator.clipboard.writeText(err);
+        MessageBox.success(ComUtils.tr('copied_text'));
     }
 
     onMount(() => {
@@ -544,7 +564,7 @@ export default function () {
                                         <Match when={key == 'error'}>
                                             <p class=" text-center" title={getValue(item, key)}>
                                                 <Show when={getValue(item, key)} fallback="-">
-                                                    <img class="size-5 inline-block cursor-help" src={errorIcon} alt="err" />
+                                                    <img class="size-5 inline-block cursor-help" src={errorIcon} alt="err" onclick={()=>copyErr(item.error)}/>
                                                 </Show>
                                             </p>
                                         </Match>
@@ -554,9 +574,8 @@ export default function () {
                                         <Match when={key == 'enabled'}>
                                             <p class=" text-center">
                                                 <Show when={!getValue(item, 'type') || getValue(item, 'type') === 'content' || getValue(item, 'type') === 'editorPlugin'} fallback={<span>-</span>}>
-                                                    <MyButton loading={() => item.loading || false} onclick={() => toggleEnabled(item)}>
+                                                    <MyButton loading={() => itemLoading().loading && itemLoading().id === item.id} onclick={() => toggleEnabled(item)}>
                                                         <img class="size-6 inline-block" src={getEnabledIcon(item)} alt="enabled" />
-
                                                     </MyButton>
                                                 </Show>
                                             </p>

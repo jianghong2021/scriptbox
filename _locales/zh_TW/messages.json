@@ -14,6 +14,9 @@
     "copy": {
         "message": "複製"
     },
+    "copied_text": {
+        "message": "已複製文字"
+    },
     "close": {
         "message": "關閉"
     },

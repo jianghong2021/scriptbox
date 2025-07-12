@@ -22,9 +22,9 @@ export class ScriptResource {
     }
 
     async setCache(k: string, v: any) {
-        const obj = await db.resources.where('key').equals(k).first();
-        if (obj) {
-            await db.resources.update(obj.id, {
+        const objs = await db.resources.filter(res => res.key === k && res.sid === this.id).toArray()
+        if (objs[0]) {
+            await db.resources.update(objs[0].id, {
                 data: v
             })
         } else {

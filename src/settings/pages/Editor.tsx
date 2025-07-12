@@ -70,10 +70,10 @@ export default function () {
         }
         if (item.programmingType === 'blockly' || (!item.programmingType && item.code.length === 0)) {
             const data = item.source;
-            
+
             BrowserUtils.downloadWithData(data, `${item.id}.json`, 'application/json')
 
-        } else{
+        } else {
             const data = item.code
             BrowserUtils.downloadWithData(data, `${item.id}.js`, 'application/javascript')
         }
@@ -84,17 +84,17 @@ export default function () {
     }
 
     const refreshProject = () => {
-         let item = source()
+        let item = source()
         if (!item) {
             return
         }
         setLoading(true)
         const id = item.id
-        ComUtils.callChromeMethod('updateScript', {id}).then(() => {
+        ComUtils.callChromeMethod('updateScript', { id }).then(() => {
             MessageBox.success(ComUtils.tr('refresh_success'))
         }).catch(() => {
             MessageBox.error(ComUtils.tr('refresh_fail'))
-        }).finally(()=>{
+        }).finally(() => {
             setLoading(false)
         })
     }
@@ -235,14 +235,14 @@ export default function () {
                     <img class='w-6 h-6' src={textIcon} alt="textIcon" />
                 </button>
             </Show>
-            <Show when={source()?.external !== true}>
-                <button title={ComUtils.tr('save')} onclick={saveCode}>
-                    <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />
-                </button>
-                <button title={ComUtils.tr('save_as')} onclick={saveAsCode}>
-                    <img class='w-6 h-6' src={saveAsIcon} alt="saveAsIcon" />
-                </button>
-            </Show>
+
+            <button title={ComUtils.tr('save')} onclick={saveCode}>
+                <img class='w-6 h-6' src={saveIcon} alt="saveIcon" />
+            </button>
+            <button title={ComUtils.tr('save_as')} onclick={saveAsCode}>
+                <img class='w-6 h-6' src={saveAsIcon} alt="saveAsIcon" />
+            </button>
+
         </div>
         <iframe ref={iframe} class='h-full w-full' src="/editor-sandbox.html"></iframe>
     </div>

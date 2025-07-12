@@ -1,9 +1,10 @@
 import { StrUtils } from "@/utils/str";
 import { callChromeMethod, awaitTime, callContentMethodSync, getResourceSuffix } from "./com"
-import { v4 as uuidv4 } from 'uuid';
 import { unsafeWindow } from "./unsafe-window";
 import JSZip from "jszip"
 import { BrowserUtils } from "./browser"
+import { UserCache } from "./us-cache";
+import CryptoJS from 'crypto-js'
 
 Reflect.set(window, 'unsafeWindow', unsafeWindow);
 
@@ -112,22 +113,12 @@ export function compatibleGM_x() {
     Reflect.set(win, 'GM', win.Dog);
 }
 
-async function refleshCache() {
-    const win = window as any
-    if (typeof win.DogruntimeData !== 'object') {
-        return
-    }
-    const id = win.Dog.info.uuid;
-    const caches = await callChromeMethod<ScriptResourceInfo[]>('refreshCaches', id);
-    win.DogruntimeData['caches'] = caches;
-}
-
 // 初始化
 export function init() {
-    if(typeof chrome.runtime === 'undefined'){
+    if (typeof chrome.runtime === 'undefined') {
         return
     }
-    refleshCache()
+    UserCache.init();
     callChromeMethod('clearMenus');
     chrome.runtime?.onMessage.addListener((e: ChromeMessage) => {
         if (e.type.includes(MENUS_PREFIX)) {
@@ -144,28 +135,19 @@ export function init() {
 
 // cache
 export function getValue(key: string, defaultValue?: string) {
-    const caches: ScriptResourceInfo[] = DogruntimeData['caches'] || [];
-    const val = caches.find(s => {
-        return s.key === key
-    });
-    return val?.data || defaultValue;
+    return UserCache.getValue(key, defaultValue)
 }
 
-export async function setValue(key: string, value: string) {
-    const id = GM.info.uuid;
-    await callChromeMethod('setValue', { id, key, value });
-    await refleshCache()
+export async function setValue(key: string, value: string | number) {
+    return UserCache.setValue(key, value);
 }
 
 export async function deleteValue(key: string) {
-    const id = GM.info.uuid;
-    await callChromeMethod('deleteValue', { id, key });
-    await refleshCache()
+    return UserCache.deleteValue(key)
 }
 
 export function listValues() {
-    const caches: ScriptResourceInfo[] = DogruntimeData['caches'] || [];
-    return caches
+    return UserCache.listValues()
 }
 
 //resourc
@@ -206,7 +188,7 @@ export function notification(text: string, title?: string, image?: string, _oncl
 
 //command
 export function registerMenuCommand(caption: string, commandFunc: () => void, _accessKey?: string) {
-    const cid = uuidv4();
+    const cid = CryptoJS.MD5(caption).toString();
     HandlerMap[cid] = commandFunc;
     callChromeMethod<string>('registerMenuCommand', { cid, caption });
     return cid
@@ -218,30 +200,51 @@ export function unregisterMenuCommand(id: string) {
 
 //clipboard
 export function setClipboard(text: string) {
-    return callChromeMethod<string>('setClipboard', { text })
+    return navigator.clipboard.writeText(text)
 }
 
 //xhr
 export async function httpRequest(details: any) {
     const { onerror, onload, responseType } = details
     try {
-        const res = await callChromeMethod<any>('xmlHttpRequest', details)
+        const res = await callChromeMethod<any>('xmlHttpRequest', details);
         if (responseType === 'arraybuffer') {
-            res.content = StrUtils.base64ToArrayBuffer(res.content)
+            res.response = StrUtils.base64ToArrayBuffer(res.response)
         } else if (responseType === 'blob') {
-            const buff = StrUtils.base64ToArrayBuffer(res.content)
-            res.content = new Blob([buff])
+            const buff = StrUtils.base64ToArrayBuffer(res.response)
+            res.response = new Blob([buff])
+        } else if (responseType === 'json') {
+            const buff = StrUtils.base64ToArrayBuffer(res.response);
+            const str = new TextDecoder().decode(buff);
+            res.response = JSON.stringify(str);
+        } else if (responseType === 'xml') {
+            const buff = StrUtils.base64ToArrayBuffer(res.response);
+            const str = new TextDecoder().decode(buff);
+            const parser = new DOMParser();
+            return parser.parseFromString(str,'text/xml');
         }
+
         if (typeof onload === 'function') {
             onload(res)
         }
         return res
-    } catch (error) {
-        if (typeof onerror === 'function') {
-            onerror(error)
+    } catch (error: any) {
+        const response = {
+            readyState: 0,
+            responseText: '',
+            status: 400,
+            response: error.message || 'unknown error',
+            statusText: 'error'
         }
-        return Promise.reject(error)
+        if (typeof onerror === 'function') {
+            onerror(response)
+        }
+        return Promise.reject(response)
     }
+}
+
+export function xmlhttpRequest(details: any) {
+    return httpRequest(details)
 }
 
 //css
@@ -343,14 +346,4 @@ export function readFile(file: File, type = 'text') {
 
 export async function findResources(t?: ResourceInfoType) {
     return BrowserUtils.getResources(t)
-}
-
-export function test() {
-    const res = callContentMethodSync('hello')
-    console.log(res)
-}
-
-export async function test1() {
-    const res = await callChromeMethod('hello')
-    console.log(res)
 }

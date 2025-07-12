@@ -16,9 +16,10 @@ export class UserScriptWorker {
     static MAX_RETRY = 3
     private subscriptMap: string[] = []
     constructor(w: ChromeWorker) {
-        this.bgWorker = w
-        this.initEvents()
-        this.registOrUpdateScripts()
+        this.bgWorker = w;
+        this.initEvents();
+        this.subscriptMap = [];
+        this.registOrUpdateScripts();
     }
     static init(w: ChromeWorker) {
         return new UserScriptWorker(w)
@@ -169,17 +170,17 @@ export class UserScriptWorker {
             // 生成代码失败
             script.error = runtimeCode.message;
             ProjectService.save(script);
-            console.log(runtimeCode.message)
             throw Error(runtimeCode.message)
         } else {
             script.error = undefined
             ProjectService.save(script)
         }
+
         const temp: chrome.userScripts.RegisteredUserScript = {
             id: script.id,
-            matches: script.matches,
+            matches: script.matches.length > 0 ? script.matches : ['<all_urls>'],
             includeGlobs: script.include,
-            excludeMatches: script.exclude,
+            excludeGlobs: script.exclude,
             runAt: script.runAt,
             js: [
                 {
@@ -199,37 +200,38 @@ export class UserScriptWorker {
      * @returns 
      */
     async registOrUpdateScripts() {
-        try {
-            if (!chrome.userScripts) {
-                throw new Error('need developer mode')
-            }
-            const scripts = await ProjectService.list()
-
-            //取消注册的脚本
-            await chrome.userScripts.unregister()
-
-            const tempScripts = scripts.filter(s => s.enabled && s.code.trim() && s.type === 'content')
-
-            const validScripts: chrome.userScripts.RegisteredUserScript[] = []
-            for (const s of tempScripts) {
-
-                s.lastTime = Date.now()
-
-                const vscript = await this.getRegisterValidScripts(s).catch(() => undefined);
-                if (!vscript) {
-                    continue;
-                }
-
-                validScripts.push(vscript);
-
-            }
-            // 注册脚本
-            chrome.userScripts.register(validScripts)
-            return this.getChromeResponse(true, undefined)
-        } catch (error: any) {
-            console.log(error)
-            return this.getChromeResponse(false, undefined, error.message || 'regist scripts error')
+        if (typeof chrome.userScripts === 'undefined') {
+            return this.getChromeResponse(false, undefined, 'need developer mode')
         }
+        const scripts = await ProjectService.list();
+
+        //取消注册的脚本
+        await chrome.userScripts.unregister();
+
+        const tempScripts = scripts.filter(s => s.enabled && s.code.trim() && s.type === 'content');
+
+        for (const s of tempScripts) {
+
+            s.lastTime = Date.now();
+
+            const vscript = await this.getRegisterValidScripts(s).catch(() => undefined);
+            if (!vscript) {
+                continue;
+            }
+
+            // 一个一个的注册脚本，失败则跳过
+            try {
+                await chrome.userScripts.register([vscript])
+            } catch (error: any) {
+                s.error = error.message || 'regist scripts error';
+                ProjectService.save(s);
+                continue
+            }
+
+        }
+
+        return this.getChromeResponse(true, undefined)
+
     }
 
     async updateScript(id: string) {
@@ -242,19 +244,26 @@ export class UserScriptWorker {
         })
         const vscript = await this.getRegisterValidScripts(script).catch(() => undefined);
         if (!vscript) {
-            return
-        }
-        if (temp.length > 0) {
-            await chrome.userScripts.update([
-                vscript,
-            ])
-        } else {
-            await chrome.userScripts.register([
-                vscript,
-            ])
+            return this.getChromeResponse(false, undefined)
         }
 
-        return this.getChromeResponse(true, undefined)
+        try {
+            if (temp.length > 0) {
+                await chrome.userScripts.update([
+                    vscript,
+                ])
+            } else {
+                await chrome.userScripts.register([
+                    vscript,
+                ])
+            }
+            return this.getChromeResponse(true, undefined)
+        } catch (error: any) {
+            script.error = error.message || 'unknown error';
+            ProjectService.save(script);
+            return this.getChromeResponse(false, undefined, error)
+        }
+
     }
 
     async _openInTab(message: ChromeMessage) {
@@ -283,7 +292,11 @@ export class UserScriptWorker {
             id,
             title: caption
         })
-        this.subscriptMap.push(id);
+        const has = this.subscriptMap.includes(id);
+        if (!has) {
+            this.subscriptMap.push(id);
+        }
+
         return this.getChromeResponse(true, undefined)
     }
 
@@ -298,13 +311,6 @@ export class UserScriptWorker {
 
     async _clearMenus() {
         this.bgWorker.initContextMenus();
-        this.subscriptMap = []
-        return this.getChromeResponse(true, undefined)
-    }
-
-    async _setClipboard(message: ChromeMessage) {
-        const { text } = message.data
-        await navigator.clipboard.writeText(text)
         return this.getChromeResponse(true, undefined)
     }
 
@@ -322,15 +328,19 @@ export class UserScriptWorker {
             headers: {},
         }
 
-        if (method === 'GET' && data) {
+        if ((method === 'GET' || method === 'HEAD') && data) {
             targetUrl += '?' + StrUtils.queryToString(data)
-        } else if (data instanceof File) {
-            const form = new FormData()
-            form.append('image', data)
-            Reflect.set(init, 'body', form)
-        } else {
-            const rowBody = typeof data === 'object' ? JSON.stringify(data) : data
-            Reflect.set(init, 'body', rowBody)
+        } else if ((method !== 'GET' || method !== 'HEAD') && data) {
+            if (data instanceof File) {
+                const form = new FormData()
+                form.append('image', data)
+                Reflect.set(init, 'body', form)
+            } else if (data instanceof FormData) {
+                Reflect.set(init, 'body', data)
+            } else {
+                const rowBody = typeof data === 'object' ? JSON.stringify(data) : data
+                Reflect.set(init, 'body', rowBody)
+            }
         }
         if (headers && typeof headers === 'object') {
             for (const k in headers) {
@@ -341,23 +351,27 @@ export class UserScriptWorker {
             readyState: 0,
             responseText: '',
             status: 0,
-            content: undefined as any,
-            statusText: ''
+            response: undefined as any,
+            statusText: 'ok'
         }
         try {
             const res = await fetch(targetUrl, init)
             response.readyState = 4
             response.status = res.status
             response.statusText = res.statusText
-            if (responseType === 'string') {
+
+            if (responseType === 'string' || !responseType) {
                 response.responseText = await res.text()
             } else {
                 const temp = await res.arrayBuffer()
-                response.content = StrUtils.arrayBufferToBase64(temp)
+                response.response = StrUtils.arrayBufferToBase64(temp)
             }
             return this.getChromeResponse(true, response)
         } catch (error: any) {
-            return this.getChromeResponse(true, error.message || 'net error')
+            console.log('err', error);
+            response.status = 400;
+            response.responseText = error.message || 'net error';
+            return this.getChromeResponse(true, response)
         }
     }
 
@@ -365,6 +379,17 @@ export class UserScriptWorker {
         const { key, value, id } = message.data;
         const resourc = new ScriptResource(id);
         await resourc.setCache(key, value);
+        return this.getChromeResponse(true, undefined)
+    }
+
+    async _setValues(message: ChromeMessage) {
+        const caches: ScriptResourceInfo[] = message.data.caches;
+        const id = message.data.id;
+        const resourc = new ScriptResource(id);
+        for (const c of caches) {
+            await resourc.setCache(c.key, c.data);
+        }
+        this.updateScript(id);
         return this.getChromeResponse(true, undefined)
     }
 

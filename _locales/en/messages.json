@@ -14,6 +14,9 @@
     "copy": {
         "message": "Copy"
     },
+    "copied_text": {
+        "message": "Copied text!"
+    },
     "close": {
         "message": "Close"
     },
