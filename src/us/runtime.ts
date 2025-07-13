@@ -42,38 +42,35 @@ function registerEls(els: NodeListOf<Element>) {
             const input = el as HTMLInputElement
             if (input.type === 'button') {
                 input.onclick = () => {
-                    callGlobalFunc(func, input.value)
+                    callGlobalFunc(func, input)
                 }
             } else {
-                if (!args) {
-                    if (input.type === 'checkbox') {
-                        args = input.checked
-                    } else if (input.type === 'file') {
-                        args = input.files
-                    } else {
-                        args = input.value
-                    }
-                }
+
                 input.onchange = () => {
-                    callGlobalFunc(func, args)
+                    let val:any
+                    if (!args) {
+                        if (input.type === 'checkbox') {
+                            val = input.checked
+                        } else if (input.type === 'file') {
+                            val = input.files
+                        } else {
+                            val = input.value
+                        }
+                    }
+                    callGlobalFunc(func, args||val)
                 }
             }
 
         } else if (el.tagName === 'TEXTAREA') {
             const area = el as HTMLTextAreaElement
-            if (!args) {
-                args = area.value
-            }
+
             area.onchange = () => {
-                callGlobalFunc(func, args)
+                callGlobalFunc(func, args || area.value)
             }
         } else if (el.tagName === 'SELECT') {
             const select = el as HTMLSelectElement
-            if (!args) {
-                args = select.value
-            }
             select.onchange = () => {
-                callGlobalFunc(func, args)
+                callGlobalFunc(func, args || select.value)
             }
         } else {
             el.onclick = () => {
