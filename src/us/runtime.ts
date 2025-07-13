@@ -47,7 +47,7 @@ function registerEls(els: NodeListOf<Element>) {
             } else {
 
                 input.onchange = () => {
-                    let val:any
+                    let val: any
                     if (!args) {
                         if (input.type === 'checkbox') {
                             val = input.checked
@@ -57,7 +57,7 @@ function registerEls(els: NodeListOf<Element>) {
                             val = input.value
                         }
                     }
-                    callGlobalFunc(func, args||val)
+                    callGlobalFunc(func, args || val)
                 }
             }
 
@@ -358,4 +358,13 @@ export async function findResources(t?: ResourceInfoType) {
 
 export function registerTemplateFunction(funcName: string, func: any) {
     GlobalMap[funcName] = func
+}
+
+export function getTemplate(name: string, data: any = {}) {
+    const tpl = Reflect.get(Dog, `get_${name}`);
+    if (typeof tpl === 'function') {
+        return tpl(data)
+    } else {
+        return 'template undefined'
+    }
 }

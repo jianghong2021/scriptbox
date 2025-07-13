@@ -113,5 +113,10 @@
         "label": "Dog.registerTemplateFunction",
         "type": "function",
         "info": "为模板注册回调，参数：funcName,function"
+    },
+     {
+        "label": "Dog.getTemplate",
+        "type": "function",
+        "info": "获取注册的模板，参数：tplKey,data {k:v}"
     }
 ]
