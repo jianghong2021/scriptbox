@@ -14,15 +14,23 @@ export class UserScriptWorker {
     static MAIN_SCRIPT_PREFIX = 'script-dog-'
     static GLOBAL_FUNC_PREFIX = 'SD_'
     static MAX_RETRY = 3
-    private subscriptMap: string[] = []
+    private _subscriptMap: ScriptsubscriptMap[] = []
     constructor(w: ChromeWorker) {
         this.bgWorker = w;
         this.initEvents();
-        this.subscriptMap = [];
+        this._subscriptMap = [];
         this.registOrUpdateScripts();
     }
     static init(w: ChromeWorker) {
         return new UserScriptWorker(w)
+    }
+
+    public get subscriptMap() {
+        return this._subscriptMap;
+    }
+
+    public get MENUS_PREFIX() {
+        return MENUS_PREFIX
     }
 
     private initEvents() {
@@ -41,7 +49,8 @@ export class UserScriptWorker {
         //右键菜单
         chrome.contextMenus.onClicked.addListener((info) => {
             const id = String(info.menuItemId);
-            if (this.subscriptMap.includes(id)) {
+            const index = this.subscriptMap.findIndex(sm => sm.id === id)
+            if (index > -1) {
                 ComUtils.sendMessageForTabs({
                     type: id,
                     data: undefined
@@ -68,6 +77,25 @@ export class UserScriptWorker {
         }
         return ar
     }
+
+    public getScriptSubscriptMap(id: string): ScriptsubscriptMap[] {
+        const mid = MENUS_PREFIX + '_' + id;
+        const subscriptMap = this.subscriptMap.filter(sm => {
+            return sm.id.startsWith(mid)
+        });
+        return subscriptMap
+    }
+
+    public dispatchMenuEvents(mid: string) {
+        const index = this.subscriptMap.findIndex(sm => sm.id === mid)
+            if (index > -1) {
+                ComUtils.sendMessageForTabs({
+                    type: mid,
+                    data: undefined
+                })
+            }
+    }
+
     async getRuntime(script: ProjectItem) {
         const info = {
             version: script.version,
@@ -284,17 +312,20 @@ export class UserScriptWorker {
         return this.getChromeResponse(true, undefined)
     }
 
+    /**
+     * 不添加真实菜单
+     * @param message 
+     * @returns 
+     */
     async _registerMenuCommand(message: ChromeMessage) {
-        const { cid, caption } = message.data
-        const id = MENUS_PREFIX + '_' + cid;
-        chrome.contextMenus.create({
-            parentId: 'scriptBox',
-            id,
-            title: caption
-        })
-        const has = this.subscriptMap.includes(id);
-        if (!has) {
-            this.subscriptMap.push(id);
+        const { mid, caption } = message.data
+        const id = MENUS_PREFIX + '_' + mid;
+        const index = this.subscriptMap.findIndex(sm => sm.id === id)
+        if (index === -1) {
+            this.subscriptMap.push({
+                id,
+                title: caption
+            });
         }
 
         return this.getChromeResponse(true, undefined)
@@ -302,15 +333,12 @@ export class UserScriptWorker {
 
     async _unregisterMenuCommand(message: ChromeMessage) {
         const id = MENUS_PREFIX + '_' + message.data;
-
-        chrome.contextMenus.remove(id);
-        const index = this.subscriptMap.findIndex(s => s === id);
+        const index = this.subscriptMap.findIndex(s => s.id === id);
         this.subscriptMap.splice(index, 1);
         return this.getChromeResponse(true, undefined)
     }
 
     async _clearMenus() {
-        this.bgWorker.initContextMenus();
         return this.getChromeResponse(true, undefined)
     }
 

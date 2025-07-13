@@ -11,6 +11,11 @@ interface ProjectItemWindow {
     height?: number
 }
 
+interface ScriptsubscriptMap {
+    id: string
+    title: string
+}
+
 interface ProjectItem {
     id: string
     name: string
@@ -42,5 +47,8 @@ interface ProjectItem {
     lastTime?: number
     retryCount?: number
     loading?: boolean
-    useGM?:boolean
+    useGM?: boolean
+    runtime?: {
+        subscriptMap: ScriptsubscriptMap[]
+    }
 }

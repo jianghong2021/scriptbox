@@ -362,19 +362,25 @@
     "url_include": {
         "message": "包含的网址"
     },
-    "form_list_placeholder":{
-        "message":"回车键换行，一行一条数据"
+    "form_list_placeholder": {
+        "message": "回车键换行，一行一条数据"
     },
-    "error":{
-        "message":"错误"
+    "error": {
+        "message": "错误"
     },
-    "reference_resources":{
-        "message":"资源引用"
+    "reference_resources": {
+        "message": "资源引用"
     },
-    "project_type_filter_all":{
-        "message":"全部类型"
+    "project_type_filter_all": {
+        "message": "全部类型"
     },
-    "project_programming_filter_all":{
-        "message":"全部编程方式"
+    "project_programming_filter_all": {
+        "message": "全部编程方式"
+    },
+    "data_empty": {
+        "message": "没有数据"
+    },
+    "popup_menus": {
+        "message": "脚本菜单"
     }
 }

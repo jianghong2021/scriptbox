@@ -98,7 +98,7 @@ export class ChromeWorker {
             title: chrome.i18n.getMessage('manage_project'),
             contexts: ['all']
         });
-        
+
     }
 
     async _initPopup() {
@@ -193,7 +193,7 @@ export class ChromeWorker {
         }
     }
 
-    static getChromeResponse(state: boolean, data: any, message?: any) {
+    static getChromeResponse(state: boolean, data?: any, message?: any) {
         const res: ChromeResponse = {
             state,
             data,
@@ -211,7 +211,7 @@ export class ChromeWorker {
     async _updateScript(message: ChromeMessage) {
         const { id } = message.data;
         const res = await this.userWorker.updateScript(id);
-        if(res){
+        if (res) {
             return res;
         }
         return ChromeWorker.getChromeResponse(false, undefined);
@@ -310,5 +310,33 @@ export class ChromeWorker {
         const url = message.data
         this._openSettings(`?installUrl=${url}`)
         return ChromeWorker.getChromeResponse(true, undefined)
+    }
+
+    async _loadPopupData() {
+        const ar = await ProjectService.list();
+        for (let i = 0; i < ar.length; i++) {
+            const subscriptMap = this.userWorker.getScriptSubscriptMap(ar[i].id);
+            if (typeof ar[i].runtime === 'undefined') {
+                ar[i].runtime = {
+                    subscriptMap,
+                }
+            } else {
+                ar[i].runtime!.subscriptMap = subscriptMap;
+            }
+
+        }
+        const validAr = ar.filter(a => {
+            if (a.type !== 'content') {
+                return true
+            }
+            return a.runtime && a.runtime?.subscriptMap.length > 0
+        });
+        return ChromeWorker.getChromeResponse(true, validAr)
+    }
+
+    async _dispatchMenuEvents(message: ChromeMessage) {
+        const id = message.data;
+        this.userWorker.dispatchMenuEvents(id);
+        return ChromeWorker.getChromeResponse(true)
     }
 }

@@ -1,18 +1,20 @@
-import { ProjectService } from "@/service/projects-api"
 import { ComUtils } from "@/utils/Com"
 import { createSignal, For, onMount, Show } from "solid-js"
 import '@/assets/css/win-popup.css'
 
 export default function Popup() {
-    const [projects, setProjects] = createSignal<ProjectItem[]>([])
-    const [errMsg, setErrMsg] = createSignal('')
-    const [isDev, setIsDev] = createSignal(true)
+    const [projects, setProjects] = createSignal<ProjectItem[]>([]);
+    const [errMsg, setErrMsg] = createSignal('');
+    const [isDev, setIsDev] = createSignal(true);
+
+    const [tab, setTab] = createSignal(0);
+
     const loadData = async () => {
         const dev = await ComUtils.callChromeMethod<boolean>('isDev', {})
             .catch(() => false)
         setIsDev(dev)
-        const data = await ProjectService.list()
-        setProjects(data.filter(i => i.type === 'sidePanel' || i.type === 'window'))
+        const data = await ComUtils.callChromeMethod<ProjectItem[]>('loadPopupData', {});
+        setProjects(data.filter(i => i.type !== 'editorPlugin'))
     }
 
     const runScript = async (item: ProjectItem) => {
@@ -20,7 +22,7 @@ export default function Popup() {
             return;
         }
         try {
-            await ComUtils.callChromeMethod('runScript', { id: item.id,sw:screen.width,sh:screen.height })
+            await ComUtils.callChromeMethod('runScript', { id: item.id, sw: screen.width, sh: screen.height })
             if (item.type === 'sidePanel') {
                 await ComUtils.callChromeMethod('openSidePanel', undefined)
             }
@@ -36,12 +38,30 @@ export default function Popup() {
     }
 
     const openExtensionPage = () => {
-        if(navigator.userAgent.toLowerCase().indexOf('edge') >= 0){
+        if (navigator.userAgent.toLowerCase().indexOf('edge') >= 0) {
             ComUtils.callChromeMethod('openTab', { url: 'edge://extensions/' })
-        }else{
+        } else {
             ComUtils.callChromeMethod('openTab', { url: 'chrome://extensions/' })
         }
-        
+
+    }
+
+    const getData = () => {
+        return projects().filter(p => {
+            if (tab() === 0) {
+                return p.type === 'sidePanel' || p.type === 'window'
+            } else {
+                return p.type === 'content'
+            }
+        })
+    }
+
+    const switchTabs = (index: number) => {
+        setTab(index)
+    }
+
+    const dispatchMenuEvents = (id: string) => {
+        ComUtils.callChromeMethod('dispatchMenuEvents', id)
     }
 
     onMount(() => {
@@ -65,23 +85,62 @@ export default function Popup() {
         </p>
     </>
 
-    return <div class="page p-4 w-[15rem] max-h-[20rem] overflow-hidden">
+    const RunBtnDom = (props: { data: ProjectItem }) => <button class="flex items-center gap-2 py-1 px-2 text-gray-400 hover:bg-[#303030] hover:text-white" title={ComUtils.tr('project_type_' + (props.data.type || 'content'))} onclick={() => runScript(props.data)}>
+        <span class=" text-ellipsis overflow-hidden whitespace-nowrap">
+            {props.data.name}
+        </span>
+    </button>
+
+    const ContentScroptDom = (props: { data: ProjectItem }) => <details class="py-1 px-2 text-gray-400 hover:bg-[#303030] hover:text-white">
+        <summary class="cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap select-none">
+            <span>
+                {props.data.name}
+            </span>
+        </summary>
+        <div class="flex gap-2 flex-wrap text-xs p-2">
+            <For each={props.data.runtime?.subscriptMap}>
+                {
+                    sm => <button class="px-1 py-0.5 hover:text-[#f79d3c]" title={ComUtils.tr('popup_menus')} onclick={() => dispatchMenuEvents(sm.id)}>
+                        {sm.title}
+                    </button>
+                }
+            </For>
+        </div>
+        <Show when={!props.data.runtime?.subscriptMap || props.data.runtime?.subscriptMap.length == 0}>
+            <p class="text-[#646161] text-xs">
+                {ComUtils.tr('popup_menus')} {ComUtils.tr('data_empty')}
+            </p>
+        </Show>
+    </details>
+
+    return <div class="page p-4 w-[20rem] overflow-hidden">
         <Show when={isDev()} fallback={DevWarn}>
             <Show when={errMsg()}>
                 <h3 class=" text-center text-[#e63e32]">
                     {errMsg()}
                 </h3>
             </Show>
-            <div class="flex flex-col max-h-[15rem] overflow-y-auto">
-                <For each={projects()}>
+            <div class="flex gap-2 text-base pb-2">
+                <button class="tab" classList={{ 'tab-active': tab() == 0 }} onclick={() => switchTabs(0)}>
+                    {ComUtils.tr('project_type_window')}
+                </button>
+                <button class="tab" classList={{ 'tab-active': tab() == 1 }} onclick={() => switchTabs(1)}>
+                    {ComUtils.tr('project_type_content')}
+                </button>
+            </div>
+            <div class="flex flex-col h-[18rem] overflow-y-auto text-sm">
+                <For each={getData()}>
                     {
-                        project => <button class="flex items-center gap-2 py-1 px-2 text-gray-400 hover:bg-[#303030] hover:text-white" title={ComUtils.tr('project_type_' + (project.type || 'content'))} onclick={() => runScript(project)}>
-                            <span class=" text-ellipsis overflow-hidden whitespace-nowrap">
-                                {project.name}
-                            </span>
-                        </button>
+                        project => <Show when={tab() === 0} fallback={<ContentScroptDom data={project} />}>
+                            <RunBtnDom data={project} />
+                        </Show>
                     }
                 </For>
+                <Show when={getData().length === 0}>
+                    <p class=" text-[#646363] text-xs text-center mt-8">
+                        {ComUtils.tr('data_empty')}
+                    </p>
+                </Show>
             </div>
             <button class="btn mt-4 w-full" onclick={openManager}>
                 {ComUtils.tr('manage_project')}

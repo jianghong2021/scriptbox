@@ -188,10 +188,12 @@ export function notification(text: string, title?: string, image?: string, _oncl
 
 //command
 export function registerMenuCommand(caption: string, commandFunc: () => void, _accessKey?: string) {
-    const cid = CryptoJS.MD5(caption).toString();
-    HandlerMap[cid] = commandFunc;
-    callChromeMethod<string>('registerMenuCommand', { cid, caption });
-    return cid
+    const id = Dog.info.uuid;
+    const cid = CryptoJS.MD5(`${id}_${caption}`).toString();
+    const mid = `${id}_${cid}`;
+    HandlerMap[mid] = commandFunc;
+    callChromeMethod<string>('registerMenuCommand', { mid, caption });
+    return mid
 }
 
 export function unregisterMenuCommand(id: string) {
@@ -221,7 +223,7 @@ export async function httpRequest(details: any) {
             const buff = StrUtils.base64ToArrayBuffer(res.response);
             const str = new TextDecoder().decode(buff);
             const parser = new DOMParser();
-            return parser.parseFromString(str,'text/xml');
+            return parser.parseFromString(str, 'text/xml');
         }
 
         if (typeof onload === 'function') {

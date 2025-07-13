@@ -376,5 +376,11 @@
     },
     "project_programming_filter_all":{
         "message":"全部程式設計"
+    },
+    "data_empty":{
+        "message":"沒有數據"
+    },
+    "popup_menus": {
+        "message": "腳本選單"
     }
 }

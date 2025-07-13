@@ -758,6 +758,12 @@ export default function () {
                 </div>
                 <div>
                     <p class="text-[#999]">
+                        {ComUtils.tr('author')}
+                    </p>
+                    <input class="w-full" type="text" value={form().author} onchange={(e) => setFormValue('author', e.target.value)} />
+                </div>
+                <div>
+                    <p class="text-[#999]">
                         {ComUtils.tr('version')}
                     </p>
                     <input class="w-full" type="text" value={form().version} onchange={(e) => setFormValue('version', e.target.value)} />

@@ -6,3 +6,15 @@ body,.page {
 body::-webkit-scrollbar,.page::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
 }
+
+.tab{
+    color: #8d8b8b;
+    cursor: pointer;
+}
+
+.tab-active{
+    border-bottom: solid #f79d3c 0.0625rem;
+    cursor: default;
+    color: #f79d3c;
+    box-sizing: border-box;
+}

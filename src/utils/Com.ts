@@ -66,7 +66,8 @@ export namespace ComUtils {
         if (!chrome.i18n) {
             return txt
         }
-        return chrome.i18n.getMessage(txt);
+        const str = chrome.i18n.getMessage(txt);
+        return str||txt
     }
 
     export async function downloadAll(ar: any[], onProgress?: (progress: number) => void) {

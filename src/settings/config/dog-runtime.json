@@ -57,7 +57,7 @@
     {
         "label": "Dog.registerMenuCommand",
         "type": "function",
-        "info": "注册右键菜单，参数title,callback。返回菜单ID"
+        "info": "注册右键菜单，注意不会真实注册浏览器菜单，可在扩展弹窗窗口找到菜单列表，参数title,callback。返回菜单ID"
     },
     {
         "label": "Dog.unregisterMenuCommand",
