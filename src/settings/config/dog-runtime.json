@@ -108,5 +108,10 @@
         "label": "Dog.hexToRgb",
         "type": "function",
         "info": "hex颜色值转rgba，参数：text。返回{r,g,b,a}"
+    },
+    {
+        "label": "Dog.registerTemplateFunction",
+        "type": "function",
+        "info": "为模板注册回调，参数：funcName,function"
     }
 ]

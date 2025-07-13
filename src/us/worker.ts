@@ -72,7 +72,7 @@ export class UserScriptWorker {
         const ar: string[] = []
         for (const key in templates) {
             const eventDispatch = `Dog.registerEvents();`
-            const code = `const get_${key} = (args={}) => {${eventDispatch}\n return \`${templates[key]}\`}`
+            const code = `const get_${key} = (args={}) => {${eventDispatch}\n return \`${templates[key]}\`};window.get_${key}=get_${key};Dog.get_${key}=get_${key};`;
             ar.push(code)
         }
         return ar
@@ -88,12 +88,12 @@ export class UserScriptWorker {
 
     public dispatchMenuEvents(mid: string) {
         const index = this.subscriptMap.findIndex(sm => sm.id === mid)
-            if (index > -1) {
-                ComUtils.sendMessageForTabs({
-                    type: mid,
-                    data: undefined
-                })
-            }
+        if (index > -1) {
+            ComUtils.sendMessageForTabs({
+                type: mid,
+                data: undefined
+            })
+        }
     }
 
     async getRuntime(script: ProjectItem) {
@@ -338,7 +338,11 @@ export class UserScriptWorker {
         return this.getChromeResponse(true, undefined)
     }
 
-    async _clearMenus() {
+    async _clearMenus(message: ChromeMessage) {
+        const id = MENUS_PREFIX + '_' + message.data;
+        this._subscriptMap = this.subscriptMap.filter(sm => {
+            return !sm.id.includes(id)
+        })
         return this.getChromeResponse(true, undefined)
     }
 

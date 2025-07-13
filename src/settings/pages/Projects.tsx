@@ -420,8 +420,8 @@ export default function () {
         setProjects([...temp]);
     }
 
-    const copyErr = (err?:string)=>{
-        if(!err){
+    const copyErr = (err?: string) => {
+        if (!err) {
             return
         }
         navigator.clipboard.writeText(err);
@@ -564,7 +564,7 @@ export default function () {
                                         <Match when={key == 'error'}>
                                             <p class=" text-center" title={getValue(item, key)}>
                                                 <Show when={getValue(item, key)} fallback="-">
-                                                    <img class="size-5 inline-block cursor-help" src={errorIcon} alt="err" onclick={()=>copyErr(item.error)}/>
+                                                    <img class="size-5 inline-block cursor-help" src={errorIcon} alt="err" onclick={() => copyErr(item.error)} />
                                                 </Show>
                                             </p>
                                         </Match>
@@ -592,7 +592,7 @@ export default function () {
                                     <button title={ComUtils.tr('edit')} onclick={() => editPopup(item)}>
                                         <img class="w-5 h-5" src={editIcon} alt="editIcon" />
                                     </button>
-                                    <Show when={item.programmingType !== 'text'}>
+                                    <Show when={item.useDog}>
                                         <button title={ComUtils.tr('template')} onclick={() => showHtml(item)}>
                                             <img class="w-5 h-5" src={htmlIcon} alt="htmlIcon" />
                                         </button>

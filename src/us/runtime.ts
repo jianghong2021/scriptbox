@@ -59,6 +59,14 @@ function registerEls(els: NodeListOf<Element>) {
                 }
             }
 
+        } else if (el.tagName === 'TEXTAREA') {
+            const area = el as HTMLTextAreaElement
+            if (!args) {
+                args = area.value
+            }
+            area.onchange = () => {
+                callGlobalFunc(func, args)
+            }
         } else if (el.tagName === 'SELECT') {
             const select = el as HTMLSelectElement
             if (!args) {
@@ -119,7 +127,8 @@ export function init() {
         return
     }
     UserCache.init();
-    callChromeMethod('clearMenus');
+    const id = Dog.info.uuid;
+    callChromeMethod('clearMenus', id);
     chrome.runtime?.onMessage.addListener((e: ChromeMessage) => {
         if (e.type.includes(MENUS_PREFIX)) {
             const id = e.type.replace(MENUS_PREFIX + '_', '');
@@ -348,4 +357,8 @@ export function readFile(file: File, type = 'text') {
 
 export async function findResources(t?: ResourceInfoType) {
     return BrowserUtils.getResources(t)
+}
+
+export function registerTemplateFunction(funcName: string, func: any) {
+    GlobalMap[funcName] = func
 }

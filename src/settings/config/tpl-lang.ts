@@ -5,7 +5,11 @@ export const TPL_LANGS = {
                 labels: {
                     title: "标题",
                     type: "类型",
+                    value: "值",
+                    disabled: "禁用",
                     onClick: "点击事件",
+                    placeholder: "占位符",
+                    selected: '选中',
                     'data-script-dog-func': "脚本狗事件",
                     'data-script-dog-args': "脚本狗参数"
                 },
@@ -25,7 +29,7 @@ export const TPL_LANGS = {
                         search: "搜索",
                         tel: "电话",
                     },
-                    target:{
+                    target: {
                         _blank: "新窗口",
                         _self: "本窗口",
                     }

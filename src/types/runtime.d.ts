@@ -131,6 +131,13 @@ export namespace Dog {
      * @param t 资源类型：image,video,audio,canvas
      */
     export declare function findResources(t?: ResourceInfoType): Promise<ResourceInfo[]>;
+
+    /**
+     * 为模板注册回调
+     * @param funcName 
+     * @param function 
+     */
+    export declare function registerTemplateFunction(funcName: string, func: any):void
 }
 
 declare GM = Dog;

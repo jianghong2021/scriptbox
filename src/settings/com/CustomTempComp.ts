@@ -20,7 +20,10 @@ export const ContainerComp = (edt: Editor) => {
                 style: {
                     border: '1px solid #0e0',
                     padding: '10px'
-                }
+                },
+                traits:[
+                    { type: 'string', name: 'id' },
+                ]
             },
         }
     })
@@ -50,7 +53,10 @@ export const RowComp = (edt: Editor) => {
                     display: 'flex',
                     'flex-wrap': 'wrap',
                     'flex-direction': 'column'
-                }
+                },
+                traits:[
+                    { type: 'string', name: 'id' },
+                ]
             },
         }
     })
@@ -80,7 +86,10 @@ export const ColComp = (edt: Editor) => {
                     display: 'flex',
                     'flex-wrap': 'wrap',
 
-                }
+                },
+                traits:[
+                    { type: 'string', name: 'id' },
+                ]
             },
         }
     })
@@ -99,8 +108,38 @@ export const CanvasComp = (edt: Editor) => {
                     height: 150
                 },
                 traits: [
+                    { type: 'string', name: 'id' },
                     { type: 'number', name: 'width' },
                     { type: 'number', name: 'height' },
+                ],
+            },
+        }
+    })
+};
+
+export const TextAreaComp = (edt: Editor) => {
+    edt.DomComponents.addType('textarea', {
+        isComponent: (el) => el.tagName === 'TEXTAREA',
+        model: {
+            defaults: {
+                tagName: 'textarea',
+                droppable: true,
+                draggable: '*',
+                attributes: {
+                    textContent: 'textarea',
+                    'data-script-dog-func': '',
+                    'data-script-dog-args': '',
+                    title:''
+                },
+                traits: [
+                    { type: 'string', name: 'id' },
+                    { type: 'checkbox', name: 'disabled' },
+                    { type: 'number', name: 'rows' },
+                    { type: 'string', name: 'data-script-dog-func' },
+                    { type: 'string', name: 'data-script-dog-args' },
+                    { type: 'string', name: 'title' },
+                    { type: 'string', name: 'value' },
+                    { type: 'string', name: 'placeholder' },
                 ],
             },
         }
@@ -123,6 +162,8 @@ export const InputComp = (edt: Editor) => {
                     title:''
                 },
                 traits: [
+                    { type: 'string', name: 'id' },
+                    { type: 'checkbox', name: 'disabled' },
                     {
                         type: 'select', name: 'type',
                         options: [
@@ -142,6 +183,8 @@ export const InputComp = (edt: Editor) => {
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'title' },
+                    { type: 'string', name: 'value' },
+                    { type: 'string', name: 'placeholder' },
                 ],
             },
         }
@@ -162,8 +205,31 @@ export const LinkComp = (edt: Editor) => {
                 },
                 components: `my link`,
                 traits: [
+                    { type: 'string', name: 'id' },
                     { type: 'string', name: 'href' },
                     { type: 'select', name: 'target', options: [{ id: '_blank', text: '_blank' }, { id: '_self', text: '_self' }] },
+                ],
+            },
+        }
+    })
+};
+
+export const OptionComp = (edt: Editor) => {
+    edt.DomComponents.addType('option', {
+        isComponent: (el) => el.tagName === 'option',
+        model: {
+            defaults: {
+                tagName: 'option',
+                droppable: true,
+                draggable: 'select',
+                components: `
+                        option1
+                    `,
+                traits: [
+                    { type: 'checkbox', name: 'disabled' },
+                    { type: 'checkbox', name: 'selected' },
+                    { type: 'string', name: 'value' },
+                    { type: 'string', name: 'label' },
                 ],
             },
         }
@@ -178,16 +244,13 @@ export const SelectComp = (edt: Editor) => {
                 tagName: 'select',
                 droppable: true,
                 draggable: '*',
-                components: `
-                        <option value="1" selected>option-1</option>
-                        <option value="2">option-2</option>
-                    `,
                 attributes: {
                     'data-script-dog-func': '',
                     'data-script-dog-args': '',
                     title: ''
                 },
                 traits: [
+                    { type: 'string', name: 'id' },
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'title' },
@@ -214,9 +277,11 @@ export const ButtonComp = (edt: Editor) => {
                     title: ''
                 },
                 traits: [
+                    { type: 'string', name: 'id' },
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'title' },
+                    { type: 'checkbox', name: 'disabled' },
                 ],
             },
         }
@@ -238,6 +303,7 @@ export const ImageComp = (edt: Editor) => {
                     src: ComUtils.getResourceUrl('/logo.png')
                 },
                 traits: [
+                    { type: 'string', name: 'id' },
                     { type: 'string', name: 'data-script-dog-func' },
                     { type: 'string', name: 'data-script-dog-args' },
                     { type: 'string', name: 'src' },
