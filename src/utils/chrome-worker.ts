@@ -56,20 +56,13 @@ export class ChromeWorker {
 
         //安装时
         chrome.runtime.onInstalled.addListener(() => {
-            this.initContextMenus()
+            this.initContextMenus();
         });
 
         //右键菜单
         chrome.contextMenus.onClicked.addListener((info) => {
-            if (info.menuItemId === 'openSettings') {
-                this._openSettings()
-            } else if (info.menuItemId === 'scriptBox') {
-                this._openTab({
-                    type: '',
-                    data: {
-                        url: 'https://doc.scriptbox.space'
-                    }
-                })
+            if (info.menuItemId === 'scriptBox') {
+                this._openSettings();
             }
         });
 
@@ -91,11 +84,6 @@ export class ChromeWorker {
         chrome.contextMenus.create({
             id: 'scriptBox',
             title: chrome.i18n.getMessage('app_name'),
-            contexts: ['all']
-        });
-        chrome.contextMenus.create({
-            id: 'openSettings',
-            title: chrome.i18n.getMessage('manage_project'),
             contexts: ['all']
         });
 
