@@ -94,6 +94,8 @@ export function getResourceSuffix(res: ResourceInfo) {
             return '.jpg'
         } else if (res.name.includes('svg')) {
             return '.svg'
+        } else if (res.name.includes('webp')) {
+            return '.webp'
         } else {
             return '.png'
         }

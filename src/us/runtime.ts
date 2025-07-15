@@ -293,7 +293,7 @@ export async function downloadAll(ar: ResourceInfo[]) {
                 method: 'GET',
                 responseType: 'arraybuffer',
             })
-            const data = new Blob([resp.content])
+            const data = new Blob([resp.response])
             zip.file(res.name + suffix, data)
         } catch (error) {
             console.log(error)
@@ -301,8 +301,9 @@ export async function downloadAll(ar: ResourceInfo[]) {
     }
     const blob = await zip.generateAsync({ type: "blob" })
     const file = new File([blob], "resources.zip", { type: "application/zip" })
-    const url = URL.createObjectURL(file)
-    callChromeMethod('downloadFile', { url, filename: 'resources.zip' }, 2 * 60 * 1000)
+    const url = URL.createObjectURL(file);
+    const filename = Date.now() + '_resources.zip';
+    BrowserUtils.download(url,filename)
 }
 
 
