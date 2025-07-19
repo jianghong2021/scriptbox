@@ -546,5 +546,8 @@
     "read":"读取",
     "write":"写入",
     "read_file_tips": "读取文件",
-    "arraybuffer":"字节流"
+    "arraybuffer":"字节流",
+    "get_resource":"获取资源",
+    "resource_url":"资源链接",
+    "resource_text":"资源文本内容"
 }

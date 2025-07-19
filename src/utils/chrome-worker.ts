@@ -77,6 +77,14 @@ export class ChromeWorker {
         chrome.runtime.onStartup.addListener(() => {
             checkAndUpdateScripts()
         })
+
+        //兼容油猴安装
+        chrome.downloads.onCreated.addListener((info) => {
+            if (info.url.endsWith('.user.js') || info.url.endsWith('.user.json')) {
+                chrome.downloads.cancel(info.id);
+                this._openSettings(`?installUrl=${info.url}`);
+            }
+        })
     }
 
     public initContextMenus() {

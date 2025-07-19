@@ -34,7 +34,7 @@ export class UserScriptWorker {
     }
 
     private initEvents() {
-        chrome.runtime.onUserScriptMessage.addListener((message: ChromeMessage, sender, sendResponse) => {
+        chrome.runtime.onUserScriptMessage?.addListener((message: ChromeMessage, sender, sendResponse) => {
             const func: any = Reflect.get(this, `_${message.type}`)
             if (func && typeof func === 'function') {
                 func.call(this, message, sender.tab).then((res: any) => {
@@ -235,6 +235,8 @@ export class UserScriptWorker {
 
         //取消注册的脚本
         await chrome.userScripts.unregister();
+
+        await ComUtils.waitTime();
 
         const tempScripts = scripts.filter(s => s.enabled && s.code.trim() && s.type === 'content');
 

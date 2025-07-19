@@ -14,7 +14,6 @@ export function callChromeMethod<T>(method: string, arg?: any, timeout: number =
         let timer: any
         if (typeof chrome.runtime === 'undefined' || typeof chrome.runtime.sendMessage === 'undefined') {
             const msgHandler = (event: MessageEvent) => {
-                console.log('box onMessage', event.data)
                 if (!event.data) {
                     return
                 }

@@ -248,6 +248,27 @@ export namespace Dog {
             "colour": 360
         },
         {
+            "key": "dog_get_resource",
+            "message0": "%{get_resource} %{key} %1 %2",
+            "args0": [
+                {
+                    "type": "input_value",
+                    "name": "key",
+                    "check": "String"
+                },
+                {
+                    "type": "field_dropdown",
+                    "name": "type",
+                    "options": [
+                        ["%{resource_url}", "url"],
+                        ["%{resource_text}", "text"],
+                    ]
+                },
+            ],
+            "output": "Promise",
+            "colour": 360
+        },
+        {
             "key": "open_file",
             "message0": "%1",
             "args0": [
@@ -510,6 +531,18 @@ export namespace Dog {
                 throw new Error(block.id);
             }
             return `Dog.deleteValue(${key});\n`;
+        }
+
+        javascriptGenerator.forBlock['dog_get_resource'] = function (block: Blockly.Block, generator: JavascriptGenerator) {
+            const key = getValue(block, generator, 'key');
+            const type = getValue(block, generator, 'type')
+            if (!key) {
+                throw new Error(block.id);
+            }
+            if(type==='text'){
+                return `Dog.getResourceText(${key})`;
+            }
+            return `Dog.getResourceUrl(${key})`;
         }
 
         javascriptGenerator.forBlock['get_template'] = function (block: Blockly.Block, generator: JavascriptGenerator) {

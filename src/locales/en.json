@@ -546,5 +546,8 @@
     "read":"Read",
     "write":"Write",
     "read_file_tips": "Read file",
-    "arraybuffer":"ArrayBuffer"
+    "arraybuffer":"ArrayBuffer",
+     "get_resource":"Get Resource",
+    "resource_url":"Resource Link",
+    "resource_text":"Resource Text Content"
 }

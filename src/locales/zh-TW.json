@@ -546,5 +546,8 @@
     "read":"讀取",
     "write":"寫入",
     "read_file_tips": "讀取文件",
-    "arraybuffer":"ArrayBuffer"
+    "arraybuffer":"ArrayBuffer",
+    "get_resource":"獲取資源",
+    "resource_url":"資源連結",
+    "resource_text":"資源文字內容"
 }
