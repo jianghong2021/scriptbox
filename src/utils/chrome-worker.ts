@@ -78,13 +78,6 @@ export class ChromeWorker {
             checkAndUpdateScripts()
         })
 
-        //兼容油猴安装
-        chrome.downloads.onCreated.addListener((info) => {
-            if (info.url.endsWith('.user.js') || info.url.endsWith('.user.json')) {
-                chrome.downloads.cancel(info.id);
-                this._openSettings(`?installUrl=${info.url}`);
-            }
-        })
     }
 
     public initContextMenus() {
@@ -127,6 +120,8 @@ export class ChromeWorker {
             if (!stTab) {
                 chrome.tabs.create({
                     url: targetUrl
+                }).then(tab => {
+                    ChromeWorker.settingTabID = tab.id || 0
                 });
             } else {
                 stTab.active = true
